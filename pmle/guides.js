@@ -177,14 +177,14 @@ var GUIDES = [
 {
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
-  updated: "2026-11-14",
-  related: [],
+  updated: "2026-11-30",
+  related: [16],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>プロトタイプの ML モデルへのスケーリング</b>(시험 내용의 약 21%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td colspan="4">아직 문제가 없습니다</td></tr>
+    <tr><td>1세트</td><td>1</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -194,7 +194,7 @@ var GUIDES = [
     <tr><td>모델 유형 선택(ARIMA, DNN, LLM)<br><small>モデルタイプの選択（ARIMA、DNN、LLM など）</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>제품 선택(AutoML, BigQuery ML, Agent Platform Pipelines)<br><small>プロダクトの選択（Agent Platform AutoML、BigQuery ML、Agent Platform Pipelines など）</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>배포 전략 선택<br><small>デプロイ戦略の選択</small></td><td>—</td><td>미출제</td></tr>
-    <tr><td>해석 가능성 요건이 있는 모델 기법<br><small>解釈可能性要件のあるモデル手法</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>해석 가능성 요건이 있는 모델 기법<br><small>解釈可能性要件のあるモデル手法</small></td><td>표 데이터 + 개별 예측 설명 필수(규제) → <mark>트리 계열(GBDT) + 특징량 기여도</mark>(로컬 설명). Agent Platform은 Explainable AI, BigQuery ML은 ML.EXPLAIN_PREDICT. “정확도 최대화”만인 DNN·앙상블은 함정, 클러스터링은 스코어링 아님</td><td><button class="qref" data-id="16">Q16</button></td></tr>
   </tbody></table></div>
 </section>
 
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-11-30",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -361,7 +361,7 @@ var GUIDES = [
     <tr><td class="strong">ML experiments (tracking)</td><td><mark>ML テスト</mark>のトラッキングと実行</td><td>가이드 2.3 표기. 여기서 “テスト”는 소프트웨어 테스트가 아니라 <b>실험(experiment)</b>. 문제집은 実験 / 実行(run) / 横並びで比較(<button class="qref" data-id="12">Q12</button>)</td></tr>
     <tr><td class="strong">LLM-as-a-Judge</td><td>LLM-as-a-Judge(영어 그대로)</td><td>LLM이 다른 모델 출력을 채점하는 생성 AI 평가(2.3). 문제집: 評価用のモデル, 採点, 参照回答 = 참조 답변, <mark>根拠への忠実性</mark> = 근거 충실성(groundedness)(<button class="qref" data-id="14">Q14</button>)</td></tr>
     <tr><td class="strong">artifact / version / lineage</td><td>アーティファクト / バージョン / <mark>リネージ</mark></td><td>Experiments, ML Metadata로 추적(2.3). 문제집은 データ系譜 = 데이터 계보, 依存関係 = 의존 관계(<button class="qref" data-id="13">Q13</button>)</td></tr>
-    <tr><td class="strong">interpretability / explainability</td><td><mark>解釈可能性</mark>(3.1) / <mark>説明可能性</mark>(6.1)</td><td>해석 가능성 = 사람이 이해하기 쉬운 모델을 고르는 문제, 설명 가능성 = 예측 근거(특징 기여도)를 보여 주는 기능</td></tr>
+    <tr><td class="strong">interpretability / explainability</td><td><mark>解釈可能性</mark>(3.1) / <mark>説明可能性</mark>(6.1)</td><td>해석 가능성 = 사람이 이해하기 쉬운 모델을 고르는 문제, 설명 가능성 = 예측 근거(특징 기여도)를 보여 주는 기능. 문제집: <mark>特徴量アトリビューション</mark>, 勾配ブースティング決定木 = GBDT, 与信スコアリング = 여신 스코어링(<button class="qref" data-id="16">Q16</button>)</td></tr>
     <tr><td class="strong">hyperparameter tuning</td><td><mark>ハイパーパラメータ チューニング</mark></td><td>3.2</td></tr>
     <tr><td class="strong">tabular workflows</td><td><mark>表形式ワークフロー</mark></td><td>AutoML 표 형식 학습 파이프라인(3.2)</td></tr>
     <tr><td class="strong">custom training</td><td>Agent Platform <mark>カスタム トレーニング</mark></td><td>3.2</td></tr>
