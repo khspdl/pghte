@@ -627,5 +627,61 @@ var PROBLEMS = [
   ],
   oneLine: "인터넷 금지 노트북 = 외부 IP 없음 + Private Google Access, 거기에 VPC Service Controls로 반출 방지. Cloud NAT는 인터넷으로 내보내는 장치라 오답.",
   tip: "Workbench 인스턴스 생성 시 <code>--no-public-ip</code>(외부 IP 없음)와 서브넷의 Private Google Access를 함께 설정합니다. JupyterLab 접속은 인스턴스의 프록시(Google 관리 인증)로 하므로 외부 IP가 없어도 브라우저에서 열 수 있습니다. 조직 정책 <code>constraints/compute.vmExternalIpAccess</code>로 외부 IP 자체를 금지하는 것도 함께 나올 수 있습니다. PCD·PCA 노트의 Private Google Access·VPC SC 정리와 같은 내용입니다."
+},
+{
+  id: 12,
+  title: "학습률·배치 크기 40가지 실험의 파라미터와 평가 지표를 한눈에 비교하고 나중에 재현 → Experiments on Agent Platform으로 실행별 기록",
+  added: "2026-11-30",
+  tags: ["Experiments", "실험 추적", "하이퍼파라미터", "재현성", "Model Registry", "ML Metadata"],
+  mine: "B",
+  correct: "B",
+  section: "2.3",
+  freq: "high",
+  freqNote: "시험 가이드 2.3 “ML テストのトラッキングと実行”과 “アーティファクト、バージョン、リネージの追跡と比較（Agent Platform の Experiments …）”에 이름이 직접 나옵니다. <b>“실행별 파라미터·지표 비교·재현 = Experiments, 모델 버전·배포 관리 = Model Registry”</b>를 가져가면 됩니다.",
+  question: {
+    en: "研究チームが、学習率とバッチサイズを変えた 40 通りの実験を実施しました。どのパラメータの組み合わせがどの評価指標につながったかを一覧で比較し、後から再現できるようにしたいです。最も適した仕組みはどれですか。",
+    ko: "연구 팀이 학습률과 배치 크기를 바꾼 40가지 실험을 실시했습니다. 어떤 파라미터 조합이 어떤 평가 지표로 이어졌는지를 목록으로 비교하고, 나중에 재현할 수 있게 하고 싶습니다. 가장 적합한 구조는 무엇입니까?"
+  },
+  options: {
+    A: { en: "各実行の結果に実行 ID を付与して Cloud Logging に出力し、ログ エクスプローラで検索する", ko: "각 실행 결과에 실행 ID를 붙여 Cloud Logging에 출력하고, 로그 탐색기로 검색한다" },
+    B: { en: "Experiments on Agent Platform で各実行のパラメータと指標を記録する", ko: "Experiments on Agent Platform으로 각 실행의 파라미터와 지표를 기록한다" },
+    C: { en: "各実行の結果を BigQuery のテーブルに手動で INSERT する", ko: "각 실행 결과를 BigQuery 테이블에 수동으로 INSERT한다" },
+    D: { en: "Model Registry に各実行のモデルをバージョンとして登録する", ko: "Model Registry에 각 실행의 모델을 버전으로 등록한다" }
+  },
+  explanation: {
+    A: { en: "ログは時系列のイベント記録であり、パラメータと指標を横並びで比較したり実行同士を突き合わせたりする用途には向きません。", ko: "로그는 시계열 이벤트 기록이라, 파라미터와 지표를 나란히 비교하거나 실행끼리 대조하는 용도에는 맞지 않습니다." },
+    B: { en: "正解です。Experiments は実行ごとにパラメータ・指標・アーティファクトを記録し、複数の実行を横並びで比較する機能を提供します。", ko: "정답입니다. Experiments는 실행마다 파라미터·지표·아티팩트를 기록하고, 여러 실행을 나란히 비교하는 기능을 제공합니다." },
+    C: { en: "比較自体は可能ですが、記録が手作業になるため抜け漏れが起きやすく、アーティファクトやリネージとの紐付けも失われます。", ko: "비교 자체는 가능하지만, 기록이 수작업이라 누락이 생기기 쉽고, 아티팩트나 리니지와의 연결도 잃습니다." },
+    D: { en: "Model Registry はモデルのバージョン管理とデプロイ管理を担うもので、トレーニング時のハイパーパラメータ探索の比較を目的とした機能ではありません。", ko: "Model Registry는 모델의 버전 관리와 배포 관리를 담당하는 것으로, 학습 시 하이퍼파라미터 탐색의 비교를 목적으로 한 기능이 아닙니다." }
+  },
+  explanationAll: {
+    en: "ハイパーパラメータと評価指標を実行単位で記録し、横並びで比較する用途には Experiments on Agent Platform（旧 Vertex AI Experiments）が適しています。実行ごとにパラメータ、指標、アーティファクトが紐付けて保存されるため、後から条件を再現することも容易です。Cloud Logging や手動の BigQuery 記録は比較と再現性の担保に手間がかかり、Model Registry は目的が異なります。",
+    ko: "하이퍼파라미터와 평가 지표를 실행 단위로 기록하고 나란히 비교하는 용도에는 Experiments on Agent Platform(옛 Vertex AI Experiments)이 적합합니다. 실행마다 파라미터, 지표, 아티팩트가 연결되어 저장되므로, 나중에 조건을 재현하기도 쉽습니다. Cloud Logging이나 수동 BigQuery 기록은 비교와 재현성 담보에 수고가 들고, Model Registry는 목적이 다릅니다."
+  },
+  refs: [],
+  keywords: [
+    ["40 通りの実験 / パラメータの組み合わせ", "실행(run) 단위 실험 기록 = <mark>Experiments</mark>", "B"],
+    ["一覧で比較", "실행들을 나란히 비교(표·차트)", "A 제외"],
+    ["後から再現", "파라미터·지표·<mark>아티팩트·리니지</mark>를 연결해 저장", "C 약화"],
+    ["Model Registry", "모델 <b>버전·배포</b> 관리(실험 비교용 아님)", "D 제외"],
+    ["手動で INSERT", "수작업 → 누락, 리니지 연결 없음", "C 제외"]
+  ],
+  keywordNote: "일본어 표기: 実験 = experiment, 実行 = run, 学習率 = learning rate, バッチサイズ = batch size, 評価指標 = evaluation metric, 再現 = reproduce, 横並びで比較 = side-by-side 비교, リネージ = lineage. 시험 가이드 2.3은 실험 추적을 “ML テストのトラッキング”이라고 씁니다(テスト = 실험). 서비스 이름은 문제집 “Experiments on Agent Platform(旧 Vertex AI Experiments)”, 가이드 “Agent Platform の Experiments”.",
+  whyWrong: "",
+  whyRight: "<p>요구는 “<b>실행별</b> 파라미터·지표를 <b>나란히 비교</b>하고 <b>재현</b>”입니다. <mark>Experiments</mark>는 실험(experiment) 안에 실행(run)을 만들고, 실행마다 파라미터·지표·아티팩트(데이터셋·모델)를 기록해 콘솔에서 표·차트로 비교하게 해 줍니다.</p>\n<pre><code>from google.cloud import aiplatform\naiplatform.init(experiment=\"lr-batch-sweep\")\nfor lr, bs in grid:\n    aiplatform.start_run(f\"run-lr{lr}-bs{bs}\")\n    aiplatform.log_params({\"learning_rate\": lr, \"batch_size\": bs})\n    ... # 학습\n    aiplatform.log_metrics({\"val_auc\": auc, \"val_loss\": loss})\n    aiplatform.end_run()</code></pre>\n<p>기록은 내부적으로 <b>ML Metadata</b>에 저장되어, 어떤 데이터·코드·파라미터로 어떤 모델이 나왔는지(리니지)를 추적할 수 있습니다. 이 리니지가 “나중에 재현”의 근거입니다.</p>",
+  others: {
+    A: "로그는 시간순 이벤트 기록이라 40개 실행의 파라미터·지표를 표처럼 나란히 비교하기 어렵습니다(검색은 되지만 비교·재현용 구조가 없음).",
+    C: "BigQuery로 비교 자체는 할 수 있지만 수작업이라 누락이 생기고, 모델·데이터 아티팩트와의 리니지 연결이 없습니다.",
+    D: "Model Registry는 학습이 끝난 모델의 <b>버전·별칭·배포</b>를 관리합니다. 40개 실험을 모두 버전으로 등록하는 용도가 아니고, 보통 실험 비교로 고른 최종 모델만 등록합니다."
+  },
+  rules: [
+    ["실행별 파라미터·지표 기록·비교·재현", "Experiments on Agent Platform"],
+    ["아티팩트·데이터·모델 사이의 리니지 추적", "ML Metadata(Experiments·Pipelines가 내부적으로 사용)"],
+    ["학습 곡선(스텝별 손실)을 실시간으로 보기", "Agent Platform TensorBoard(Experiments와 연동)"],
+    ["최종 모델 버전·배포 관리", "Model Registry"],
+    ["최적 하이퍼파라미터를 자동 탐색", "Agent Platform 하이퍼파라미터 튜닝(Vizier)"]
+  ],
+  oneLine: "실험 실행마다 파라미터·지표를 기록해 비교·재현하려면 Experiments. Model Registry는 최종 모델의 버전·배포 관리.",
+  tip: "Experiments는 Pipelines 실행도 자동으로 실험의 실행(run)으로 기록할 수 있어, 파이프라인 파라미터를 바꿔 돌린 결과를 같은 화면에서 비교할 수 있습니다. 40가지 조합을 손으로 돌리는 대신 <b>하이퍼파라미터 튜닝 작업</b>(베이지안 최적화)을 쓰면 탐색 자체를 자동화할 수 있다는 점도 시험에 자주 나옵니다(3.2 “ハイパーパラメータ チューニング”)."
 }
 ];
