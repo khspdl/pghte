@@ -570,5 +570,62 @@ var PROBLEMS = [
   ],
   oneLine: "숨기면서 같은 사람끼리 결합하려면 결정적 토큰화(가명화). 마스킹·삭제는 결합 키까지 없애 버린다.",
   tip: "학습 데이터에 PII가 남으면 모델이 그것을 외워 생성 결과로 내보낼 위험(데이터 유출)이 있어, PMLE에서는 6.1 책임 있는 AI와도 연결됩니다. 실무에서는 BigQuery·Cloud Storage를 SDP <b>검색(discovery)</b>으로 먼저 스캔해 어디에 PII가 있는지 파악하고, 비식별화 템플릿을 Dataflow 파이프라인에 넣어 학습 데이터 생성 단계에서 자동 적용합니다."
+},
+{
+  id: 11,
+  title: "인터넷 직접 접근 금지 정책에서 Workbench 노트북 사용 (2개) → 외부 IP 없이 Private Google Access 서브넷 + VPC Service Controls 서비스 경계",
+  added: "2026-11-30",
+  tags: ["Workbench", "Private Google Access", "VPC Service Controls", "Cloud NAT", "외부 IP", "노트북 보안"],
+  mine: "BD",
+  correct: "DE",
+  section: "2.2",
+  freq: "high",
+  freqNote: "시험 가이드 2.2 “ノートブック環境の構築と実行時における…セキュリティのベスト プラクティス”에 해당합니다. <b>“인터넷 금지 = 외부 IP 없음 + Private Google Access(Google API만 내부 경로), 유출 방지 = VPC Service Controls, Cloud NAT는 인터넷으로 나가는 장치”</b>를 가져가면 됩니다.",
+  question: {
+    en: "金融機関のセキュリティ ポリシーにより、ML の開発環境からインターネットへ直接アクセスすることが禁止されています。データ サイエンティストは Agent Platform Workbench のインスタンスでノートブックを使いたいと考えています。ポリシーに準拠しつつ利用可能にするための構成として適切なものを 2 つ選んでください。",
+    ko: "금융 기관의 보안 정책에 따라, ML 개발 환경에서 인터넷으로 직접 접근하는 것이 금지되어 있습니다. 데이터 사이언티스트는 Agent Platform Workbench 인스턴스에서 노트북을 쓰고 싶어 합니다. 정책을 준수하면서 이용할 수 있게 하는 구성으로 적절한 것을 2개 고르십시오."
+  },
+  options: {
+    A: { en: "インスタンスに外部 IP を割り当て、ファイアウォールで下り（外向き）通信をすべて拒否する", ko: "인스턴스에 외부 IP를 할당하고, 방화벽으로 아웃바운드(외부 방향) 통신을 모두 거부한다" },
+    B: { en: "Cloud NAT を構成してインスタンスからインターネットへ出られるようにする", ko: "Cloud NAT를 구성해 인스턴스에서 인터넷으로 나갈 수 있게 한다" },
+    C: { en: "インスタンスの起動時にサービス アカウント キーの JSON をノートブック内に配置する", ko: "인스턴스 시작 시 서비스 계정 키 JSON을 노트북 안에 배치한다" },
+    D: { en: "インスタンスを外部 IP なしで作成し、Private Google Access を有効にしたサブネットに配置する", ko: "인스턴스를 외부 IP 없이 만들고, Private Google Access를 사용 설정한 서브넷에 배치한다" },
+    E: { en: "VPC Service Controls でサービス境界を設定し、データの持ち出しを防ぐ", ko: "VPC Service Controls로 서비스 경계를 설정해, 데이터 반출을 막는다" }
+  },
+  explanation: {
+    A: { en: "外部 IP を割り当てる時点でポリシーの意図に反します。また下り通信をすべて拒否すると Google API にも到達できず、ノートブックが機能しません。", ko: "외부 IP를 할당하는 시점에서 정책의 의도에 어긋납니다. 또 아웃바운드 통신을 모두 거부하면 Google API에도 도달할 수 없어 노트북이 작동하지 않습니다." },
+    B: { en: "Cloud NAT は外部 IP を持たないインスタンスにインターネットへの下り通信を許可する仕組みで、インターネット アクセス禁止というポリシーに反します。", ko: "Cloud NAT는 외부 IP가 없는 인스턴스에 인터넷으로의 아웃바운드 통신을 허용하는 구조라, 인터넷 접근 금지라는 정책에 어긋납니다." },
+    C: { en: "サービス アカウント キーの配布は認証情報の漏洩リスクを高めます。インスタンスにアタッチしたサービス アカウントを使うのが推奨される方法です。", ko: "서비스 계정 키 배포는 인증 정보 유출 위험을 높입니다. 인스턴스에 연결한 서비스 계정을 쓰는 것이 권장되는 방법입니다." },
+    D: { en: "正解です。外部 IP を持たせずに Private Google Access を有効にすれば、インターネットに出ることなく Google Cloud の API へ到達できます。", ko: "정답입니다. 외부 IP를 갖지 않게 하고 Private Google Access를 사용 설정하면, 인터넷으로 나가지 않고 Google Cloud API에 도달할 수 있습니다." },
+    E: { en: "正解です。VPC Service Controls は境界外への API 経由のデータ持ち出しを防ぎ、規制の厳しい環境での標準的な多層防御の構成要素です。", ko: "정답입니다. VPC Service Controls는 경계 밖으로의 API 경유 데이터 반출을 막으며, 규제가 엄격한 환경에서의 표준적인 다층 방어 구성 요소입니다." }
+  },
+  explanationAll: {
+    en: "インターネット アクセスを禁じた環境で Agent Platform Workbench インスタンスを使う標準的な構成は、外部 IP なしのインスタンスを Private Google Access 有効のサブネットに配置し、Google API へは内部経路で到達させることです。加えて VPC Service Controls でサービス境界を設けると、認証情報が漏れた場合でも境界外へのデータ持ち出しを防げます。Cloud NAT や外部 IP の割り当てはインターネット アクセスを許す方向の構成であり要件に反します。",
+    ko: "인터넷 접근을 금지한 환경에서 Agent Platform Workbench 인스턴스를 쓰는 표준 구성은, 외부 IP 없는 인스턴스를 Private Google Access가 사용 설정된 서브넷에 배치하고, Google API에는 내부 경로로 도달하게 하는 것입니다. 덧붙여 VPC Service Controls로 서비스 경계를 두면, 인증 정보가 유출된 경우에도 경계 밖으로의 데이터 반출을 막을 수 있습니다. Cloud NAT나 외부 IP 할당은 인터넷 접근을 허용하는 방향의 구성이라 요건에 어긋납니다."
+  },
+  refs: [],
+  keywords: [
+    ["インターネットへ直接アクセス禁止", "외부 IP 없음 + 인터넷으로 나가는 경로도 만들지 않음", "A·B 제외"],
+    ["Cloud NAT", "외부 IP 없는 VM을 <mark>인터넷으로 내보내는</mark> 장치(금지 정책과 반대)", "B"],
+    ["外部 IP なし + Private Google Access", "인터넷 없이 <mark>Google API만 내부 경로</mark>로 접근", "D"],
+    ["VPC Service Controls・サービス境界", "API 경유 <mark>데이터 반출 방지</mark>(규제 환경 표준)", "E"],
+    ["サービス アカウント キーの JSON", "키 배포는 유출 위험. 연결된 서비스 계정 사용", "C 제외"]
+  ],
+  keywordNote: "일본어 표기: Private Google Access = 공식 <b>プライベート Google アクセス</b>(옛 표기 限定公開の Google アクセス, 문제집은 영어 그대로), サービス境界 = service perimeter, データの持ち出し = data exfiltration(반출), 外部 IP = external IP, 下り（外向き）通信 = egress, 多層防御 = defense in depth. PCD·PCA 용어집에 같은 표기가 있습니다.",
+  whyWrong: "<p>D는 맞혔지만 B(Cloud NAT)를 골랐습니다. Cloud NAT를 “외부 IP 없이 안전하게 통신하는 장치”로 기억한 것으로 보입니다.</p>\n<p>Cloud NAT의 역할은 정반대입니다. 외부 IP가 없는 VM이 <mark>인터넷으로 나갈 수 있게</mark> 주소를 변환해 줍니다(pip install, GitHub 접근 등). “인터넷 직접 접근 금지” 정책에서는 오히려 금지 대상입니다.</p>\n<div class=\"tbl\"><table><thead><tr><th>장치</th><th>어디로 가게 해 주나</th></tr></thead><tbody>\n<tr><td>Private Google Access</td><td>외부 IP 없는 VM → <b>Google API만</b>(내부 경로)</td></tr>\n<tr><td>Cloud NAT</td><td>외부 IP 없는 VM → <b>인터넷 전체</b>(아웃바운드)</td></tr>\n</tbody></table></div>\n<p>그래서 두 번째 정답은 <b>유출 방지</b> 계층인 E(VPC Service Controls)였습니다. 금융·의료처럼 “규제가 엄격한” 단어가 나오면 VPC SC가 거의 항상 짝으로 나옵니다.</p>",
+  whyRight: "<p>정답은 <b>네트워크 계층</b>과 <b>데이터 유출 방지 계층</b>의 조합입니다.</p>\n<ol><li><mark>외부 IP 없음 + Private Google Access</mark>(D): 인스턴스는 인터넷에 나가지 못하지만, Cloud Storage·BigQuery·Agent Platform API에는 Google 내부 경로로 도달합니다. 노트북이 데이터를 읽고 학습을 제출하는 데 필요한 것은 Google API뿐입니다.</li>\n<li><mark>VPC Service Controls</mark>(E): 프로젝트를 서비스 경계로 감싸, 경계 밖 프로젝트·버킷으로 API를 통한 데이터 복사를 막습니다. 인증 정보가 새도 데이터가 밖으로 나가지 못합니다.</li></ol>\n<p>패키지가 필요하면 인터넷 대신 <b>Artifact Registry의 원격 저장소</b>(PyPI 프록시)나 사전 설치된 커스텀 컨테이너를 씁니다.</p>",
+  others: {
+    A: "외부 IP를 주는 것 자체가 정책 취지에 어긋나고, 아웃바운드를 전부 막으면 Google API에도 닿지 못해 노트북이 동작하지 않습니다.",
+    C: "서비스 계정 키 JSON을 배포하면 키가 유출될 위험이 커집니다. 인스턴스에 연결한 서비스 계정(메타데이터 서버로 토큰 발급)을 씁니다."
+  },
+  rules: [
+    ["인터넷 금지 + Google API는 필요", "외부 IP 없음 + Private Google Access"],
+    ["규제 환경에서 데이터 반출 방지", "VPC Service Controls 서비스 경계"],
+    ["외부 IP 없는 VM이 인터넷으로 나가야 함", "Cloud NAT(인터넷 금지 정책이면 오답)"],
+    ["노트북의 인증", "연결된 서비스 계정(키 JSON 배포 금지)"],
+    ["인터넷 없이 Python 패키지 설치", "Artifact Registry 원격 저장소(PyPI 프록시)·커스텀 컨테이너"]
+  ],
+  oneLine: "인터넷 금지 노트북 = 외부 IP 없음 + Private Google Access, 거기에 VPC Service Controls로 반출 방지. Cloud NAT는 인터넷으로 내보내는 장치라 오답.",
+  tip: "Workbench 인스턴스 생성 시 <code>--no-public-ip</code>(외부 IP 없음)와 서브넷의 Private Google Access를 함께 설정합니다. JupyterLab 접속은 인스턴스의 프록시(Google 관리 인증)로 하므로 외부 IP가 없어도 브라우저에서 열 수 있습니다. 조직 정책 <code>constraints/compute.vmExternalIpAccess</code>로 외부 IP 자체를 금지하는 것도 함께 나올 수 있습니다. PCD·PCA 노트의 Private Google Access·VPC SC 정리와 같은 내용입니다."
 }
 ];
