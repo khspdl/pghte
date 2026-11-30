@@ -135,13 +135,13 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-11-30",
-  related: [8, 9],
+  related: [8, 9, 10],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>チーム内およびチーム間の連携によるデータとモデルの管理</b>(시험 내용의 약 16%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>2</td><td>0</td><td>1</td></tr>
+    <tr><td>1세트</td><td>3</td><td>1</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -151,7 +151,7 @@ var GUIDES = [
     <tr><td>데이터 유형(표 형식·텍스트·이미지)별 정리·탐색<br><small>効率的なテスト、トレーニング、サービングのための、さまざまなデータタイプ（表形式、テキスト、画像など）の整理と探索</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>규모·복잡도에 맞는 전처리 도구 선택(BigQuery SQL, Dataflow, Apache Spark, 인메모리 Python)<br><small>規模と複雑さに応じた、適切なデータ前処理ツールの選択（BigQuery [SQL]、Dataflow、Apache Spark、インメモリ Python フレームワークなど）</small></td><td>배치·스트리밍 같은 로직 + 운영 최소 → <mark>Dataflow(Apache Beam)</mark>. 작은 데이터 = pandas, BigQuery 정형 배치 = SQL, 기존 Spark 코드 = Managed Service for Apache Spark(클러스터면 사이징·튜닝 운영이 남음)</td><td><button class="qref" data-id="8">Q8</button> △</td></tr>
     <tr><td>Agent Platform Feature Store에서 특징 생성·통합<br><small>Gemini Enterprise Agent Platform Feature Store での特徴量の作成と統合</small></td><td><mark>Feature Store</mark>: 특징량 정의 일원 관리 + 학습(BigQuery 오프라인 원천)과 온라인 서빙을 같은 정의로 → 팀 간 불일치·학습-서빙 스큐 해소. BigQuery 직접 조회는 밀리초 응답 아님, Memorystore는 메타데이터·버전 관리 없음</td><td><button class="qref" data-id="9">Q9</button></td></tr>
-    <tr><td>데이터 프라이버시·기밀 정보(PII) 취급<br><small>データ プライバシーの確保と機密情報（個人を特定できる情報 [PII] など）の取り扱い</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>데이터 프라이버시·기밀 정보(PII) 취급<br><small>データ プライバシーの確保と機密情報（個人を特定できる情報 [PII] など）の取り扱い</small></td><td>Sensitive Data Protection 비식별화. 숨기되 <b>같은 사람끼리 결합</b> 필요 → <mark>결정적 토큰화(가명화)</mark>·암호 해시(재식별도 필요하면 결정적 암호화·FPE + Cloud KMS). 마스킹·열 삭제는 결합 키까지 없앰</td><td><button class="qref" data-id="10">Q10</button> ✕</td></tr>
   </tbody></table></div>
 </section>
 
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-11-30",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -351,6 +351,7 @@ var GUIDES = [
     <tr><td class="strong">remote model / supervised · unsupervised learning</td><td><mark>リモートモデル</mark> / <mark>教師あり学習</mark> / 教師なし学習</td><td>BigQuery에서 Gemini 호출(AI.GENERATE_TEXT)(<button class="qref" data-id="7">Q7</button>). 正解ラベル = 정답 라벨, 中立 = 중립</td></tr>
     <tr><td class="strong">unified programming model / window aggregation</td><td><mark>統一プログラミング モデル</mark> / <mark>ウィンドウ集計</mark></td><td>Apache Beam(Dataflow)(<button class="qref" data-id="8">Q8</button>). 自動スケーリング, 外部テーブル, パース</td></tr>
     <tr><td class="strong">online serving / centralized management</td><td><mark>オンライン サービング</mark> / <mark>一元管理</mark> / オンライン推論</td><td>Feature Store(<button class="qref" data-id="9">Q9</button>). マテリアライズド ビュー = 구체화된 뷰, 低レイテンシ = 저지연</td></tr>
+    <tr><td class="strong">deterministic tokenization / pseudonymization / masking</td><td><mark>暗号ベースのトークン化</mark> / <mark>決定的な仮名化</mark> / <mark>マスキング</mark></td><td>문제집 표기(<button class="qref" data-id="10">Q10</button>). 識別子 = 식별자, 参照整合性 = 참조 무결성, 不可逆 = 비가역</td></tr>
     <tr><td class="strong">industry-specific APIs</td><td><mark>業界固有の API</mark></td><td>Document AI API, Vision API, Translate API</td></tr>
     <tr><td class="strong">Model as a Service (MaaS)</td><td>Model Garden の<mark>サービスとしてのモデル</mark></td><td>Model Garden에서 서버 관리 없이 API로 쓰는 모델. 문제집 표기는 マネージド API（Model as a Service）(<button class="qref" data-id="5">Q5</button>)</td></tr>
     <tr><td class="strong">personally identifiable information (PII)</td><td><mark>個人を特定できる情報 [PII]</mark> / 機密情報</td><td>데이터 프라이버시(2.1). 비식별화는 Sensitive Data Protection</td></tr>
