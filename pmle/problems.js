@@ -683,5 +683,61 @@ var PROBLEMS = [
   ],
   oneLine: "실험 실행마다 파라미터·지표를 기록해 비교·재현하려면 Experiments. Model Registry는 최종 모델의 버전·배포 관리.",
   tip: "Experiments는 Pipelines 실행도 자동으로 실험의 실행(run)으로 기록할 수 있어, 파이프라인 파라미터를 바꿔 돌린 결과를 같은 화면에서 비교할 수 있습니다. 40가지 조합을 손으로 돌리는 대신 <b>하이퍼파라미터 튜닝 작업</b>(베이지안 최적화)을 쓰면 탐색 자체를 자동화할 수 있다는 점도 시험에 자주 나옵니다(3.2 “ハイパーパラメータ チューニング”)."
+},
+{
+  id: 13,
+  title: "감사 요구: 프로덕션 모델이 어떤 데이터셋·학습 실행에서 나왔는지 추적, 파이프라인 입출력 의존 관계를 체계적으로 기록 → Agent Platform ML Metadata 리니지",
+  added: "2026-11-30",
+  tags: ["ML Metadata", "리니지", "감사", "Pipelines", "Cloud Audit Logs", "Cloud Asset Inventory"],
+  mine: "D",
+  correct: "D",
+  section: "2.3",
+  freq: "high",
+  freqNote: "시험 가이드 2.3 “アーティファクト、バージョン、リネージの追跡と比較（… ML Metadata など）”에 이름이 직접 나옵니다. <b>“데이터→실행→모델의 계보(리니지) = ML Metadata, API 호출 이력 = Audit Logs, 리소스 구성 이력 = Asset Inventory”</b>를 가져가면 됩니다.",
+  question: {
+    en: "監査部門から「本番で稼働しているモデルが、どのデータセットとどのトレーニング実行から生成されたのかを追跡できるようにせよ」と要求されました。パイプライン実行の入出力の依存関係を体系的に記録したいです。最も適した仕組みはどれですか。",
+    ko: "감사 부문으로부터 「프로덕션에서 가동 중인 모델이 어떤 데이터셋과 어떤 학습 실행에서 생성되었는지 추적할 수 있게 하라」는 요구를 받았습니다. 파이프라인 실행의 입출력 의존 관계를 체계적으로 기록하고 싶습니다. 가장 적합한 구조는 무엇입니까?"
+  },
+  options: {
+    A: { en: "Cloud Asset Inventory でリソースの構成変更履歴を記録する", ko: "Cloud Asset Inventory로 리소스의 구성 변경 이력을 기록한다" },
+    B: { en: "Cloud Audit Logs で API 呼び出しの履歴を保存する", ko: "Cloud Audit Logs로 API 호출 이력을 저장한다" },
+    C: { en: "Model Registry のモデル説明欄にデータセット名とトレーニング実行 ID を記述する運用ルールを設ける", ko: "Model Registry의 모델 설명란에 데이터셋 이름과 학습 실행 ID를 기술하는 운영 규칙을 둔다" },
+    D: { en: "Agent Platform ML Metadata でアーティファクトと実行のリネージを記録する", ko: "Agent Platform ML Metadata로 아티팩트와 실행의 리니지를 기록한다" }
+  },
+  explanation: {
+    A: { en: "Cloud Asset Inventory は Google Cloud リソースの構成やその変更履歴を追跡するサービスで、ML のアーティファクト間の依存関係を表現するものではありません。", ko: "Cloud Asset Inventory는 Google Cloud 리소스의 구성과 그 변경 이력을 추적하는 서비스로, ML 아티팩트 간의 의존 관계를 표현하는 것이 아닙니다." },
+    B: { en: "監査ログは誰がいつどの API を呼んだかを記録しますが、どのデータセットからどのモデルが生成されたかというデータ系譜を構造的に表現しません。", ko: "감사 로그는 누가 언제 어떤 API를 호출했는지를 기록하지만, 어떤 데이터셋에서 어떤 모델이 생성되었는지라는 데이터 계보를 구조적으로 표현하지 않습니다." },
+    C: { en: "人手による記述は記入漏れや不整合が避けられず、監査要件を満たす体系的な追跡手段にはなりません。", ko: "사람이 기술하는 방식은 기입 누락이나 불일치를 피할 수 없어, 감사 요건을 충족하는 체계적인 추적 수단이 되지 않습니다." },
+    D: { en: "正解です。ML Metadata はデータセット、実行、モデルといったアーティファクト間の入出力関係をグラフとして保持し、モデルから遡って生成元を追跡できます。", ko: "정답입니다. ML Metadata는 데이터셋, 실행, 모델 같은 아티팩트 간의 입출력 관계를 그래프로 보존하고, 모델에서 거슬러 올라가 생성 원천을 추적할 수 있습니다." }
+  },
+  explanationAll: {
+    en: "ML Metadata は、データセットやモデルなどのアーティファクトと、それらを生成 / 消費した実行との関係をグラフ構造で記録します。これによりモデルから遡ってトレーニング実行と入力データセットを特定でき、監査で求められるリネージの追跡が可能になります。Audit Logs は API 呼び出し履歴、Cloud Asset Inventory はリソース構成の履歴であり、いずれもデータ系譜そのものは表現しません。",
+    ko: "ML Metadata는 데이터셋이나 모델 등의 아티팩트와, 그것들을 생성 / 소비한 실행과의 관계를 그래프 구조로 기록합니다. 이로써 모델에서 거슬러 올라가 학습 실행과 입력 데이터셋을 특정할 수 있어, 감사에서 요구되는 리니지 추적이 가능해집니다. Audit Logs는 API 호출 이력, Cloud Asset Inventory는 리소스 구성 이력이며, 어느 쪽도 데이터 계보 자체는 표현하지 않습니다."
+  },
+  refs: [],
+  keywords: [
+    ["どのデータセットとどのトレーニング実行から生成されたか", "데이터 → 실행 → 모델의 <mark>리니지(계보)</mark>", "D"],
+    ["入出力の依存関係を体系的に記録", "아티팩트·실행·이벤트를 <mark>그래프</mark>로 자동 기록", "C 제외"],
+    ["Cloud Audit Logs", "누가 언제 어떤 API를 호출했나(데이터 계보 아님)", "B 제외"],
+    ["Cloud Asset Inventory", "리소스 구성·변경 이력(ML 아티팩트 관계 아님)", "A 제외"],
+    ["監査（監査部門）", "“감사”라는 말에 Audit Logs로 끌리게 하는 함정", "B 함정"]
+  ],
+  keywordNote: "일본어 표기: リネージ = lineage, データ系譜 = data lineage(데이터 계보), アーティファクト = artifact, 実行 = execution, 依存関係 = dependency, 監査ログ = audit log(Cloud Audit Logs), 構成変更履歴 = configuration change history. 서비스 이름은 문제집 “Agent Platform ML Metadata”(옛 Vertex ML Metadata).",
+  whyWrong: "",
+  whyRight: "<p>요구는 “모델 → 학습 실행 → 입력 데이터셋”을 <b>거꾸로 따라가는 것</b>, 즉 <mark>리니지</mark>입니다. ML Metadata는 세 가지 요소를 그래프로 저장합니다.</p>\n<div class=\"tbl\"><table><thead><tr><th>요소</th><th>예</th></tr></thead><tbody>\n<tr><td>아티팩트(Artifact)</td><td>데이터셋, 전처리 결과, 모델, 평가 지표</td></tr>\n<tr><td>실행(Execution)</td><td>전처리 단계, 학습 작업, 평가 단계</td></tr>\n<tr><td>이벤트(Event)</td><td>“이 실행이 이 아티팩트를 <b>입력</b>으로 썼다 / <b>출력</b>했다”</td></tr>\n</tbody></table></div>\n<p><mark>Agent Platform Pipelines</mark>로 돌리면 단계마다 입력·출력이 <b>자동으로</b> 기록되므로, 사람이 적지 않아도 프로덕션 모델에서 학습 데이터까지 콘솔의 리니지 그래프로 따라갈 수 있습니다.</p>",
+  others: {
+    A: "Cloud Asset Inventory는 VM·버킷·IAM 정책 같은 <b>리소스 구성</b>과 그 변경 이력을 봅니다. 어떤 데이터로 어떤 모델이 나왔는지는 모릅니다.",
+    B: "“감사” 요구라서 끌리기 쉬운 함정입니다. Audit Logs는 누가 언제 어떤 API를 호출했는지는 남기지만, 데이터셋→실행→모델의 입출력 관계를 구조로 표현하지 않습니다.",
+    C: "설명란에 손으로 적는 운영 규칙은 누락·불일치가 생겨 감사 요건의 “체계적” 추적이 되지 않습니다."
+  },
+  rules: [
+    ["모델이 어떤 데이터·실행에서 나왔는지 추적(리니지)", "ML Metadata(Pipelines가 자동 기록)"],
+    ["실행별 파라미터·지표 비교", "Experiments(Q12)"],
+    ["누가 언제 어떤 API를 호출했나", "Cloud Audit Logs"],
+    ["리소스 구성·변경 이력", "Cloud Asset Inventory"],
+    ["BigQuery 테이블 간 데이터 계보", "Knowledge Catalog(옛 Dataplex) 데이터 리니지"]
+  ],
+  oneLine: "모델 → 학습 실행 → 데이터셋을 거슬러 추적(리니지)하려면 ML Metadata. “감사”라는 말에 Audit Logs로 끌리지 말 것.",
+  tip: "ML Metadata는 직접 API로 쓰기보다 <b>Pipelines·Experiments를 쓰면 자동으로 채워지는</b> 저장소로 이해하면 됩니다. 그래서 “리니지를 자동으로 남기려면 학습을 파이프라인으로 돌린다”가 실무 답이 됩니다. Model Registry의 모델 버전 화면에서도 이 리니지를 따라 학습 파이프라인 실행으로 이동할 수 있습니다. BigQuery 테이블 사이의 계보는 Knowledge Catalog(옛 Dataplex)의 데이터 리니지가 담당하므로 범위를 구분해 두세요."
 }
 ];
