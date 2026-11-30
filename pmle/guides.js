@@ -135,13 +135,13 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-11-30",
-  related: [8, 9, 10, 11, 12, 13, 14],
+  related: [8, 9, 10, 11, 12, 13, 14, 15],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>チーム内およびチーム間の連携によるデータとモデルの管理</b>(시험 내용의 약 16%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>7</td><td>2</td><td>1</td></tr>
+    <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -158,7 +158,7 @@ var GUIDES = [
 <section>
   <h2>2.2 ノートブック（Gemini Enterprise Agent Platform Workbench、Colab Enterprise など）を使用したモデルのプロトタイピング (노트북으로 모델 프로토타이핑)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>노트북 환경 구축·실행 시 협업·보안 모범 사례<br><small>ノートブック環境の構築と実行時におけるコラボレーションとセキュリティのベスト プラクティスの適用</small></td><td>인터넷 금지 → <mark>외부 IP 없음 + Private Google Access</mark>(Google API만 내부 경로) + <mark>VPC Service Controls</mark>(반출 방지). Cloud NAT는 인터넷으로 <b>내보내는</b> 장치라 오답. 인증은 연결된 서비스 계정(키 JSON 배포 금지)</td><td><button class="qref" data-id="11">Q11</button> ✕</td></tr>
+    <tr><td>노트북 환경 구축·실행 시 협업·보안 모범 사례<br><small>ノートブック環境の構築と実行時におけるコラボレーションとセキュリティのベスト プラクティスの適用</small></td><td>인터넷 금지 → <mark>외부 IP 없음 + Private Google Access</mark>(Google API만 내부 경로) + <mark>VPC Service Controls</mark>(반출 방지). Cloud NAT는 인터넷으로 <b>내보내는</b> 장치라 오답. 인증은 연결된 서비스 계정(키 JSON 배포 금지). <mark>Colab Enterprise</mark> = 노트북·런타임이 <b>프로젝트 리소스</b> → IAM·조직 정책, 런타임 템플릿으로 머신·네트워크 표준화(개인 Colab과 차이)</td><td><button class="qref" data-id="11">Q11</button> ✕ <button class="qref" data-id="15">Q15</button></td></tr>
     <tr><td>Workbench·Colab Enterprise에서 PyTorch·sklearn·JAX로 모델 개발<br><small>Agent Platform Workbench または Colab Enterprise ノートブックでの一般的なフレームワーク（PyTorch、sklearn、JAX など）を使用したモデル開発</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>노트북에서 Model Garden의 기반 모델·오픈소스 모델로 프로토타입<br><small>ノートブック環境における、Model Garden のさまざまな基盤モデルとオープンソースモデルを使用したプロトタイプモデルの作成</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-11-30",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -357,7 +357,7 @@ var GUIDES = [
     <tr><td class="strong">Model as a Service (MaaS)</td><td>Model Garden の<mark>サービスとしてのモデル</mark></td><td>Model Garden에서 서버 관리 없이 API로 쓰는 모델. 문제집 표기는 マネージド API（Model as a Service）(<button class="qref" data-id="5">Q5</button>)</td></tr>
     <tr><td class="strong">personally identifiable information (PII)</td><td><mark>個人を特定できる情報 [PII]</mark> / 機密情報</td><td>데이터 프라이버시(2.1). 비식별화는 Sensitive Data Protection</td></tr>
     <tr><td class="strong">in-memory Python framework</td><td>インメモリ Python フレームワーク</td><td>pandas 등. 작은 데이터 전처리(2.1)</td></tr>
-    <tr><td class="strong">notebook / prototyping</td><td><mark>ノートブック</mark> / <mark>プロトタイピング</mark></td><td>Agent Platform Workbench, Colab Enterprise(2.2)</td></tr>
+    <tr><td class="strong">notebook / prototyping</td><td><mark>ノートブック</mark> / <mark>プロトタイピング</mark></td><td>Agent Platform Workbench, Colab Enterprise(2.2). Colab Enterprise 문제집 표기: <mark>ランタイム テンプレート</mark>, 組織のポリシー(<button class="qref" data-id="15">Q15</button>)</td></tr>
     <tr><td class="strong">ML experiments (tracking)</td><td><mark>ML テスト</mark>のトラッキングと実行</td><td>가이드 2.3 표기. 여기서 “テスト”는 소프트웨어 테스트가 아니라 <b>실험(experiment)</b>. 문제집은 実験 / 実行(run) / 横並びで比較(<button class="qref" data-id="12">Q12</button>)</td></tr>
     <tr><td class="strong">LLM-as-a-Judge</td><td>LLM-as-a-Judge(영어 그대로)</td><td>LLM이 다른 모델 출력을 채점하는 생성 AI 평가(2.3). 문제집: 評価用のモデル, 採点, 参照回答 = 참조 답변, <mark>根拠への忠実性</mark> = 근거 충실성(groundedness)(<button class="qref" data-id="14">Q14</button>)</td></tr>
     <tr><td class="strong">artifact / version / lineage</td><td>アーティファクト / バージョン / <mark>リネージ</mark></td><td>Experiments, ML Metadata로 추적(2.3). 문제집은 データ系譜 = 데이터 계보, 依存関係 = 의존 관계(<button class="qref" data-id="13">Q13</button>)</td></tr>

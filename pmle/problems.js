@@ -795,5 +795,61 @@ var PROBLEMS = [
   ],
   oneLine: "자유 서술 생성 결과의 품질은 LLM-as-a-judge로 채점한다. 근거 충실성은 참조 답변 없이 질문·컨텍스트·답변으로 볼 수 있다.",
   tip: "LLM-as-a-judge는 편향(자기 모델 출력 선호, 긴 답변 선호, 보기 순서 편향)이 있으므로, 처음에 소량의 사람 평가로 판정 결과와 사람 판단이 일치하는지 교정해 두는 것이 좋습니다. RAG에서는 답변 품질과 별도로 <b>검색 품질</b>(필요한 문서를 가져왔는가: 컨텍스트 재현율·정밀도)도 따로 평가해야, 문제가 검색 쪽인지 생성 쪽인지 구분할 수 있습니다."
+},
+{
+  id: 15,
+  title: "Colab Enterprise의 특징(조직 네트워크 정책·접근 제어 아래 관리) → 노트북·런타임이 Google Cloud 프로젝트 리소스로 관리되고 IAM으로 제어",
+  added: "2026-11-30",
+  tags: ["Colab Enterprise", "노트북", "런타임 템플릿", "IAM", "조직 정책", "Workbench"],
+  mine: "C",
+  correct: "C",
+  section: "2.2",
+  freq: "high",
+  freqNote: "시험 가이드 2.2 제목에 “ノートブック（… Workbench、Colab Enterprise など）”로 이름이 직접 나오고, “コラボレーションとセキュリティのベスト プラクティス”가 출제 항목입니다. <b>“Colab Enterprise = 개인 Colab과 달리 프로젝트 리소스(IAM·조직 정책·런타임 템플릿)”</b>를 가져가면 됩니다.",
+  question: {
+    en: "データ サイエンス チームが Colab Enterprise でプロトタイピングを行っています。ノートブックの実行環境が組織のネットワーク ポリシーとアクセス制御の下で管理されることを重視しています。Colab Enterprise の特徴として正しいものはどれですか。",
+    ko: "데이터 사이언스 팀이 Colab Enterprise로 프로토타이핑을 하고 있습니다. 노트북 실행 환경이 조직의 네트워크 정책과 접근 제어 아래에서 관리되는 것을 중시합니다. Colab Enterprise의 특징으로 올바른 것은 무엇입니까?"
+  },
+  options: {
+    A: { en: "ランタイムは常にユーザー個人の Google アカウントに紐づき、プロジェクトの IAM や組織のポリシーでは制御できない", ko: "런타임은 항상 사용자 개인의 Google 계정에 연결되어, 프로젝트의 IAM이나 조직 정책으로는 제어할 수 없다" },
+    B: { en: "ノートブックのランタイムを起動するには必ず GPU アクセラレータの割り当てが必要である", ko: "노트북 런타임을 시작하려면 반드시 GPU 가속기 할당이 필요하다" },
+    C: { en: "ノートブックとランタイムが Google Cloud プロジェクトのリソースとして管理され、IAM で制御できる", ko: "노트북과 런타임이 Google Cloud 프로젝트의 리소스로 관리되어, IAM으로 제어할 수 있다" },
+    D: { en: "ノートブックのコードは特定のマネージド リポジトリにのみ保存できる", ko: "노트북 코드는 특정 관리형 저장소에만 저장할 수 있다" }
+  },
+  explanation: {
+    A: { en: "これは個人向け Colab の性質に近い説明です。Colab Enterprise はプロジェクト配下のリソースとして管理されます。", ko: "이것은 개인용 Colab의 성질에 가까운 설명입니다. Colab Enterprise는 프로젝트 아래의 리소스로 관리됩니다." },
+    B: { en: "ランタイム テンプレートでマシンタイプを選択でき、CPU のみの構成も利用できます。GPU は必須ではありません。", ko: "런타임 템플릿으로 머신 유형을 선택할 수 있고, CPU만 있는 구성도 이용할 수 있습니다. GPU는 필수가 아닙니다." },
+    C: { en: "正解です。Colab Enterprise のノートブックとランタイムは Google Cloud のリソースとして扱われ、IAM による権限管理と組織のポリシー適用の対象になります。", ko: "정답입니다. Colab Enterprise의 노트북과 런타임은 Google Cloud 리소스로 취급되어, IAM에 의한 권한 관리와 조직 정책 적용의 대상이 됩니다." },
+    D: { en: "コードの保存先は Git リポジトリでも Cloud Storage でもよく、特定のサービスに限定される制約はありません。", ko: "코드 저장 위치는 Git 저장소든 Cloud Storage든 상관없으며, 특정 서비스로 한정되는 제약은 없습니다." }
+  },
+  explanationAll: {
+    en: "Colab Enterprise は、ノートブックとランタイムを Google Cloud プロジェクトのリソースとして扱う点が個人向け Colab との大きな違いです。IAM による権限付与、ランタイム テンプレートによるマシン構成やネットワークの標準化が可能で、組織のセキュリティ ポリシーの下でノートブック環境を運用できます。GPU の使用は必須ではなく、コードの保存先も限定されません。",
+    ko: "Colab Enterprise는 노트북과 런타임을 Google Cloud 프로젝트의 리소스로 취급한다는 점이 개인용 Colab과의 큰 차이입니다. IAM에 의한 권한 부여, 런타임 템플릿에 의한 머신 구성과 네트워크의 표준화가 가능하며, 조직의 보안 정책 아래에서 노트북 환경을 운영할 수 있습니다. GPU 사용은 필수가 아니고, 코드 저장 위치도 한정되지 않습니다."
+  },
+  refs: [],
+  keywords: [
+    ["組織のネットワーク ポリシーとアクセス制御", "프로젝트 리소스로 관리 → <mark>IAM·조직 정책</mark> 적용", "C"],
+    ["ユーザー個人の Google アカウントに紐づく", "개인용 Colab의 성질(Enterprise 아님)", "A 제외"],
+    ["必ず GPU", "런타임 템플릿에서 CPU만 있는 머신도 선택 가능", "B 제외"],
+    ["特定のマネージド リポジトリにのみ", "저장 위치 제약 없음", "D 제외"],
+    ["ランタイム テンプレート", "머신 유형·네트워크(VPC)·디스크를 관리자가 표준화", "C 보강"]
+  ],
+  keywordNote: "일본어 표기: ランタイム = runtime, ランタイム テンプレート = runtime template, 組織のポリシー = organization policy, アクセス制御 = access control, プロトタイピング = prototyping. Colab Enterprise는 영어 그대로(가이드 2.2).",
+  whyWrong: "",
+  whyRight: "<p>Colab Enterprise와 개인용 Colab의 차이는 “<b>누구의 것인가</b>”입니다.</p>\n<div class=\"tbl\"><table><thead><tr><th></th><th>개인용 Colab</th><th><mark>Colab Enterprise</mark></th></tr></thead><tbody>\n<tr><td>소속</td><td>개인 Google 계정</td><td><b>Google Cloud 프로젝트</b> 리소스</td></tr>\n<tr><td>권한</td><td>개인 공유</td><td><mark>IAM</mark>(노트북·런타임 역할)</td></tr>\n<tr><td>정책</td><td>조직 통제 밖</td><td>조직 정책, VPC Service Controls, CMEK 적용</td></tr>\n<tr><td>실행 환경</td><td>Google 공용</td><td><mark>런타임 템플릿</mark>으로 머신·네트워크·디스크 표준화</td></tr>\n</tbody></table></div>\n<p>그래서 “조직의 네트워크 정책과 접근 제어 아래에서 관리”라는 요구에 맞는 특징은 C입니다.</p>",
+  others: {
+    A: "개인용 Colab의 설명입니다. Colab Enterprise는 프로젝트 아래 리소스라 IAM·조직 정책으로 통제됩니다.",
+    B: "런타임 템플릿에서 머신 유형을 고르므로 CPU만 있는 런타임도 됩니다. GPU는 선택 사항입니다.",
+    D: "코드는 Git 저장소나 Cloud Storage 등 여러 곳에 둘 수 있고, 특정 관리형 저장소로 한정되지 않습니다."
+  },
+  rules: [
+    ["조직 통제 아래의 관리형 노트북, 설치 없이 바로", "Colab Enterprise(프로젝트 리소스, IAM, 런타임 템플릿)"],
+    ["노트북 VM을 세밀하게 커스터마이즈(라이브러리·컨테이너·유휴 종료)", "Agent Platform Workbench 인스턴스"],
+    ["관리자가 머신·네트워크 구성을 표준화", "Colab Enterprise 런타임 템플릿"],
+    ["인터넷 금지 노트북", "외부 IP 없음 + Private Google Access + VPC SC(Q11)"],
+    ["“개인 계정에 연결, IAM으로 제어 불가”", "개인용 Colab(Enterprise 아님)"]
+  ],
+  oneLine: "Colab Enterprise는 노트북·런타임이 프로젝트 리소스라서 IAM·조직 정책·런타임 템플릿으로 통제된다. 개인용 Colab과의 차이가 핵심.",
+  tip: "Workbench와 Colab Enterprise 중 고르는 문제도 나옵니다. 설치·관리 없이 바로 쓰고 BigQuery·Agent Platform과 붙여 협업하려면 Colab Enterprise, VM 수준의 커스터마이즈(커스텀 컨테이너, 시작 스크립트, 특정 GPU 상시 할당)가 필요하면 Workbench 인스턴스를 떠올리면 됩니다. Colab Enterprise는 BigQuery Studio의 노트북으로도 쓰입니다."
 }
 ];
