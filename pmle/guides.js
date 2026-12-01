@@ -178,13 +178,13 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-01",
-  related: [16, 17, 18, 19],
+  related: [16, 17, 18, 19, 20],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>プロトタイプの ML モデルへのスケーリング</b>(시험 내용의 약 21%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>4</td><td>0</td><td>3</td></tr>
+    <tr><td>1세트</td><td>5</td><td>0</td><td>4</td></tr>
   </tbody></table></div>
 </section>
 
@@ -205,7 +205,7 @@ var GUIDES = [
     <tr><td>여러 소스의 정형·비정형 데이터를 학습 파이프라인에 수집<br><small>さまざまなソースからの構造化データと非構造化データのトレーニング パイプラインへの取り込み</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>여러 SDK로 학습(커스텀 트레이닝, GKE의 Kubeflow, AutoML, 표 형식 워크플로)<br><small>さまざまなソフトウェア開発キット（SDK）を使用したモデルのトレーニング（Agent Platform カスタム トレーニング、GKE 上の Kubeflow、Agent Platform AutoML、表形式ワークフローなど）と、Google Cloud でのトレーニングの整理</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>학습 실패 문제 해결<br><small>ML モデルのトレーニング失敗のトラブルシューティング</small></td><td>첫 단계 OOM → <mark>배치 크기 축소 + 스트리밍 입력(tf.data)</mark>, 그다음 머신 메모리 증설. 학습률·에포크는 메모리와 무관(NaN 손실이면 학습률). 입력 병목이면 prefetch·병렬 읽기</td><td><button class="qref" data-id="17">Q17</button> △</td></tr>
-    <tr><td>하이퍼파라미터 튜닝<br><small>ハイパーパラメータ チューニング</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>하이퍼파라미터 튜닝<br><small>ハイパーパラメータ チューニング</small></td><td>시도 1회 비용 큼 + 파라미터 많음 → <mark>베이즈 최적화</mark>(Agent Platform 하이퍼파라미터 튜닝 기본, Vizier). 그리드는 조합 폭발, 랜덤은 과거 결과 미활용. 병렬 시도↑ → 시간↓ 효율↓. 조기 중단으로 비용 절감</td><td><button class="qref" data-id="20">Q20</button> △</td></tr>
     <tr><td>기반 모델 미세 조정과 튜닝을 검토할 시점<br><small>Agent Platform や Model Garden の基盤モデルのファインチューニングと、チューニングを検討すべきタイミング</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
 </section>
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-01",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -364,7 +364,7 @@ var GUIDES = [
     <tr><td class="strong">LLM-as-a-Judge</td><td>LLM-as-a-Judge(영어 그대로)</td><td>LLM이 다른 모델 출력을 채점하는 생성 AI 평가(2.3). 문제집: 評価用のモデル, 採点, 参照回答 = 참조 답변, <mark>根拠への忠実性</mark> = 근거 충실성(groundedness)(<button class="qref" data-id="14">Q14</button>)</td></tr>
     <tr><td class="strong">artifact / version / lineage</td><td>アーティファクト / バージョン / <mark>リネージ</mark></td><td>Experiments, ML Metadata로 추적(2.3). 문제집은 データ系譜 = 데이터 계보, 依存関係 = 의존 관계(<button class="qref" data-id="13">Q13</button>)</td></tr>
     <tr><td class="strong">interpretability / explainability</td><td><mark>解釈可能性</mark>(3.1) / <mark>説明可能性</mark>(6.1)</td><td>해석 가능성 = 사람이 이해하기 쉬운 모델을 고르는 문제, 설명 가능성 = 예측 근거(특징 기여도)를 보여 주는 기능. 문제집: <mark>特徴量アトリビューション</mark>, 勾配ブースティング決定木 = GBDT, 与信スコアリング = 여신 스코어링(<button class="qref" data-id="16">Q16</button>)</td></tr>
-    <tr><td class="strong">hyperparameter tuning</td><td><mark>ハイパーパラメータ チューニング</mark></td><td>3.2</td></tr>
+    <tr><td class="strong">hyperparameter tuning</td><td><mark>ハイパーパラメータ チューニング</mark></td><td>3.2. 문제집: <mark>ベイズ最適化</mark> / グリッド探索 / ランダム探索, 試行 = trial, 代理モデル = 대리 모델(<button class="qref" data-id="20">Q20</button>)</td></tr>
     <tr><td class="strong">tabular workflows</td><td><mark>表形式ワークフロー</mark></td><td>AutoML 표 형식 학습 파이프라인(3.2)</td></tr>
     <tr><td class="strong">custom training</td><td>Agent Platform <mark>カスタム トレーニング</mark></td><td>3.2</td></tr>
     <tr><td class="strong">data parallelism / model parallelism</td><td><mark>データ並列処理</mark> / <mark>モデル並列処理</mark></td><td>분산 학습 전략(3.3). 모델이 안 들어가면 モデル並列(<button class="qref" data-id="18">Q18</button>). 문제집: 層分割 = 층 분할, テンソル分割 = 텐서 분할, ゼロから = 처음부터</td></tr>
