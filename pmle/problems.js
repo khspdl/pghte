@@ -1359,5 +1359,62 @@ var PROBLEMS = [
   ],
   oneLine: "정시 1회·실시간 불필요면 배치 추론, 데이터가 BigQuery면 BigQuery ML + 예약 쿼리. 엣지는 현장 오프라인·초저지연이 필요할 때만.",
   tip: "Agent Platform 배치 예측은 엔드포인트에 배포하지 않은 모델(Model Registry)로 바로 실행할 수 있고, 입력·출력으로 BigQuery 테이블이나 Cloud Storage를 지정합니다. 결과를 앱이 낮은 지연으로 읽어야 하면 배치 결과를 Bigtable·Memorystore 같은 저장소에 미리 넣어 두는 “사전 계산(precompute)” 패턴도 자주 나옵니다(4.1)."
+},
+{
+  id: 25,
+  title: "Ray 라이브러리를 쓰는 Python 강화 학습 실험을 여러 노드에 분산, 관리형 환경에서 클러스터 관리 부담 감소 → Ray on Agent Platform 클러스터",
+  added: "2026-12-01",
+  tags: ["Ray", "Ray on Agent Platform", "분산 처리", "강화 학습", "기존 코드 재사용", "관리형 클러스터"],
+  mine: "B",
+  correct: "B",
+  section: ["3.2", "5.1"],
+  freq: "high",
+  freqNote: "Ray on Agent Platform은 시험 가이드 5.1 “パイプラインの構築とオーケストレーション（Agent Platform Pipelines、Managed Service for Apache Airflow、Ray on Gemini Enterprise Agent Platform など）”에 이름이 직접 나오고, 문제집은 3.2 학습 실행 환경으로 출제했습니다. <b>“기존 코드가 Ray → Ray on Agent Platform(관리형 Ray 클러스터), Beam·Spark로 다시 쓰지 않음”</b>을 가져가면 됩니다.",
+  question: {
+    en: "研究チームが、Python で書かれた強化学習の実験を多数のノードに分散して実行したいと考えています。既存のコードは Ray のライブラリを利用しており、Google Cloud のマネージド環境で実行しつつクラスタ管理の負担を減らしたいです。最も適した選択肢はどれですか。",
+    ko: "연구 팀이 Python으로 작성된 강화 학습 실험을 다수의 노드에 분산해 실행하고 싶어 합니다. 기존 코드는 Ray 라이브러리를 이용하고 있으며, Google Cloud의 관리형 환경에서 실행하면서 클러스터 관리 부담을 줄이고 싶습니다. 가장 적합한 선택지는 무엇입니까?"
+  },
+  options: {
+    A: { en: "Dataflow で Apache Beam に書き換えて実行する", ko: "Dataflow에서 Apache Beam으로 다시 작성해 실행한다" },
+    B: { en: "Ray on Agent Platform でクラスタを作成して実行する", ko: "Ray on Agent Platform으로 클러스터를 만들어 실행한다" },
+    C: { en: "Managed Service for Apache Spark で PySpark に書き換える", ko: "Managed Service for Apache Spark에서 PySpark로 다시 작성한다" },
+    D: { en: "Cloud Run functions を多数並列に起動して実行する", ko: "Cloud Run functions를 다수 병렬로 시작해 실행한다" }
+  },
+  explanation: {
+    A: { en: "Beam はデータ処理パイプライン向けのモデルで、Ray ベースの強化学習コードをそのまま実行する基盤ではありません。書き換えコストも大きくなります。", ko: "Beam은 데이터 처리 파이프라인용 모델로, Ray 기반 강화 학습 코드를 그대로 실행하는 기반이 아닙니다. 다시 작성하는 비용도 커집니다." },
+    B: { en: "正解です。Ray のワークロードをマネージドなクラスタ上で実行できるため、既存の Ray コードを活かしつつインフラ管理の負担を減らせます。", ko: "정답입니다. Ray 워크로드를 관리형 클러스터에서 실행할 수 있으므로, 기존 Ray 코드를 살리면서 인프라 관리 부담을 줄일 수 있습니다." },
+    C: { en: "Spark はデータ処理と分散 SQL に強みがある基盤で、Ray 前提の強化学習コードを移植するには大幅な書き換えが必要です。", ko: "Spark는 데이터 처리와 분산 SQL에 강점이 있는 기반으로, Ray 전제의 강화 학습 코드를 이식하려면 대폭적인 재작성이 필요합니다." },
+    D: { en: "関数実行基盤は実行時間やステートフルな分散協調の面で制約が大きく、強化学習の分散トレーニングには適しません。", ko: "함수 실행 기반은 실행 시간이나 상태 유지 분산 협조 면에서 제약이 커서, 강화 학습의 분산 학습에는 적합하지 않습니다." }
+  },
+  explanationAll: {
+    en: "既存コードが Ray に依存している場合、Ray on Agent Platform（旧 Ray on Vertex AI）を使えばマネージドな Ray クラスタ上でそのまま実行でき、クラスタの構築や管理の負担を大きく減らせます。Beam や Spark への書き換えは移植コストが高く、関数実行基盤は分散トレーニングのワークロードに適しません。",
+    ko: "기존 코드가 Ray에 의존하고 있는 경우, Ray on Agent Platform(옛 Ray on Vertex AI)을 쓰면 관리형 Ray 클러스터에서 그대로 실행할 수 있어, 클러스터 구축이나 관리 부담을 크게 줄일 수 있습니다. Beam이나 Spark로의 재작성은 이식 비용이 높고, 함수 실행 기반은 분산 학습 워크로드에 적합하지 않습니다."
+  },
+  refs: [],
+  concepts: "<p><b>Ray</b>는 <mark>Python 코드를 여러 대의 머신으로 손쉽게 분산 실행</mark>하게 해 주는 오픈소스 프레임워크입니다. 원래 UC 버클리 연구실에서 강화 학습을 위해 만들어졌고, 지금은 OpenAI 등 대규모 AI 학습·서빙에도 쓰입니다.</p>\n<h4>핵심 아이디어: 함수에 데코레이터 하나</h4>\n<pre><code>import ray\nray.init()   # 클러스터에 연결(Ray on Agent Platform이면 그 클러스터 주소)\n\n@ray.remote               # 이 함수를 원격(다른 노드)에서 실행 가능하게\ndef run_episode(seed):\n    ...  # 시뮬레이션 1회\n    return reward\n\n# 1,000개를 클러스터 전체에 동시에 뿌림 → 결과를 모음\nfutures = [run_episode.remote(s) for s in range(1000)]\nrewards = ray.get(futures)</code></pre>\n<p>평소 쓰던 Python 함수·클래스에 <code>@ray.remote</code>만 붙이면 Ray가 알아서 노드에 나눠 실행합니다. Spark·Beam처럼 “데이터 처리 모델”에 맞춰 코드를 다시 쓸 필요가 없다는 점이 가장 큰 차이입니다.</p>\n<div class=\"tbl\"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody>\n<tr><td>태스크(task)</td><td><code>@ray.remote</code> 함수 호출 1회. 상태 없음</td></tr>\n<tr><td>액터(actor)</td><td><code>@ray.remote</code> 클래스의 인스턴스. <b>상태를 가진</b> 원격 작업자(강화 학습의 환경·시뮬레이터에 적합)</td></tr>\n<tr><td>헤드 노드 / 워커 노드</td><td>클러스터를 지휘하는 노드 / 실제 계산하는 노드(GPU 포함 가능)</td></tr>\n<tr><td>Ray 라이브러리</td><td><b>RLlib</b>(강화 학습), <b>Ray Train</b>(분산 학습, PyTorch·TF), <b>Ray Tune</b>(하이퍼파라미터 튜닝), <b>Ray Data</b>(데이터 로딩·전처리), <b>Ray Serve</b>(모델 서빙)</td></tr>\n</tbody></table></div>\n<h4>Ray를 Google Cloud에서 돌리는 방법</h4>\n<div class=\"tbl\"><table><thead><tr><th>방법</th><th>관리 부담</th><th>맞는 상황</th></tr></thead><tbody>\n<tr><td><mark>Ray on Agent Platform</mark>(옛 Ray on Vertex AI)</td><td>낮음(클러스터 생성·확장을 Google이 관리)</td><td>Ray 코드를 그대로, 관리형으로. 이 문제의 정답</td></tr>\n<tr><td>GKE + KubeRay</td><td>중간(Kubernetes 운영 필요)</td><td>기존 GKE에서 다른 워크로드와 자원 공유(Q22와 같은 논리)</td></tr>\n<tr><td>Compute Engine에 직접 설치</td><td>높음</td><td>시험에서는 거의 오답</td></tr>\n</tbody></table></div>\n<p><b>다른 분산 처리 도구와의 구분</b>: Beam(Dataflow) = 데이터 파이프라인(배치·스트리밍 변환, Q8), Spark = 대규모 데이터 처리·SQL, <mark>Ray = 범용 Python 분산 계산</mark>(강화 학습, 시뮬레이션, 분산 학습·튜닝, 서빙). “기존 코드가 Ray”라는 말이 나오면 다른 도구로 다시 쓰는 선택지는 모두 오답입니다.</p>",
+  keywords: [
+    ["既存のコードは Ray のライブラリを利用", "기존 자산 유지 = <mark>Ray 그대로 실행</mark>", "A·C 제외"],
+    ["マネージド環境 / クラスタ管理の負担を減らす", "관리형 Ray 클러스터 = <mark>Ray on Agent Platform</mark>", "B가 정답"],
+    ["強化学習を多数のノードに分散", "상태를 가진 분산 작업자(액터) 필요 → Ray의 강점", "D 제외"],
+    ["Apache Beam / PySpark に書き換え", "데이터 처리 모델. 재작성 비용 큼", "A·C"],
+    ["Cloud Run functions を多数並列", "실행 시간·상태 유지 분산 협조 제약", "D"]
+  ],
+  keywordNote: "일본어 표기: 強化学習 = reinforcement learning, 分散して実行 = 분산 실행, ノード = node, クラスタ管理 = cluster management, 書き換え = rewrite, 移植 = porting, ステートフル = stateful, 分散協調 = 분산 협조. 서비스 이름은 문제집 “Ray on Agent Platform（旧 Ray on Vertex AI）”, 시험 가이드 5.1 “Ray on Gemini Enterprise Agent Platform”.",
+  whyWrong: "",
+  whyRight: "<p>조건은 두 개입니다: <b>기존 코드가 Ray</b> + <b>관리형으로 클러스터 관리 부담을 줄이고 싶다</b>.</p>\n<p><mark>Ray on Agent Platform</mark>은 Ray 클러스터(헤드·워커 노드, GPU 포함)를 Agent Platform이 만들고 관리해 주는 서비스입니다. 노트북(Colab Enterprise·Workbench)이나 로컬에서 <code>ray.init(\"vertex_ray://...\")</code>로 접속해 <b>기존 Ray 코드를 그대로</b> 실행합니다. BigQuery 읽기·쓰기, Agent Platform 학습·엔드포인트 배포와도 연동됩니다.</p>\n<p>다른 선택지는 모두 “다른 도구로 다시 작성”하거나 “분산 학습에 맞지 않는 실행 기반”입니다.</p>",
+  others: {
+    A: "Beam(Dataflow)은 데이터 변환 파이프라인용 모델입니다. Ray 강화 학습 코드를 그대로 돌릴 수 없고 재작성 비용이 큽니다.",
+    C: "Spark는 데이터 처리·분산 SQL에 강하지만 Ray 전제 코드를 옮기려면 대폭 다시 써야 합니다.",
+    D: "Cloud Run functions는 짧은 요청 처리용이라 실행 시간 제한이 있고, 상태를 유지하며 서로 협조하는 분산 강화 학습에는 맞지 않습니다."
+  },
+  rules: [
+    ["기존 코드가 Ray + 관리형·관리 부담 최소", "Ray on Agent Platform"],
+    ["Ray를 기존 GKE에서 다른 워크로드와 공유", "GKE + KubeRay"],
+    ["데이터 변환 파이프라인(배치·스트리밍)", "Dataflow(Beam)"],
+    ["기존 Spark 코드·대규모 SQL 처리", "Managed Service for Apache Spark"],
+    ["기존 코드를 다른 프레임워크로 재작성", "거의 항상 오답(이식 비용)"]
+  ],
+  oneLine: "기존 코드가 Ray면 Ray on Agent Platform으로 관리형 클러스터에서 그대로 실행한다. Beam·Spark로 다시 쓰지 않는다.",
+  tip: "Ray on Agent Platform 클러스터는 사용하지 않을 때 삭제해야 비용이 멈춥니다(상시 과금). Ray Train으로 분산 학습한 모델은 Model Registry에 등록해 엔드포인트로 서빙할 수 있고, Ray Data로 BigQuery 데이터를 직접 읽을 수 있습니다. 시험 가이드 5.1에는 파이프라인 오케스트레이션 도구로 이름이 나오므로, “Pipelines vs Airflow vs Ray” 구분도 함께 정리해 두세요: Pipelines = ML 워크플로(KFP·TFX), Airflow = 일반 데이터·작업 스케줄링, Ray = Python 분산 계산."
 }
 ];
