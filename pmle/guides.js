@@ -178,13 +178,13 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-01",
-  related: [16, 17, 18, 19, 20, 21, 22, 23],
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>プロトタイプの ML モデルへのスケーリング</b>(시험 내용의 약 21%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>8</td><td>1</td><td>4</td></tr>
+    <tr><td>1세트</td><td>9</td><td>2</td><td>4</td></tr>
   </tbody></table></div>
 </section>
 
@@ -193,7 +193,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>모델 유형 선택(ARIMA, DNN, LLM)<br><small>モデルタイプの選択（ARIMA、DNN、LLM など）</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>제품 선택(AutoML, BigQuery ML, Agent Platform Pipelines)<br><small>プロダクトの選択（Agent Platform AutoML、BigQuery ML、Agent Platform Pipelines など）</small></td><td>—</td><td>미출제</td></tr>
-    <tr><td>배포 전략 선택<br><small>デプロイ戦略の選択</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>배포 전략 선택<br><small>デプロイ戦略の選択</small></td><td>정시 1회·실시간 불필요 → <mark>배치 추론</mark>(예약 실행, 결과는 테이블). 데이터가 BigQuery면 <mark>BigQuery ML + ML.PREDICT 예약 쿼리</mark>. 즉시 응답 → 온라인 엔드포인트. 엣지는 현장 오프라인·초저지연일 때만(매장 수가 많다는 이유로 엣지 X)</td><td><button class="qref" data-id="24">Q24</button> ✕</td></tr>
     <tr><td>해석 가능성 요건이 있는 모델 기법<br><small>解釈可能性要件のあるモデル手法</small></td><td>표 데이터 + 개별 예측 설명 필수(규제) → <mark>트리 계열(GBDT) + 특징량 기여도</mark>(로컬 설명). Agent Platform은 Explainable AI, BigQuery ML은 ML.EXPLAIN_PREDICT. “정확도 최대화”만인 DNN·앙상블은 함정, 클러스터링은 스코어링 아님</td><td><button class="qref" data-id="16">Q16</button></td></tr>
   </tbody></table></div>
 </section>
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-01",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -355,6 +355,7 @@ var GUIDES = [
     <tr><td class="strong">Private Google Access / VPC Service Controls</td><td><mark>プライベート Google アクセス</mark>(옛 限定公開の Google アクセス, 문제집은 영어) / <mark>サービス境界</mark> / データの持ち出し</td><td>인터넷 금지 노트북(<button class="qref" data-id="11">Q11</button>). 外部 IP, 下り（外向き）通信 = egress, 多層防御 = 다층 방어</td></tr>
     <tr><td class="strong">mini-batch size / input pipeline / out of memory</td><td><mark>ミニバッチ サイズ</mark> / <mark>入力パイプライン</mark> / 逐次ストリーミング</td><td>학습 OOM 대책(<button class="qref" data-id="17">Q17</button>). 学習率 = 학습률, エポック数 = 에포크 수, ワーカー = 워커</td></tr>
     <tr><td class="strong">accelerator / matrix operations / worker pool</td><td><mark>アクセラレータ</mark> / <mark>行列演算</mark> / ワーカー プール</td><td>가속기 선택(<button class="qref" data-id="19">Q19</button>). 高精度な数値計算 = 고정밀 계산, カスタム演算 = 커스텀 연산, 頻繁な分岐 = 잦은 분기</td></tr>
+    <tr><td class="strong">batch inference / online endpoint / scheduled query</td><td><mark>バッチ推論</mark>(문서 표기 バッチ予測) / オンライン推論エンドポイント / <mark>スケジュール クエリ</mark></td><td>배포 전략(<button class="qref" data-id="24">Q24</button>). 常時稼働 = 상시 가동, 本番化 = 프로덕션화, アイドル時のコスト = 유휴 비용</td></tr>
     <tr><td class="strong">industry-specific APIs</td><td><mark>業界固有の API</mark></td><td>Document AI API, Vision API, Translate API</td></tr>
     <tr><td class="strong">Model as a Service (MaaS)</td><td>Model Garden の<mark>サービスとしてのモデル</mark></td><td>Model Garden에서 서버 관리 없이 API로 쓰는 모델. 문제집 표기는 マネージド API（Model as a Service）(<button class="qref" data-id="5">Q5</button>)</td></tr>
     <tr><td class="strong">personally identifiable information (PII)</td><td><mark>個人を特定できる情報 [PII]</mark> / 機密情報</td><td>데이터 프라이버시(2.1). 비식별화는 Sensitive Data Protection</td></tr>
