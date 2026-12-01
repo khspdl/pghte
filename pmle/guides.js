@@ -177,14 +177,14 @@ var GUIDES = [
 {
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
-  updated: "2026-11-30",
-  related: [16, 17, 18],
+  updated: "2026-12-01",
+  related: [16, 17, 18, 19],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>プロトタイプの ML モデルへのスケーリング</b>(시험 내용의 약 21%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>3</td><td>0</td><td>2</td></tr>
+    <tr><td>1세트</td><td>4</td><td>0</td><td>3</td></tr>
   </tbody></table></div>
 </section>
 
@@ -213,7 +213,7 @@ var GUIDES = [
 <section>
   <h2>3.3 トレーニングに適したハードウェアの選択 (학습용 하드웨어 선택)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>컴퓨팅·가속기 옵션 평가(CPU, GPU, TPU)<br><small>コンピューティング オプションとアクセラレータ オプションの評価（CPU、GPU、TPU など）</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>컴퓨팅·가속기 옵션 평가(CPU, GPU, TPU)<br><small>コンピューティング オプションとアクセラレータ オプションの評価（CPU、GPU、TPU など）</small></td><td>행렬 연산 중심 + 커스텀 연산 없음 + 큰 배치 → <mark>TPU</mark>. TPU 미지원 연산·일부 CPU 실행 → GPU. 커스텀 C++ 연산 다수·빠른 프로토타입 → CPU. 고정밀·잦은 분기는 TPU 부적합. 로컬 SSD는 I/O만</td><td><button class="qref" data-id="19">Q19</button> △</td></tr>
     <tr><td>데이터 병렬·모델 병렬 분산 학습(GPU·TPU)<br><small>データ並列処理戦略とモデル並列処理戦略を用いた、GPU と TPU の分散トレーニングにおけるオプションの把握</small></td><td>모델이 디바이스 하나에 <b>안 들어감</b> → <mark>모델 병렬</mark>(층 분할·텐서 분할). 들어가면 데이터 병렬(전체 복사본, 처리량↑). 변형: 샤딩 데이터 병렬(FSDP·ZeRO). 실전은 둘을 조합</td><td><button class="qref" data-id="18">Q18</button> △</td></tr>
   </tbody></table></div>
 </section>
@@ -324,8 +324,8 @@ var GUIDES = [
 {
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
-  updated: "2026-11-30",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18],
+  updated: "2026-12-01",
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -354,6 +354,7 @@ var GUIDES = [
     <tr><td class="strong">deterministic tokenization / pseudonymization / masking</td><td><mark>暗号ベースのトークン化</mark> / <mark>決定的な仮名化</mark> / <mark>マスキング</mark></td><td>문제집 표기(<button class="qref" data-id="10">Q10</button>). 識別子 = 식별자, 参照整合性 = 참조 무결성, 不可逆 = 비가역</td></tr>
     <tr><td class="strong">Private Google Access / VPC Service Controls</td><td><mark>プライベート Google アクセス</mark>(옛 限定公開の Google アクセス, 문제집은 영어) / <mark>サービス境界</mark> / データの持ち出し</td><td>인터넷 금지 노트북(<button class="qref" data-id="11">Q11</button>). 外部 IP, 下り（外向き）通信 = egress, 多層防御 = 다층 방어</td></tr>
     <tr><td class="strong">mini-batch size / input pipeline / out of memory</td><td><mark>ミニバッチ サイズ</mark> / <mark>入力パイプライン</mark> / 逐次ストリーミング</td><td>학습 OOM 대책(<button class="qref" data-id="17">Q17</button>). 学習率 = 학습률, エポック数 = 에포크 수, ワーカー = 워커</td></tr>
+    <tr><td class="strong">accelerator / matrix operations / worker pool</td><td><mark>アクセラレータ</mark> / <mark>行列演算</mark> / ワーカー プール</td><td>가속기 선택(<button class="qref" data-id="19">Q19</button>). 高精度な数値計算 = 고정밀 계산, カスタム演算 = 커스텀 연산, 頻繁な分岐 = 잦은 분기</td></tr>
     <tr><td class="strong">industry-specific APIs</td><td><mark>業界固有の API</mark></td><td>Document AI API, Vision API, Translate API</td></tr>
     <tr><td class="strong">Model as a Service (MaaS)</td><td>Model Garden の<mark>サービスとしてのモデル</mark></td><td>Model Garden에서 서버 관리 없이 API로 쓰는 모델. 문제집 표기는 マネージド API（Model as a Service）(<button class="qref" data-id="5">Q5</button>)</td></tr>
     <tr><td class="strong">personally identifiable information (PII)</td><td><mark>個人を特定できる情報 [PII]</mark> / 機密情報</td><td>데이터 프라이버시(2.1). 비식별화는 Sensitive Data Protection</td></tr>
