@@ -1246,5 +1246,61 @@ var PROBLEMS = [
   ],
   oneLine: "기존 Kubeflow·GKE 자산을 유지하고 GPU를 다른 워크로드와 공유하려면 GKE의 Kubeflow. 관리 부담 최소가 우선이면 Agent Platform.",
   tip: "Kubeflow Pipelines(KFP) SDK로 만든 파이프라인은 Agent Platform Pipelines에서도 거의 그대로 실행됩니다. 그래서 “운영 부담을 줄이고 싶다”가 조건이면 GKE에서 Agent Platform Pipelines로 옮기는 것이 정답이 되고, 이 문제처럼 “기존 GKE 클러스터 운영 계속 + GPU 공유”가 조건이면 GKE에 남깁니다. 조건 한 줄로 답이 뒤집히므로 “관리 부담” vs “기존 클러스터·자원 공유” 중 어느 쪽이 나오는지 확인하세요."
+},
+{
+  id: 23,
+  title: "Cloud SQL 거래 데이터 + Cloud Storage CSV + 서드파티 API 환율을 결합해 학습 데이터셋 작성(수백 GB, 일일 갱신) → BigQuery에 집약하고 학습 시 내보내기·직접 읽기",
+  added: "2026-12-01",
+  tags: ["BigQuery", "학습 데이터 저장", "데이터 통합", "Cloud SQL", "Memorystore", "Firestore"],
+  mine: "D",
+  correct: "D",
+  section: "3.2",
+  freq: "high",
+  freqNote: "시험 가이드 3.2 “Google Cloud（Cloud Storage、BigQuery など）上のトレーニング データの整理”, “さまざまなソースからの構造化データと非構造化データのトレーニング パイプラインへの取り込み”에 해당합니다. <b>“여러 소스의 대규모 정형 데이터 결합·전처리 → BigQuery, 비정형 파일 → Cloud Storage”</b>를 가져가면 됩니다.",
+  question: {
+    en: "ML エンジニアが、Cloud SQL に蓄積された取引データと、Cloud Storage 上の CSV ファイル、さらにサードパーティ API から取得する為替レートを結合してトレーニング データセットを作成します。データ量は数百 GB で、日次で更新されます。トレーニング データの保管先として最も適したものはどれですか。",
+    ko: "ML 엔지니어가 Cloud SQL에 축적된 거래 데이터와 Cloud Storage의 CSV 파일, 그리고 서드파티 API에서 가져오는 환율을 결합해 학습 데이터셋을 만듭니다. 데이터 양은 수백 GB이고, 매일 갱신됩니다. 학습 데이터의 보관 위치로 가장 적합한 것은 무엇입니까?"
+  },
+  options: {
+    A: { en: "Cloud SQL に全データを集約し、トレーニング時に SELECT で読み出す", ko: "Cloud SQL에 모든 데이터를 집약하고, 학습 시 SELECT로 읽어 낸다" },
+    B: { en: "Memorystore に全データをロードし、トレーニング時にキーで取得する", ko: "Memorystore에 모든 데이터를 로드하고, 학습 시 키로 가져온다" },
+    C: { en: "Firestore にドキュメントとして格納し、コレクション単位で読み出す", ko: "Firestore에 문서로 저장하고, 컬렉션 단위로 읽어 낸다" },
+    D: { en: "BigQuery にデータを集約し、トレーニング時にエクスポートまたは直接読み込む", ko: "BigQuery에 데이터를 집약하고, 학습 시 내보내거나 직접 읽어 들인다" }
+  },
+  explanation: {
+    A: { en: "Cloud SQL はトランザクション処理向けのリレーショナル データベースで、数百 GB の分析用データセットの集約とスキャンには適していません。", ko: "Cloud SQL은 트랜잭션 처리용 관계형 데이터베이스로, 수백 GB의 분석용 데이터셋의 집약과 스캔에는 적합하지 않습니다." },
+    B: { en: "Memorystore はインメモリ キャッシュで、数百 GB のトレーニング データを保持する用途にもコストにも見合いません。", ko: "Memorystore는 인메모리 캐시로, 수백 GB의 학습 데이터를 보유하는 용도에도 비용에도 맞지 않습니다." },
+    C: { en: "Firestore はドキュメント指向のデータベースで、大規模な表形式データの一括スキャンや結合を伴う ML の前処理には向きません。", ko: "Firestore는 문서 지향 데이터베이스로, 대규모 표 형식 데이터의 일괄 스캔이나 결합을 수반하는 ML 전처리에는 맞지 않습니다." },
+    D: { en: "正解です。BigQuery は大規模な構造化データの集約と SQL による結合・前処理に適し、Agent Platform のトレーニングからデータソースとして利用できます。", ko: "정답입니다. BigQuery는 대규모 구조화 데이터의 집약과 SQL을 통한 결합·전처리에 적합하며, Agent Platform 학습에서 데이터 소스로 이용할 수 있습니다." }
+  },
+  explanationAll: {
+    en: "複数ソースの構造化データを結合して大規模なトレーニング データセットを作る場合、BigQuery への集約が定石です。SQL で結合と前処理を行え、Agent Platform のトレーニングやマネージド データセットのソースとして直接利用できます。Cloud SQL はトランザクション処理向け、Memorystore はキャッシュ、Firestore はドキュメント指向であり、いずれも大規模分析ワークロードの中核データストアには適しません。",
+    ko: "여러 소스의 구조화 데이터를 결합해 대규모 학습 데이터셋을 만드는 경우, BigQuery로의 집약이 정석입니다. SQL로 결합과 전처리를 할 수 있고, Agent Platform 학습이나 관리형 데이터셋의 소스로 직접 이용할 수 있습니다. Cloud SQL은 트랜잭션 처리용, Memorystore는 캐시, Firestore는 문서 지향이며, 모두 대규모 분석 워크로드의 핵심 데이터 스토어로는 적합하지 않습니다."
+  },
+  refs: [],
+  keywords: [
+    ["複数ソース（Cloud SQL・CSV・API）を結合", "SQL 결합·전처리 = <mark>BigQuery</mark>로 집약", "D"],
+    ["数百 GB / 日次更新", "분석용 대규모 스캔 → 데이터 웨어하우스", "A·B 제외"],
+    ["Cloud SQL", "트랜잭션(OLTP)용, 대규모 스캔에 부적합", "A 제외"],
+    ["Memorystore", "인메모리 캐시, 수백 GB 보관은 비용·용도 모두 부적합", "B 제외"],
+    ["Firestore", "문서 지향, 표 데이터 일괄 스캔·결합에 부적합", "C 제외"]
+  ],
+  keywordNote: "일본어 표기: 集約 = 집약(consolidate), 取引データ = 거래 데이터, 為替レート = 환율, 結合 = join, トランザクション処理 = OLTP, インメモリ キャッシュ = in-memory cache, ドキュメント指向 = document-oriented, マネージド データセット = managed dataset, エクスポート = export.",
+  whyWrong: "",
+  whyRight: "<p>“여러 소스의 <b>정형</b> 데이터를 <b>결합</b>해 <b>수백 GB</b>를 매일 갱신”은 분석용 데이터 웨어하우스의 일입니다. <mark>BigQuery</mark>에 모아 두면:</p>\n<ul><li>Cloud SQL은 <b>연합 쿼리</b>(또는 Datastream 복제)로, Cloud Storage CSV는 로드·외부 테이블로, API 환율은 Cloud Run 함수 등으로 적재해 <b>SQL로 결합</b>합니다.</li>\n<li>Agent Platform 학습에서 BigQuery 테이블을 직접 읽거나(BigQuery Storage Read API), 관리형 데이터셋·AutoML 표 형식의 소스로 바로 지정할 수 있습니다.</li></ul>\n<div class=\"tbl\"><table><thead><tr><th>저장소</th><th>용도</th></tr></thead><tbody>\n<tr><td><mark>BigQuery</mark></td><td>대규모 정형 데이터의 분석·결합·학습 데이터</td></tr>\n<tr><td>Cloud Storage</td><td>이미지·동영상·TFRecord 같은 파일(비정형)</td></tr>\n<tr><td>Cloud SQL</td><td>애플리케이션 트랜잭션(OLTP)</td></tr>\n<tr><td>Memorystore</td><td>저지연 캐시</td></tr>\n<tr><td>Firestore</td><td>앱의 문서 데이터</td></tr>\n</tbody></table></div>",
+  others: {
+    A: "Cloud SQL은 트랜잭션 처리용 RDB라 수백 GB를 집약해 통째로 스캔하는 분석 작업에는 맞지 않고, 운영 DB에 부하도 줍니다.",
+    B: "Memorystore는 인메모리 캐시라 수백 GB를 올리면 비용이 매우 크고, 키 단위 조회는 학습 데이터 일괄 읽기와 맞지 않습니다.",
+    C: "Firestore는 문서 지향 DB로, 표 데이터의 결합·일괄 스캔이 필요한 ML 전처리에 적합하지 않습니다."
+  },
+  rules: [
+    ["여러 소스의 대규모 정형 데이터를 결합해 학습 데이터로", "BigQuery에 집약(SQL 결합·전처리)"],
+    ["이미지·동영상·TFRecord 같은 파일", "Cloud Storage"],
+    ["Cloud SQL 데이터를 BigQuery에서", "연합 쿼리 또는 Datastream 복제"],
+    ["학습 시 BigQuery 읽기", "직접 읽기(Storage Read API) 또는 내보내기"],
+    ["Cloud SQL·Memorystore·Firestore", "대규모 분석·학습 데이터 저장소로는 부적합"]
+  ],
+  oneLine: "여러 소스의 대규모 정형 데이터를 결합한 학습 데이터는 BigQuery에 모은다. 파일(비정형)은 Cloud Storage.",
+  tip: "일일 갱신 파이프라인은 BigQuery 예약 쿼리나 Dataform, 또는 Managed Service for Apache Airflow(옛 Cloud Composer)로 자동화하고, 학습 파이프라인(Agent Platform Pipelines)이 그 테이블을 읽게 합니다. 학습 데이터의 특정 시점 스냅샷이 필요하면 BigQuery 테이블 스냅샷이나 날짜 파티션으로 재현성을 확보할 수 있습니다(Q13 리니지와 함께)."
 }
 ];
