@@ -1190,5 +1190,61 @@ var PROBLEMS = [
   ],
   oneLine: "지식이 부족하면 RAG, 형식·스타일이 안정되지 않고 좋은 입출력 쌍이 있으면 지도 미세 조정. few-shot을 이미 실패했다면 RAG로 예시를 넣어도 같은 문제다.",
   tip: "실무에서는 RAG와 미세 조정을 함께 쓰는 경우가 많습니다(미세 조정으로 형식·문체를, RAG로 최신 사내 지식을). 지도 미세 조정에서는 학습/검증 데이터를 나눠 과적합을 확인하고, 튜닝 전후를 Gen AI evaluation service로 비교합니다(Q14). 단순히 JSON 같은 정해진 형식만 필요하다면 미세 조정 전에 <b>구조화 출력(응답 스키마 지정)</b>으로 해결되는지 먼저 확인하세요."
+},
+{
+  id: 22,
+  title: "Kubeflow로 만든 학습 파이프라인을 기존 GKE 클러스터에서 계속 운영, GPU 노드는 다른 워크로드와 공유 → 기존 GKE 클러스터에서 Kubeflow 파이프라인 실행",
+  added: "2026-12-01",
+  tags: ["Kubeflow", "GKE", "학습 실행 환경", "GPU 공유", "커스텀 트레이닝", "기존 자산"],
+  mine: "B",
+  correct: "B",
+  section: "3.2",
+  freq: "high",
+  freqNote: "시험 가이드 3.2 “さまざまな SDK を使用したモデルのトレーニング（Agent Platform カスタム トレーニング、GKE 上の Kubeflow …）”에 그대로 나옵니다. <b>“기존 Kubeflow·GKE 자산 유지 + GPU 공유 → GKE의 Kubeflow, 관리 부담 최소·새로 시작 → Agent Platform 커스텀 트레이닝·Pipelines”</b>를 가져가면 됩니다.",
+  question: {
+    en: "ML チームが Kubeflow で構築済みのトレーニング パイプラインを持っており、既存の GKE クラスタでの運用を継続したいと考えています。同時に、クラスタの GPU ノードは他のワークロードとも共有します。トレーニングの実行環境として最も適したものはどれですか。",
+    ko: "ML 팀이 Kubeflow로 구축한 학습 파이프라인을 가지고 있으며, 기존 GKE 클러스터에서의 운영을 계속하고 싶어 합니다. 동시에, 클러스터의 GPU 노드는 다른 워크로드와도 공유합니다. 학습 실행 환경으로 가장 적합한 것은 무엇입니까?"
+  },
+  options: {
+    A: { en: "BigQuery ML に移行してすべての処理を SQL で書き直す", ko: "BigQuery ML로 이전해 모든 처리를 SQL로 다시 작성한다" },
+    B: { en: "既存の GKE クラスタ上で Kubeflow のパイプラインを実行する", ko: "기존 GKE 클러스터에서 Kubeflow 파이프라인을 실행한다" },
+    C: { en: "Cloud Run にトレーニング処理をデプロイする", ko: "Cloud Run에 학습 처리를 배포한다" },
+    D: { en: "Compute Engine の単一 VM にトレーニング環境を手動でセットアップする", ko: "Compute Engine 단일 VM에 학습 환경을 수동으로 설정한다" }
+  },
+  explanation: {
+    A: { en: "既存のパイプライン資産をすべて破棄することになり、深層学習のカスタム トレーニングを SQL で表現できるとも限りません。", ko: "기존 파이프라인 자산을 모두 버리게 되고, 딥러닝 커스텀 트레이닝을 SQL로 표현할 수 있다고 할 수도 없습니다." },
+    B: { en: "正解です。既存の Kubeflow 資産と GKE クラスタを活かし、GPU ノードを他のワークロードと共有しながら運用を継続できます。", ko: "정답입니다. 기존 Kubeflow 자산과 GKE 클러스터를 살려, GPU 노드를 다른 워크로드와 공유하면서 운영을 계속할 수 있습니다." },
+    C: { en: "Cloud Run はリクエスト駆動のサービス実行に適した基盤で、長時間 GPU を占有する分散トレーニングの実行環境としては一般的ではありません。", ko: "Cloud Run은 요청 기반 서비스 실행에 적합한 기반이라, 장시간 GPU를 점유하는 분산 학습의 실행 환경으로는 일반적이지 않습니다." },
+    D: { en: "既存の Kubeflow オーケストレーションを捨てて手作業の運用に戻ることになり、スケーラビリティと再現性が損なわれます。", ko: "기존 Kubeflow 오케스트레이션을 버리고 수작업 운영으로 돌아가게 되어, 확장성과 재현성이 손상됩니다." }
+  },
+  explanationAll: {
+    en: "既存の Kubeflow パイプライン資産があり、GPU ノードを他のワークロードと共有しながら GKE クラスタでの運用を続けたいという条件では、GKE 上で Kubeflow を実行し続けるのが最も適合します。公式試験ガイドでも、カスタム トレーニングの実行手段として Agent Platform のカスタム トレーニングと並んで GKE 上の Kubeflow が挙げられています。SQL への全面移行や単一 VM への回帰は既存資産と拡張性を損ないます。",
+    ko: "기존 Kubeflow 파이프라인 자산이 있고, GPU 노드를 다른 워크로드와 공유하면서 GKE 클러스터에서의 운영을 계속하고 싶다는 조건에서는, GKE에서 Kubeflow를 계속 실행하는 것이 가장 적합합니다. 공식 시험 가이드에서도 커스텀 트레이닝의 실행 수단으로 Agent Platform 커스텀 트레이닝과 나란히 GKE의 Kubeflow가 꼽혀 있습니다. SQL로의 전면 이전이나 단일 VM으로의 회귀는 기존 자산과 확장성을 손상시킵니다."
+  },
+  refs: [],
+  keywords: [
+    ["Kubeflow で構築済み / 既存の GKE クラスタで継続", "기존 자산 유지 = <mark>GKE의 Kubeflow</mark>", "B"],
+    ["GPU ノードを他のワークロードと共有", "자체 관리 클러스터에서 자원 공유(관리형 학습 서비스로는 불가)", "B"],
+    ["BigQuery ML へ移行", "자산 폐기, 딥러닝을 SQL로 표현 불가", "A 제외"],
+    ["Cloud Run", "요청 기반 서비스용, 장시간 GPU 분산 학습엔 부적합", "C 제외"],
+    ["単一 VM を手動セットアップ", "오케스트레이션 폐기, 확장성·재현성 손실", "D 제외"]
+  ],
+  keywordNote: "일본어 표기: 構築済み = 이미 구축된, 既存の資産 = existing assets, GPU ノード = GPU node, 共有 = share, オーケストレーション = orchestration, リクエスト駆動 = request-driven, スケーラビリティ = scalability, 再現性 = reproducibility. 가이드 3.2 표기는 “GKE 上の Kubeflow”.",
+  whyWrong: "",
+  whyRight: "<p>조건 세 개가 모두 “지금 쓰는 것을 그대로”를 가리킵니다: <b>Kubeflow 파이프라인 보유</b>, <b>기존 GKE에서 계속 운영</b>, <b>GPU 노드를 다른 워크로드와 공유</b>.</p>\n<div class=\"tbl\"><table><thead><tr><th>학습 실행 환경(가이드 3.2)</th><th>맞는 상황</th></tr></thead><tbody>\n<tr><td>Agent Platform 커스텀 트레이닝</td><td>클러스터 관리 없이 학습 작업만 실행(작업마다 자원 할당·해제)</td></tr>\n<tr><td><mark>GKE의 Kubeflow</mark></td><td>기존 Kubeflow·GKE 자산, 클러스터 자원(GPU)을 여러 워크로드가 공유, Kubernetes 세밀 제어</td></tr>\n<tr><td>AutoML·표 형식 워크플로</td><td>로우코드, 코드 없이 학습</td></tr>\n</tbody></table></div>\n<p>관리형 서비스(Agent Platform)는 운영 부담이 적지만, <b>이미 있는 GKE 클러스터의 GPU를 다른 워크로드와 나눠 쓰는</b> 요구는 GKE에서 직접 돌려야 충족됩니다.</p>",
+  others: {
+    A: "Kubeflow 자산을 모두 버려야 하고, 딥러닝 커스텀 학습은 BigQuery ML SQL로 표현할 수 없는 경우가 많습니다.",
+    C: "Cloud Run은 요청을 처리하는 서비스용입니다. GPU를 쓸 수는 있지만 장시간 GPU를 점유하는 분산 학습 실행 환경으로는 일반적이지 않습니다(Cloud Run 작업도 짧은 배치용).",
+    D: "Kubeflow 오케스트레이션을 버리고 손으로 운영하게 되어 확장성과 재현성을 잃습니다."
+  },
+  rules: [
+    ["기존 Kubeflow·GKE 자산 유지 + GPU를 다른 워크로드와 공유", "GKE의 Kubeflow"],
+    ["클러스터 관리 없이 학습만, 새로 시작", "Agent Platform 커스텀 트레이닝"],
+    ["Kubeflow 파이프라인을 관리형으로", "Agent Platform Pipelines(KFP SDK 그대로 실행)"],
+    ["기존 자산을 버리는 전면 이전(SQL·단일 VM)", "오답"],
+    ["장시간 GPU 분산 학습을 Cloud Run에서", "부적합"]
+  ],
+  oneLine: "기존 Kubeflow·GKE 자산을 유지하고 GPU를 다른 워크로드와 공유하려면 GKE의 Kubeflow. 관리 부담 최소가 우선이면 Agent Platform.",
+  tip: "Kubeflow Pipelines(KFP) SDK로 만든 파이프라인은 Agent Platform Pipelines에서도 거의 그대로 실행됩니다. 그래서 “운영 부담을 줄이고 싶다”가 조건이면 GKE에서 Agent Platform Pipelines로 옮기는 것이 정답이 되고, 이 문제처럼 “기존 GKE 클러스터 운영 계속 + GPU 공유”가 조건이면 GKE에 남깁니다. 조건 한 줄로 답이 뒤집히므로 “관리 부담” vs “기존 클러스터·자원 공유” 중 어느 쪽이 나오는지 확인하세요."
 }
 ];
