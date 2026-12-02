@@ -223,13 +223,13 @@ var GUIDES = [
   id: "s4",
   title: "4. 모델 서빙·확장 (20%)",
   updated: "2026-12-03",
-  related: [9, 26, 27, 28, 29, 30, 31, 32, 33],
+  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>モデルのサービングとスケーリング</b>(시험 내용의 약 20%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>9</td><td>2</td><td>1</td></tr>
+    <tr><td>1세트</td><td>10</td><td>3</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -249,9 +249,9 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>Feature Store로 특징 관리·서빙<br><small>Agent Platform Feature Store を使用した特徴の管理とサービング</small></td><td>온라인 추론에서 특징량을 저지연 조회 → Feature Store <mark>온라인 서빙</mark>(BigQuery 오프라인 원천에서 온라인 스토어로 동기화). 종류: Bigtable 온라인 서빙(대용량), 최적화된 온라인 서빙(초저지연·벡터 검색). 엄격한 응답 예산(예: 100ms) + 학습과 같은 정의 → 온라인 서빙. 요청마다 BigQuery 쿼리(지연 초과)·클라이언트 계산(스큐)·시작 시 전체 메모리 적재(규모·신선도)는 오답</td><td><button class="qref" data-id="9">Q9</button> <button class="qref" data-id="28">Q28</button></td></tr>
     <tr><td>공개·비공개 엔드포인트에 배포<br><small>パブリック エンドポイントとプライベート エンドポイントへのモデルのデプロイ</small></td><td>인터넷 노출 금지·VPC 안에서만 → <mark>Private Service Connect 프라이빗 엔드포인트</mark>(VPC 내부 IP로만 접근, 트래픽이 인터넷에 안 나감). 퍼블릭 + IAM(인가만)·VPC SC(반출 방지만)는 공개 도달성이 남아 보조 방어. VPC 피어링 방식은 이전 방식</td><td><button class="qref" data-id="29">Q29</button></td></tr>
-    <tr><td>하드웨어 선택(CPU, GPU, TPU, 엣지)<br><small>適切なハードウェア（CPU、GPU、TPU、エッジなど）の選択</small></td><td>네트워크 불안정·오프라인·클라우드 왕복 불가 + 초저지연(예: 50ms) → <mark>엣지 디바이스에 배포해 로컬 추론</mark>(학습은 클라우드, 내보내서 장치에 배포). 클라우드 온라인 엔드포인트·GCS 업로드 + 이벤트 추론은 네트워크 의존이라 오답</td><td><button class="qref" data-id="31">Q31</button> ✕</td></tr>
+    <tr><td>하드웨어 선택(CPU, GPU, TPU, 엣지)<br><small>適切なハードウェア（CPU、GPU、TPU、エッジなど）の選択</small></td><td>네트워크 불안정·오프라인·클라우드 왕복 불가 + 초저지연(예: 50ms) → <mark>엣지 디바이스에 배포해 로컬 추론</mark>(학습은 클라우드, 내보내서 장치에 배포). 클라우드 온라인 엔드포인트·GCS 업로드 + 이벤트 추론은 네트워크 의존이라 오답. 사용률 낮음·큐잉 없음인데 지연 높음 → 딥러닝 추론에 <mark>GPU</mark> 할당(레플리카 증가는 처리량 대책이라 무효)</td><td><button class="qref" data-id="31">Q31</button> ✕ <button class="qref" data-id="34">Q34</button> ✕</td></tr>
     <tr><td>처리량 기반 서빙 백엔드 확장(Agent Platform Inference, 컨테이너 서빙)<br><small>スループットに基づいたサービング バックエンドのスケーリング（Gemini Enterprise Agent Platform Inference、コンテナ化されたサービングなど）</small></td><td>시간대별 변동 트래픽 + 피크 지연 + 유휴 비용 → <mark>최소 레플리카 작게·최대 크게 + 자동 스케일링</mark>(지표: CPU 사용률·GPU 듀티 사이클·요청 수). min = max 고정은 낭비 또는 피크 지연, 야간 삭제·재생성은 재배포 시간·장애 위험. 온라인 엔드포인트는 기본 최소 1노드 상시 과금</td><td><button class="qref" data-id="30">Q30</button></td></tr>
-    <tr><td>프로덕션 학습·서빙용 모델 튜닝<br><small>本番環境でのトレーニングとサービングのための ML モデルのチューニング</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>프로덕션 학습·서빙용 모델 튜닝<br><small>本番環境でのトレーニングとサービングのための ML モデルのチューニング</small></td><td>정확도 저하 최소로 추론 지연 단축 → <mark>양자화</mark>(float32 → float16·int8, 계산량·메모리 대역 감소). 같은 계열: 지식 증류, 가지치기. 해상도·레이어 수 증가는 계산량이 늘어 지연 악화</td><td><button class="qref" data-id="34">Q34</button> ✕</td></tr>
   </tbody></table></div>
 </section>
 `
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-03",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -371,6 +371,7 @@ var GUIDES = [
     <tr><td class="strong">custom training</td><td>Agent Platform <mark>カスタム トレーニング</mark></td><td>3.2</td></tr>
     <tr><td class="strong">data parallelism / model parallelism</td><td><mark>データ並列処理</mark> / <mark>モデル並列処理</mark></td><td>분산 학습 전략(3.3). 모델이 안 들어가면 モデル並列(<button class="qref" data-id="18">Q18</button>). 문제집: 層分割 = 층 분할, テンソル分割 = 텐서 분할, ゼロから = 처음부터</td></tr>
     <tr><td class="strong">accelerator (GPU, TPU)</td><td><mark>アクセラレータ</mark></td><td>3.3, 4.2</td></tr>
+    <tr><td class="strong">quantization / utilization / queuing</td><td><mark>量子化</mark> / <mark>使用率</mark> / キューイング・待ち行列</td><td>추론 지연 대책(<button class="qref" data-id="34">Q34</button>). 計算精度 = 계산 정밀도, 軽量化 = 경량화, メモリ帯域 = 메모리 대역폭, 解像度 = 해상도, 表現力 = 표현력</td></tr>
     <tr><td class="strong">batch inference / online inference</td><td><mark>バッチ推論</mark> / <mark>オンライン推論</mark></td><td>4.1</td></tr>
     <tr><td class="strong">prebuilt container / custom container</td><td><mark>ビルド済みコンテナ</mark> / <mark>カスタム コンテナ</mark></td><td>4.1. 문제집은 事前ビルド コンテナ. 後処理 = 후처리, ヘルスチェック = 헬스 체크(<button class="qref" data-id="26">Q26</button>)</td></tr>
     <tr><td class="strong">A/B testing / canary deployment</td><td>A/B テスト / <mark>カナリア デプロイ</mark></td><td>모델 롤아웃 전략(4.1)</td></tr>
