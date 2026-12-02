@@ -223,13 +223,13 @@ var GUIDES = [
   id: "s4",
   title: "4. 모델 서빙·확장 (20%)",
   updated: "2026-12-02",
-  related: [9, 26, 27, 28],
+  related: [9, 26, 27, 28, 29],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>モデルのサービングとスケーリング</b>(시험 내용의 약 20%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>4</td><td>0</td><td>1</td></tr>
+    <tr><td>1세트</td><td>5</td><td>0</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -248,7 +248,7 @@ var GUIDES = [
   <h2>4.2 オンライン モデル サービングのスケーリング (온라인 서빙 확장)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>Feature Store로 특징 관리·서빙<br><small>Agent Platform Feature Store を使用した特徴の管理とサービング</small></td><td>온라인 추론에서 특징량을 저지연 조회 → Feature Store <mark>온라인 서빙</mark>(BigQuery 오프라인 원천에서 온라인 스토어로 동기화). 종류: Bigtable 온라인 서빙(대용량), 최적화된 온라인 서빙(초저지연·벡터 검색). 엄격한 응답 예산(예: 100ms) + 학습과 같은 정의 → 온라인 서빙. 요청마다 BigQuery 쿼리(지연 초과)·클라이언트 계산(스큐)·시작 시 전체 메모리 적재(규모·신선도)는 오답</td><td><button class="qref" data-id="9">Q9</button> <button class="qref" data-id="28">Q28</button></td></tr>
-    <tr><td>공개·비공개 엔드포인트에 배포<br><small>パブリック エンドポイントとプライベート エンドポイントへのモデルのデプロイ</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>공개·비공개 엔드포인트에 배포<br><small>パブリック エンドポイントとプライベート エンドポイントへのモデルのデプロイ</small></td><td>인터넷 노출 금지·VPC 안에서만 → <mark>Private Service Connect 프라이빗 엔드포인트</mark>(VPC 내부 IP로만 접근, 트래픽이 인터넷에 안 나감). 퍼블릭 + IAM(인가만)·VPC SC(반출 방지만)는 공개 도달성이 남아 보조 방어. VPC 피어링 방식은 이전 방식</td><td><button class="qref" data-id="29">Q29</button></td></tr>
     <tr><td>하드웨어 선택(CPU, GPU, TPU, 엣지)<br><small>適切なハードウェア（CPU、GPU、TPU、エッジなど）の選択</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>처리량 기반 서빙 백엔드 확장(Agent Platform Inference, 컨테이너 서빙)<br><small>スループットに基づいたサービング バックエンドのスケーリング（Gemini Enterprise Agent Platform Inference、コンテナ化されたサービングなど）</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>프로덕션 학습·서빙용 모델 튜닝<br><small>本番環境でのトレーニングとサービングのための ML モデルのチューニング</small></td><td>—</td><td>미출제</td></tr>
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-02",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -375,7 +375,7 @@ var GUIDES = [
     <tr><td class="strong">prebuilt container / custom container</td><td><mark>ビルド済みコンテナ</mark> / <mark>カスタム コンテナ</mark></td><td>4.1. 문제집은 事前ビルド コンテナ. 後処理 = 후처리, ヘルスチェック = 헬스 체크(<button class="qref" data-id="26">Q26</button>)</td></tr>
     <tr><td class="strong">A/B testing / canary deployment</td><td>A/B テスト / <mark>カナリア デプロイ</mark></td><td>모델 롤아웃 전략(4.1)</td></tr>
     <tr><td class="strong">pre-processing / post-processing</td><td>推論の<mark>前処理</mark>と<mark>後処理</mark></td><td>4.1</td></tr>
-    <tr><td class="strong">public endpoint / private endpoint</td><td><mark>パブリック エンドポイント</mark> / <mark>プライベート エンドポイント</mark></td><td>4.2</td></tr>
+    <tr><td class="strong">public endpoint / private endpoint</td><td><mark>パブリック エンドポイント</mark> / <mark>プライベート エンドポイント</mark></td><td>4.2. Private Service Connect(영어 그대로)로 VPC 내부 IP에서만 접근(<button class="qref" data-id="29">Q29</button>). 到達可能 = 도달 가능, 認可 = 인가</td></tr>
     <tr><td class="strong">edge</td><td><mark>エッジ</mark></td><td>하드웨어 선택(4.2)</td></tr>
     <tr><td class="strong">data and model validation</td><td><mark>データとモデルの検証</mark></td><td>5.1</td></tr>
     <tr><td class="strong">consistent preprocessing between training and serving</td><td>トレーニングとサービングの間で<mark>一貫したデータ前処理</mark></td><td>5.1. 어긋나면 학습-서빙 스큐</td></tr>

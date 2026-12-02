@@ -1584,5 +1584,60 @@ var PROBLEMS = [
   ],
   oneLine: "저지연 추론에서 학습과 같은 정의의 최신 특징량이 필요하면 Feature Store 온라인 서빙에서 조회한다.",
   tip: "Feature Store 온라인 서빙 종류: <b>Bigtable 온라인 서빙</b>(대용량 데이터, 비용 효율), <b>최적화된 온라인 서빙</b>(초저지연, 임베딩 벡터 검색). 신선도가 중요하면 BigQuery 원천 갱신 + 온라인 스토어 동기화 주기를 짧게 잡습니다. Q9가 “공유·일원 관리” 각도였다면 Q28은 “지연 예산” 각도입니다."
+},
+{
+  id: 29,
+  title: "금융기관: 추론 엔드포인트를 인터넷에서 일절 접근 불가, 자사 VPC 안에서만 → Private Service Connect 프라이빗 엔드포인트에 배포",
+  added: "2026-12-02",
+  tags: ["프라이빗 엔드포인트", "Private Service Connect", "퍼블릭 엔드포인트", "VPC Service Controls", "IAM", "네트워크 보안"],
+  mine: "B",
+  correct: "B",
+  section: "4.2",
+  freq: "high",
+  freqNote: "시험 가이드 4.2 “パブリック エンドポイントとプライベート エンドポイントへのモデルのデプロイ”에 직접 나옵니다. <b>“인터넷 노출 금지·VPC 안에서만” = PSC 프라이빗 엔드포인트</b>, IAM·VPC SC는 보조 방어라는 구분이 핵심입니다.",
+  question: {
+    en: "金融機関が、推論エンドポイントへのアクセスをインターネット経由では一切許可せず、自社 VPC 内からのみ到達可能にするよう求めています。オンライン推論の構成として最も適したものはどれですか。",
+    ko: "금융기관이 추론 엔드포인트에 대한 접근을 인터넷 경유로는 일절 허용하지 않고, 자사 VPC 안에서만 도달할 수 있게 하도록 요구하고 있습니다. 온라인 추론 구성으로 가장 적합한 것은 무엇입니까?"
+  },
+  options: {
+    A: { en: "パブリック エンドポイントを作成し、IAM で呼び出し元のサービス アカウントを限定する", ko: "퍼블릭 엔드포인트를 만들고, IAM으로 호출하는 쪽의 서비스 계정을 한정한다" },
+    B: { en: "Private Service Connect を使うプライベート エンドポイントにモデルをデプロイする", ko: "Private Service Connect를 사용하는 프라이빗 엔드포인트에 모델을 배포한다" },
+    C: { en: "VPC Service Controls のサービス境界を設定し、パブリック エンドポイントからのデータ持ち出しを防ぐ", ko: "VPC Service Controls의 서비스 경계를 설정해, 퍼블릭 엔드포인트로부터의 데이터 반출을 막는다" },
+    D: { en: "バッチ推論のみを使う構成へ変更し、オンライン推論のエンドポイントは作成しない", ko: "배치 추론만 사용하는 구성으로 변경하고, 온라인 추론 엔드포인트는 만들지 않는다" }
+  },
+  explanation: {
+    A: { en: "IAM による認可は重要ですが、エンドポイント自体はインターネット経由で到達可能なままであり、ネットワーク層の要件を満たしません。", ko: "IAM에 의한 인가는 중요하지만, 엔드포인트 자체는 인터넷 경유로 도달 가능한 상태로 남아 네트워크 계층의 요건을 충족하지 못합니다." },
+    B: { en: "正解です。Private Service Connect によるプライベート エンドポイントなら、VPC 内の内部 IP 経由でのみ到達でき、トラフィックがインターネットに出ません。", ko: "정답입니다. Private Service Connect를 통한 프라이빗 엔드포인트라면 VPC 안의 내부 IP 경유로만 도달할 수 있고, 트래픽이 인터넷으로 나가지 않습니다." },
+    C: { en: "境界外へのデータ持ち出しを防ぐ有効な多層防御ですが、エンドポイント自体がインターネットから到達可能である構成は変わりません。", ko: "경계 밖으로의 데이터 반출을 막는 유효한 다층 방어이지만, 엔드포인트 자체가 인터넷에서 도달 가능한 구성은 바뀌지 않습니다." },
+    D: { en: "オンライン推論が必要という前提を放棄する回答であり、要件に対する構成上の解決になっていません。", ko: "온라인 추론이 필요하다는 전제를 포기하는 답이며, 요건에 대한 구성상의 해결이 되지 않습니다." }
+  },
+  explanationAll: {
+    en: "推論エンドポイントをインターネットに露出させずに VPC 内からのみ到達可能にするには、Private Service Connect を利用したプライベート エンドポイントへモデルをデプロイします。これにより通信は Google Cloud のネットワーク内に閉じ、内部 IP アドレス経由でアクセスします。IAM や VPC Service Controls は認可やデータ持ち出しの統制を加えるだけで、パブリックな到達可能性そのものは残ります。",
+    ko: "추론 엔드포인트를 인터넷에 노출하지 않고 VPC 안에서만 도달할 수 있게 하려면, Private Service Connect를 이용한 프라이빗 엔드포인트에 모델을 배포합니다. 이로써 통신은 Google Cloud 네트워크 안에 갇히고, 내부 IP 주소를 경유해 접근합니다. IAM이나 VPC Service Controls는 인가나 데이터 반출 통제를 더할 뿐이며, 퍼블릭한 도달 가능성 자체는 남습니다."
+  },
+  refs: [],
+  keywords: [
+    ["インターネット経由では一切許可せず", "네트워크 계층에서 <mark>공개 경로 자체를 없앰</mark>(인증·반출 통제와 다름)", "A·C 제외"],
+    ["自社 VPC 内からのみ到達可能", "VPC의 <mark>내부 IP</mark>로만 접근", "B"],
+    ["オンライン推論の構成", "온라인 추론은 유지해야 함", "D 제외"],
+    ["Private Service Connect・プライベート エンドポイント", "Google 관리 엔드포인트를 VPC 내부 IP로 노출", "B가 정답"]
+  ],
+  keywordNote: "일본어 표기: プライベート エンドポイント = private endpoint, パブリック エンドポイント = public endpoint, Private Service Connect = 영어 그대로, サービス境界 = service perimeter(VPC SC), データ持ち出し = data exfiltration(반출), 多層防御 = defense in depth(다층 방어), 内部 IP = internal IP, 到達可能 = reachable, 認可 = authorization.",
+  whyWrong: "",
+  whyRight: "<p>요구는 <mark>네트워크 계층</mark>에서 “인터넷으로는 아예 닿지 않게”입니다. 누가 호출할 수 있느냐(IAM)나 데이터가 밖으로 나가느냐(VPC SC)가 아니라 <b>엔드포인트가 어디에 열려 있느냐</b>를 바꿔야 합니다.</p>\n<div class=\"tbl\"><table><thead><tr><th>엔드포인트 종류</th><th>접근 경로</th><th>쓰는 경우</th></tr></thead><tbody>\n<tr><td>퍼블릭(공유·전용)</td><td>인터넷의 공개 URL + IAM 인증</td><td>일반 온라인 추론</td></tr>\n<tr><td><b>Private Service Connect(PSC)</b> 프라이빗 엔드포인트</td><td>소비자 VPC의 <mark>내부 IP</mark>(PSC 엔드포인트)로만 접근</td><td>인터넷 노출 금지, 여러 VPC·온프레미스에서 접근, 권장 방식</td></tr>\n<tr><td>VPC 네트워크 피어링 프라이빗 엔드포인트(이전 방식)</td><td>피어링된 VPC 내부</td><td>IP 범위 예약·피어링 필요, 새로 만들면 PSC 권장</td></tr>\n</tbody></table></div>\n<p>PSC(Private Service Connect, 비공개 서비스 연결)는 Google 관리 서비스를 자기 VPC 안의 내부 IP로 끌어오는 기능입니다. 트래픽이 Google 네트워크 안에만 머물러 금융·의료 같은 규제 요건에 맞습니다. IAM과 VPC SC는 이 위에 덧붙이는 다층 방어입니다.</p>",
+  others: {
+    A: "IAM은 <b>누가</b> 호출할 수 있는지(인가)를 제한할 뿐, 엔드포인트는 여전히 인터넷의 공개 URL로 닿습니다. 네트워크 계층 요건을 충족하지 못합니다.",
+    C: "VPC Service Controls(서비스 경계)는 데이터 <b>반출</b>을 막는 다층 방어이지만, 퍼블릭 엔드포인트가 인터넷에서 도달 가능한 구성은 그대로입니다(Q11에서도 VPC SC는 보조 수단).",
+    D: "온라인 추론이 필요하다는 전제를 버리는 답이라 요건 해결이 아닙니다."
+  },
+  rules: [
+    ["추론 엔드포인트를 인터넷에 노출 금지, VPC 안에서만", "Private Service Connect 프라이빗 엔드포인트"],
+    ["호출자(서비스 계정) 제한", "IAM(네트워크 노출은 그대로)"],
+    ["데이터가 경계 밖으로 나가는 것 방지", "VPC Service Controls(다층 방어)"],
+    ["VM·노트북이 외부 IP 없이 Google API 호출(Q11)", "Private Google Access"],
+    ["온라인 추론 요건을 배치로 바꿈", "요건 포기(오답)"]
+  ],
+  oneLine: "추론 엔드포인트를 인터넷에 노출하지 않고 VPC 안에서만 쓰려면 Private Service Connect 프라이빗 엔드포인트에 배포한다. IAM·VPC SC는 보조 방어다.",
+  tip: "네트워크 비공개 계열 구분: <b>Private Service Connect</b> = Google 관리 서비스(추론 엔드포인트 등)를 내 VPC의 내부 IP로 가져옴 / <b>Private Google Access</b> = 외부 IP 없는 VM이 Google API를 내부 경로로 호출(Q11) / <b>VPC Service Controls</b> = 데이터 반출 방지 경계. 문제에서 “엔드포인트에 인터넷으로 닿지 않게”면 PSC, “VM에서 API 호출”이면 PGA, “데이터 반출 방지”면 VPC SC입니다."
 }
 ];
