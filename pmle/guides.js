@@ -222,14 +222,14 @@ var GUIDES = [
 {
   id: "s4",
   title: "4. 모델 서빙·확장 (20%)",
-  updated: "2026-11-30",
-  related: [9],
+  updated: "2026-12-02",
+  related: [9, 26],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>モデルのサービングとスケーリング</b>(시험 내용의 약 20%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>1세트</td><td>2</td><td>0</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -237,10 +237,10 @@ var GUIDES = [
   <h2>4.1 モデルのサービング (모델 서빙)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>배치·온라인 추론용 배포(Agent Platform, Model Garden, Cloud Run, GKE)<br><small>適切なサービス（Agent Platform、Model Garden、Cloud Run、GKE など）を使用した、バッチ推論とオンライン推論用のモデルのデプロイ</small></td><td>—</td><td>미출제</td></tr>
-    <tr><td>사전 빌드·커스텀 컨테이너로 패키징·서빙(PyTorch, XGBoost)<br><small>ビルド済みコンテナとカスタム コンテナを使用した、さまざまなフレームワーク（PyTorch、XGBoost など）のモデルのパッケージ化とサービング</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>사전 빌드·커스텀 컨테이너로 패키징·서빙(PyTorch, XGBoost)<br><small>ビルド済みコンテナとカスタム コンテナを使用した、さまざまなフレームワーク（PyTorch、XGBoost など）のモデルのパッケージ化とサービング</small></td><td>지원 프레임워크 + 전후처리 없음 → 사전 빌드. 자체 전후처리·미지원 프레임워크 → <mark>커스텀 컨테이너</mark>: 지정 포트(AIP_HTTP_PORT)의 HTTP 서버 + 헬스(AIP_HEALTH_ROUTE)·예측(AIP_PREDICT_ROUTE) 경로 응답. 모델은 GCS·이미지 둘 다 가능, GPU 선택</td><td><button class="qref" data-id="26">Q26</button> △</td></tr>
     <tr><td>Model Registry에서 모델 정리·버전 관리<br><small>Gemini Enterprise Agent Platform Model Registry でのモデルの整理とバージョン管理</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>모델 버전 비교용 롤아웃 전략(A/B 테스트, 카나리)<br><small>モデル バージョンを比較するためのモデル ロールアウト戦略（A/B テストやカナリア デプロイなど）の実装</small></td><td>—</td><td>미출제</td></tr>
-    <tr><td>추론 전처리·후처리<br><small>推論の前処理と後処理のためのソリューションの開発</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>추론 전처리·후처리<br><small>推論の前処理と後処理のためのソリューションの開発</small></td><td>비즈니스 규칙 점수 보정 같은 후처리 → 커스텀 컨테이너의 예측 경로 안에서 구현. Python만이면 Custom Prediction Routine(preprocess·predict·postprocess)</td><td><button class="qref" data-id="26">Q26</button> △</td></tr>
   </tbody></table></div>
 </section>
 
@@ -324,8 +324,8 @@ var GUIDES = [
 {
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
-  updated: "2026-12-01",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25],
+  updated: "2026-12-02",
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -371,7 +371,7 @@ var GUIDES = [
     <tr><td class="strong">data parallelism / model parallelism</td><td><mark>データ並列処理</mark> / <mark>モデル並列処理</mark></td><td>분산 학습 전략(3.3). 모델이 안 들어가면 モデル並列(<button class="qref" data-id="18">Q18</button>). 문제집: 層分割 = 층 분할, テンソル分割 = 텐서 분할, ゼロから = 처음부터</td></tr>
     <tr><td class="strong">accelerator (GPU, TPU)</td><td><mark>アクセラレータ</mark></td><td>3.3, 4.2</td></tr>
     <tr><td class="strong">batch inference / online inference</td><td><mark>バッチ推論</mark> / <mark>オンライン推論</mark></td><td>4.1</td></tr>
-    <tr><td class="strong">prebuilt container / custom container</td><td><mark>ビルド済みコンテナ</mark> / <mark>カスタム コンテナ</mark></td><td>4.1</td></tr>
+    <tr><td class="strong">prebuilt container / custom container</td><td><mark>ビルド済みコンテナ</mark> / <mark>カスタム コンテナ</mark></td><td>4.1. 문제집은 事前ビルド コンテナ. 後処理 = 후처리, ヘルスチェック = 헬스 체크(<button class="qref" data-id="26">Q26</button>)</td></tr>
     <tr><td class="strong">A/B testing / canary deployment</td><td>A/B テスト / <mark>カナリア デプロイ</mark></td><td>모델 롤아웃 전략(4.1)</td></tr>
     <tr><td class="strong">pre-processing / post-processing</td><td>推論の<mark>前処理</mark>と<mark>後処理</mark></td><td>4.1</td></tr>
     <tr><td class="strong">public endpoint / private endpoint</td><td><mark>パブリック エンドポイント</mark> / <mark>プライベート エンドポイント</mark></td><td>4.2</td></tr>
@@ -401,7 +401,7 @@ var GUIDES = [
     <tr><td class="strong">Agent Platform Feature Store</td><td>Vertex AI Feature Store</td><td>2.1, 4.2. 새 구조는 BigQuery가 오프라인 스토어(PDE 노트 참고)</td></tr>
     <tr><td class="strong">Model Registry</td><td>Vertex AI Model Registry</td><td>4.1</td></tr>
     <tr><td class="strong">Model Monitoring</td><td>Vertex AI Model Monitoring</td><td>6.2</td></tr>
-    <tr><td class="strong">Gemini Enterprise Agent Platform Inference</td><td>Vertex AI Prediction(예측)으로 보임(확인 필요)</td><td>4.2, 6.1</td></tr>
+    <tr><td class="strong">Gemini Enterprise Agent Platform Inference</td><td>Vertex AI Prediction(예측). 문제집 표기 “Agent Platform Inference（旧 Vertex AI Prediction）”(<button class="qref" data-id="26">Q26</button>), 공식 문서 확인 필요</td><td>4.2, 6.1</td></tr>
     <tr><td class="strong">Ray on Gemini Enterprise Agent Platform</td><td>Ray on Vertex AI</td><td>5.1. 문제집 표기는 “Ray on Agent Platform（旧 Ray on Vertex AI）”. 強化学習 = 강화 학습, 分散協調 = 분산 협조(<button class="qref" data-id="25">Q25</button>)</td></tr>
     <tr><td class="strong">Managed Service for Apache Airflow</td><td>Cloud Composer</td><td>5.1. 일본어 문서 “Cloud Composer は Managed Service for Apache Airflow に進化します”</td></tr>
     <tr><td class="strong">Managed Service for Apache Spark</td><td>Dataproc</td><td>가이드 2.1은 “Apache Spark”로만 표기. 문제집은 “Managed Service for Apache Spark（旧 Dataproc）”(<button class="qref" data-id="8">Q8</button>)</td></tr>

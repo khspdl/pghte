@@ -1416,5 +1416,62 @@ var PROBLEMS = [
   ],
   oneLine: "기존 코드가 Ray면 Ray on Agent Platform으로 관리형 클러스터에서 그대로 실행한다. Beam·Spark로 다시 쓰지 않는다.",
   tip: "Ray on Agent Platform 클러스터는 사용하지 않을 때 삭제해야 비용이 멈춥니다(상시 과금). Ray Train으로 분산 학습한 모델은 Model Registry에 등록해 엔드포인트로 서빙할 수 있고, Ray Data로 BigQuery 데이터를 직접 읽을 수 있습니다. 시험 가이드 5.1에는 파이프라인 오케스트레이션 도구로 이름이 나오므로, “Pipelines vs Airflow vs Ray” 구분도 함께 정리해 두세요: Pipelines = ML 워크플로(KFP·TFX), Airflow = 일반 데이터·작업 스케줄링, Ray = Python 분산 계산."
+},
+{
+  id: 26,
+  title: "XGBoost 모델에 자체 후처리(비즈니스 규칙 점수 보정)를 넣어 서빙, 사전 빌드 컨테이너로는 불가 → 커스텀 컨테이너 요건: 지정 포트에서 HTTP 서버, 헬스 체크·추론 경로에 응답",
+  added: "2026-12-02",
+  tags: ["커스텀 컨테이너", "Agent Platform Inference", "사전 빌드 컨테이너", "후처리", "XGBoost", "헬스 체크"],
+  mine: "C",
+  correct: "C",
+  guess: true,
+  section: "4.1",
+  freq: "high",
+  freqNote: "시험 가이드 4.1 “ビルド済みコンテナとカスタム コンテナを使用した、さまざまなフレームワーク（PyTorch、XGBoost など）のモデルのパッケージ化とサービング”와 “推論の前処理と後処理”에 그대로 해당합니다. <b>“사전 빌드로 안 되는 전후처리 → 커스텀 컨테이너, 요건은 지정 포트의 HTTP 서버 + 헬스·예측 경로”</b>를 가져가면 됩니다.",
+  question: {
+    en: "ML エンジニアが、XGBoost で作成したモデルに独自の後処理ロジック（ビジネス ルールによるスコア補正）を組み込んでサービングする必要があります。事前ビルド コンテナでは対応できません。カスタム コンテナで Agent Platform Inference（旧 Vertex AI Prediction）にデプロイする際、コンテナが満たすべき要件として正しいものはどれですか。",
+    ko: "ML 엔지니어가 XGBoost로 만든 모델에 독자적인 후처리 로직(비즈니스 규칙에 따른 점수 보정)을 넣어 서빙해야 합니다. 사전 빌드 컨테이너로는 대응할 수 없습니다. 커스텀 컨테이너로 Agent Platform Inference(옛 Vertex AI Prediction)에 배포할 때, 컨테이너가 충족해야 할 요건으로 올바른 것은 무엇입니까?"
+  },
+  options: {
+    A: { en: "コンテナは gRPC のみで通信する必要があり、HTTP のエンドポイントを公開してはならない", ko: "컨테이너는 gRPC로만 통신해야 하며, HTTP 엔드포인트를 공개해서는 안 된다" },
+    B: { en: "モデル ファイルをコンテナ イメージに埋め込むことは禁止され、必ず Cloud Storage に置く", ko: "모델 파일을 컨테이너 이미지에 넣는 것은 금지되며, 반드시 Cloud Storage에 둔다" },
+    C: { en: "指定されたポートで HTTP サーバーを起動し、ヘルスチェック用と推論用のパスに応答する", ko: "지정된 포트에서 HTTP 서버를 시작하고, 헬스 체크용과 추론용 경로에 응답한다" },
+    D: { en: "コンテナは必ず GPU を要求するように構成し、アクセラレータ付きのマシンで実行する", ko: "컨테이너는 반드시 GPU를 요구하도록 구성하고, 가속기가 달린 머신에서 실행한다" }
+  },
+  explanation: {
+    A: { en: "カスタム コンテナの基本要件は HTTP サーバーの提供です。gRPC のみという制約はありません。", ko: "커스텀 컨테이너의 기본 요건은 HTTP 서버 제공입니다. gRPC만이라는 제약은 없습니다." },
+    B: { en: "モデル成果物を Cloud Storage から読み込む構成も、イメージに含める構成も選べます。禁止されてはいません。", ko: "모델 산출물을 Cloud Storage에서 읽어 들이는 구성도, 이미지에 포함하는 구성도 고를 수 있습니다. 금지되어 있지 않습니다." },
+    C: { en: "正解です。カスタム コンテナは指定ポートで HTTP サーバーを稼働させ、ヘルスチェックのリクエストと推論リクエストの両方に応答する必要があります。", ko: "정답입니다. 커스텀 컨테이너는 지정 포트에서 HTTP 서버를 가동하고, 헬스 체크 요청과 추론 요청 양쪽에 응답해야 합니다." },
+    D: { en: "アクセラレータの使用は任意です。XGBoost のような勾配ブースティング モデルは CPU でのサービングが一般的です。", ko: "가속기 사용은 임의입니다. XGBoost 같은 그래디언트 부스팅 모델은 CPU로 서빙하는 것이 일반적입니다." }
+  },
+  explanationAll: {
+    en: "Agent Platform Inference のカスタム コンテナは、コンテナ内で HTTP サーバーを起動し、指定されたポートでヘルスチェック用のパスと推論用のパスに応答することが基本要件です。これを満たせば、任意のフレームワークや独自の前後処理ロジックを組み込んでサービングできます。gRPC 限定、モデル埋め込み禁止、GPU 必須といった制約は存在しません。",
+    ko: "Agent Platform Inference의 커스텀 컨테이너는, 컨테이너 안에서 HTTP 서버를 시작하고 지정된 포트에서 헬스 체크용 경로와 추론용 경로에 응답하는 것이 기본 요건입니다. 이를 충족하면 임의의 프레임워크나 독자적인 전후처리 로직을 넣어 서빙할 수 있습니다. gRPC 한정, 모델 포함 금지, GPU 필수 같은 제약은 존재하지 않습니다."
+  },
+  refs: [],
+  keywords: [
+    ["独自の後処理ロジック / 事前ビルド コンテナでは対応不可", "사전 빌드로 못 하는 전후처리 → <mark>커스텀 컨테이너</mark>", "—"],
+    ["指定されたポートで HTTP サーバー", "<code>AIP_HTTP_PORT</code>(기본 8080)에서 HTTP 수신", "C"],
+    ["ヘルスチェック用と推論用のパス", "<code>AIP_HEALTH_ROUTE</code>, <code>AIP_PREDICT_ROUTE</code>에 응답", "C가 정답"],
+    ["gRPC のみ / モデル埋め込み禁止", "그런 제약 없음(HTTP가 기본, 모델은 GCS·이미지 둘 다 가능)", "A·B 제외"],
+    ["必ず GPU", "가속기는 선택. XGBoost는 보통 CPU 서빙", "D 제외"]
+  ],
+  keywordNote: "일본어 표기: カスタム コンテナ = custom container, 事前ビルド コンテナ = prebuilt container(가이드 4.1은 ビルド済みコンテナ), 後処理 = postprocessing, ヘルスチェック = health check, 推論 = inference/prediction, ポート = port, 成果物 = artifact. 서비스 이름은 문제집 “Agent Platform Inference（旧 Vertex AI Prediction）”.",
+  whyWrong: "",
+  whyRight: "<p>커스텀 컨테이너의 계약은 단순합니다: <mark>지정된 포트에서 HTTP 서버를 띄우고, 헬스 체크 경로와 예측 경로에 응답</mark>. 나머지(프레임워크, 전후처리, 모델 위치)는 자유입니다.</p>\n<div class=\"tbl\"><table><thead><tr><th>환경 변수(서비스가 주입)</th><th>뜻</th></tr></thead><tbody>\n<tr><td><code>AIP_HTTP_PORT</code></td><td>HTTP를 들을 포트(기본 8080)</td></tr>\n<tr><td><code>AIP_HEALTH_ROUTE</code></td><td>헬스 체크 경로. 준비되면 200을 반환해야 트래픽을 받음</td></tr>\n<tr><td><code>AIP_PREDICT_ROUTE</code></td><td>예측 요청 경로(<code>{\"instances\": [...]}</code> 받아 <code>{\"predictions\": [...]}</code> 반환)</td></tr>\n<tr><td><code>AIP_STORAGE_URI</code></td><td>모델 산출물을 Cloud Storage에 둔 경우 그 위치(이미지에 넣어도 됨)</td></tr>\n</tbody></table></div>\n<p>FastAPI·Flask 등으로 예측 경로 안에서 <code>model.predict()</code> 다음에 <b>비즈니스 규칙 점수 보정</b>을 하면 이 문제의 요구가 충족됩니다. Artifact Registry에 이미지를 올리고 Model Registry에 등록한 뒤 엔드포인트에 배포합니다.</p>",
+  others: {
+    A: "기본 요건은 HTTP 서버입니다. gRPC만 쓰라는 제약은 없고, HTTP를 막으면 헬스 체크·예측 요청을 받을 수 없습니다.",
+    B: "모델 파일은 Cloud Storage(<code>AIP_STORAGE_URI</code>)에서 읽어도, 이미지에 넣어도 됩니다. 금지가 아닙니다.",
+    D: "GPU는 선택입니다. XGBoost 같은 트리 모델은 CPU 서빙이 일반적이고, GPU 필수는 비용만 늘립니다."
+  },
+  rules: [
+    ["지원 프레임워크(TF·PyTorch·sklearn·XGBoost) + 전후처리 없음", "사전 빌드 컨테이너"],
+    ["자체 전후처리·미지원 프레임워크·추가 라이브러리", "커스텀 컨테이너"],
+    ["커스텀 컨테이너 필수 요건", "지정 포트(AIP_HTTP_PORT)의 HTTP 서버 + 헬스·예측 경로 응답"],
+    ["Python 전후처리만 추가하고 싶음", "Custom Prediction Routine(CPR)으로 커스텀 컨테이너 쉽게 빌드"],
+    ["트리 모델 서빙 하드웨어", "보통 CPU(GPU 불필요)"]
+  ],
+  oneLine: "사전 빌드로 안 되는 전후처리는 커스텀 컨테이너. 요건은 지정 포트의 HTTP 서버가 헬스 체크·예측 경로에 응답하는 것뿐이다.",
+  tip: "Python으로 전처리·후처리만 끼우고 싶다면 <b>Custom Prediction Routine(CPR)</b>을 쓰면 Predictor 클래스(<code>preprocess</code>·<code>predict</code>·<code>postprocess</code>)만 작성해 서버 코드 없이 커스텀 컨테이너를 만들 수 있습니다. 컨테이너가 헬스 체크에 200을 못 돌려주면 배포가 실패하므로, 모델 로딩이 끝난 뒤에 준비 완료를 반환하도록 구현합니다. 같은 컨테이너를 로컬에서 <code>LocalModel</code>로 먼저 테스트하면 배포 실패를 줄일 수 있습니다."
 }
 ];
