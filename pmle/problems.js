@@ -1970,5 +1970,62 @@ var PROBLEMS = [
   ],
   oneLine: "표준 프레임워크 모델이고 독자 전후처리가 없으면, 사전 빌드 컨테이너를 지정해 배포하는 것이 가장 적은 작업이다.",
   tip: "서빙 컨테이너 선택은 <b>“커스텀 코드가 얼마나 필요한가”</b> 한 축입니다: 없음 → 사전 빌드 / Python 전후처리 → CPR / 그 이상 → 커스텀 컨테이너. 사전 빌드 컨테이너는 TensorFlow, PyTorch, XGBoost, scikit-learn을 지원하며, 각 형식(SavedModel, model.mar, model.bst·joblib·pkl)으로 저장해야 인식됩니다."
+},
+{
+  id: 36,
+  title: "KFP SDK로 정의한 매주 재학습 파이프라인을 서버리스로, 클러스터 관리 회피 → Agent Platform Pipelines",
+  added: "2026-12-03",
+  tags: ["Agent Platform Pipelines", "KFP SDK", "Kubeflow Pipelines", "서버리스", "재학습", "ML Metadata"],
+  mine: "D",
+  correct: "D",
+  section: ["5.1","5.2"],
+  freq: "high",
+  freqNote: "시험 가이드 5.1 “パイプラインの構築とオーケストレーション（Agent Platform Pipelines、…）”에 이름이 직접 나오고, 5.2 재학습 자동화와도 이어집니다. <b>“KFP·TFX + 서버리스·클러스터 관리 없음” = Agent Platform Pipelines</b>, “기존 GKE에서 Kubeflow 운영”(Q22)과의 구분이 핵심입니다.",
+  question: {
+    en: "ML チームが、毎週の再トレーニング パイプラインを構築します。パイプラインは KFP SDK で定義したコンポーネントで構成され、Google Cloud 上でサーバーレスに実行したいと考えています。クラスタの管理は避けたいです。最も適したオーケストレーターはどれですか。",
+    ko: "ML 팀이 매주 재학습 파이프라인을 구축합니다. 파이프라인은 KFP SDK로 정의한 컴포넌트로 구성되며, Google Cloud에서 서버리스로 실행하고 싶습니다. 클러스터 관리는 피하고 싶습니다. 가장 적합한 오케스트레이터는 무엇입니까?"
+  },
+  options: {
+    A: { en: "GKE に Kubeflow Pipelines を自前でインストールして実行する", ko: "GKE에 Kubeflow Pipelines를 직접 설치해 실행한다" },
+    B: { en: "Cloud Scheduler から Cloud Run ジョブを毎週起動して 1 つのスクリプトで全処理を行う", ko: "Cloud Scheduler에서 Cloud Run 작업을 매주 기동해 하나의 스크립트로 모든 처리를 수행한다" },
+    C: { en: "Compute Engine の VM で cron を設定してスクリプトを実行する", ko: "Compute Engine VM에 cron을 설정해 스크립트를 실행한다" },
+    D: { en: "Agent Platform Pipelines でパイプラインを実行する", ko: "Agent Platform Pipelines에서 파이프라인을 실행한다" }
+  },
+  explanation: {
+    A: { en: "実行は可能ですが、クラスタの構築・アップグレード・スケーリングという管理負担が発生し、クラスタ管理を避けたいという要件に反します。", ko: "실행은 가능하지만, 클러스터 구축·업그레이드·스케일링이라는 관리 부담이 발생해, 클러스터 관리를 피하고 싶다는 요건에 반합니다." },
+    B: { en: "単一スクリプトではコンポーネントごとの成果物管理、キャッシュ、リネージ追跡といったパイプラインの利点が失われます。", ko: "단일 스크립트로는 컴포넌트별 산출물 관리, 캐시, 리니지 추적 같은 파이프라인의 이점을 잃습니다." },
+    C: { en: "VM の管理が必要になるうえ、パイプラインとしての可観測性や再実行性が得られません。", ko: "VM 관리가 필요해지는 데다, 파이프라인으로서의 관측 가능성이나 재실행성을 얻을 수 없습니다." },
+    D: { en: "正解です。KFP SDK で定義したパイプラインをサーバーレスで実行でき、クラスタのプロビジョニングや管理が不要です。", ko: "정답입니다. KFP SDK로 정의한 파이프라인을 서버리스로 실행할 수 있고, 클러스터 프로비저닝이나 관리가 필요 없습니다." }
+  },
+  explanationAll: {
+    en: "Agent Platform Pipelines（旧 Vertex AI Pipelines）は KFP SDK（および TFX）で定義したパイプラインをサーバーレスで実行するマネージド サービスで、クラスタの管理が不要です。実行ごとにアーティファクトのリネージが Agent Platform ML Metadata に記録され、コンポーネント単位のキャッシュも利用できます。GKE 上への自前構築はクラスタ管理の負担が残り、単一スクリプト化はパイプラインの利点を失います。",
+    ko: "Agent Platform Pipelines(옛 Vertex AI Pipelines)는 KFP SDK(및 TFX)로 정의한 파이프라인을 서버리스로 실행하는 관리형 서비스로, 클러스터 관리가 필요 없습니다. 실행마다 아티팩트의 리니지가 Agent Platform ML Metadata에 기록되고, 컴포넌트 단위 캐시도 이용할 수 있습니다. GKE 위에 직접 구축하는 것은 클러스터 관리 부담이 남고, 단일 스크립트화는 파이프라인의 이점을 잃습니다."
+  },
+  refs: [],
+  concepts: "<p><b>KFP SDK</b> = <mark>Kubeflow Pipelines SDK</mark>. ML 파이프라인(데이터 준비 → 학습 → 평가 → 배포 같은 단계의 연결)을 <b>Python 코드로 정의</b>하는 오픈소스 라이브러리입니다(<code>pip install kfp</code>). 원래 Kubernetes 위의 Kubeflow용으로 만들어졌지만, 지금은 <b>정의(SDK)와 실행 환경이 분리</b>되어 있어 같은 코드를 Agent Platform Pipelines(서버리스)에서도 돌릴 수 있습니다.</p>\n<h4>코드로 보면</h4>\n<pre><code>from kfp import dsl, compiler\n\n@dsl.component(base_image=\"python:3.11\")      # ① 컴포넌트 = 단계 1개(각자 컨테이너에서 실행)\ndef preprocess(src: str, out: dsl.Output[dsl.Dataset]):\n    ...  # 전처리 후 out.path에 저장\n\n@dsl.component\ndef train(data: dsl.Input[dsl.Dataset], model: dsl.Output[dsl.Model]):\n    ...\n\n@dsl.pipeline(name=\"weekly-retrain\")           # ② 파이프라인 = 컴포넌트를 잇는 함수\ndef pipeline(src: str):\n    p = preprocess(src=src)\n    train(data=p.outputs[\"out\"])                  # 출력 → 입력으로 연결(실행 순서 자동 결정)\n\ncompiler.Compiler().compile(pipeline, \"pipeline.yaml\")   # ③ YAML로 컴파일\n\n# ④ Agent Platform Pipelines에 제출(서버리스 실행)\nfrom google.cloud import aiplatform\naiplatform.PipelineJob(display_name=\"weekly-retrain\",\n    template_path=\"pipeline.yaml\", parameter_values={\"src\": \"gs://...\"}).submit()</code></pre>\n<div class=\"tbl\"><table><thead><tr><th>용어</th><th>뜻</th></tr></thead><tbody>\n<tr><td>컴포넌트(component)</td><td>파이프라인의 단계 1개. <code>@dsl.component</code> 함수(가벼운 Python 컴포넌트) 또는 컨테이너 이미지. 단계마다 <b>별도 컨테이너</b>에서 실행</td></tr>\n<tr><td>파이프라인(pipeline)</td><td>컴포넌트를 입출력으로 연결한 흐름(DAG, 방향성 비순환 그래프). <code>@dsl.pipeline</code></td></tr>\n<tr><td>아티팩트(artifact)</td><td>단계 사이에 넘기는 산출물(Dataset·Model·Metrics). Cloud Storage에 저장되고 <b>ML Metadata에 리니지</b>가 기록됨(Q13)</td></tr>\n<tr><td>컴파일 → YAML</td><td>Python 정의를 실행 환경 중립적인 YAML로 변환. 이 YAML을 Artifact Registry에 템플릿으로 올려 재사용 가능</td></tr>\n<tr><td>캐시(caching)</td><td>입력이 같은 단계는 이전 결과를 재사용 → 실패한 단계부터 빠르게 재실행</td></tr>\n<tr><td>Google Cloud Pipeline Components(GCPC)</td><td>BigQuery·커스텀 학습·엔드포인트 배포 등을 단계로 쓰게 해 주는 Google 제공 컴포넌트 모음</td></tr>\n</tbody></table></div>\n<h4>KFP SDK로 정의한 파이프라인을 어디서 돌리나</h4>\n<div class=\"tbl\"><table><thead><tr><th>실행 환경</th><th>관리 부담</th><th>맞는 상황</th></tr></thead><tbody>\n<tr><td><mark>Agent Platform Pipelines</mark>(옛 Vertex AI Pipelines)</td><td>없음(서버리스, 실행한 만큼 과금)</td><td>클러스터 관리를 피하고 싶음. <b>이 문제의 정답</b></td></tr>\n<tr><td>GKE + Kubeflow Pipelines 직접 설치</td><td>높음(클러스터 구축·업그레이드·확장)</td><td>이미 GKE·Kubeflow를 운영 중이고 자원을 공유해야 할 때(Q22)</td></tr>\n</tbody></table></div>\n<p><b>헷갈리는 이름 정리</b>: <b>Kubeflow</b> = Kubernetes용 ML 플랫폼 전체(노트북·학습·서빙 포함) / <b>Kubeflow Pipelines(KFP)</b> = 그중 파이프라인 부분 / <b>KFP SDK</b> = 파이프라인을 정의하는 Python 라이브러리 / <b>TFX</b> = TensorFlow 전용 파이프라인 프레임워크(역시 Agent Platform Pipelines에서 실행 가능) / <b>Airflow</b> = 범용 작업 스케줄러(ML 전용 아님, 아티팩트·리니지 관리 없음).</p>",
+  keywords: [
+    ["KFP SDK で定義したコンポーネント", "Kubeflow Pipelines 형식의 파이프라인 → KFP 실행 환경 필요", "B·C 약화"],
+    ["サーバーレスに実行", "인프라 없이 실행 = <mark>관리형 Pipelines</mark>", "C 제외"],
+    ["クラスタの管理は避けたい", "GKE에 Kubeflow 직접 설치는 클러스터 운영 필요", "A 제외"],
+    ["1 つのスクリプトで全処理", "단계별 아티팩트·캐시·리니지를 잃음", "B 제외"],
+    ["Agent Platform Pipelines", "KFP·TFX 파이프라인의 서버리스 실행", "D가 정답"]
+  ],
+  keywordNote: "일본어 표기: KFP SDK = Kubeflow Pipelines SDK(영어 그대로), オーケストレーター = orchestrator, コンポーネント = component, サーバーレス = serverless, クラスタの管理 = 클러스터 관리, プロビジョニング = provisioning, キャッシュ = cache, リネージ = lineage, 可観測性 = observability(관측 가능성), 再実行性 = 재실행성. 문제집 표기 “Agent Platform Pipelines（旧 Vertex AI Pipelines）”.",
+  whyWrong: "",
+  whyRight: "<p>조건 세 개: <mark>KFP SDK로 정의</mark> + <mark>서버리스</mark> + <mark>클러스터 관리 회피</mark> → KFP 파이프라인을 서버리스로 실행하는 관리형 서비스 = <b>Agent Platform Pipelines</b>.</p>\n<ul><li>클러스터 프로비저닝·업그레이드·스케일링이 없음(실행한 단계만큼 과금)</li>\n<li>단계별 아티팩트가 Cloud Storage에 저장되고 <b>리니지가 ML Metadata에 자동 기록</b></li>\n<li>컴포넌트 단위 <b>캐시</b>로 실패한 단계부터 재실행</li>\n<li>주기 실행은 Pipelines의 <b>스케줄러 API</b>(또는 Cloud Scheduler)로 매주 실행</li></ul>",
+  others: {
+    A: "GKE에 Kubeflow Pipelines를 직접 설치해도 같은 KFP 코드를 돌릴 수 있지만, 클러스터 구축·업그레이드·확장 부담이 남아 “클러스터 관리 회피”에 반합니다. 이미 GKE를 운영 중이고 자원을 공유해야 할 때만(Q22) 맞습니다.",
+    B: "Cloud Scheduler + Cloud Run 작업은 서버리스지만, 하나의 스크립트로 다 하면 단계별 아티팩트 관리·캐시·리니지 같은 파이프라인 이점을 잃고 KFP 정의도 쓰지 못합니다.",
+    C: "VM + cron은 VM 관리가 필요하고 서버리스도 아니며, 단계별 관측·재실행이 안 됩니다."
+  },
+  rules: [
+    ["KFP·TFX 파이프라인 + 서버리스·클러스터 관리 없음", "Agent Platform Pipelines"],
+    ["이미 GKE에서 Kubeflow 운영 + 자원 공유(Q22)", "GKE의 Kubeflow Pipelines"],
+    ["ML 외 작업까지 포함한 범용 워크플로 스케줄링", "Managed Service for Apache Airflow"],
+    ["기존 Ray 코드로 분산 계산(Q25)", "Ray on Agent Platform"],
+    ["단일 스크립트·VM cron", "파이프라인 이점(캐시·리니지) 상실(오답)"]
+  ],
+  oneLine: "KFP SDK로 정의한 ML 파이프라인을 클러스터 관리 없이 서버리스로 돌리려면 Agent Platform Pipelines에서 실행한다.",
+  tip: "오케스트레이터 구분: <b>Agent Platform Pipelines</b> = ML 파이프라인(KFP·TFX), 서버리스, 아티팩트·리니지 자동 기록 / <b>Airflow</b> = 범용 작업 흐름(ETL + 여러 서비스 호출) / <b>Kubeflow on GKE</b> = 기존 GKE 자산 활용. 재학습 주기 실행은 Pipelines 스케줄 기능이나 Cloud Scheduler, 데이터 도착·드리프트 같은 이벤트 기반이면 Pub/Sub·Eventarc로 파이프라인을 트리거합니다."
 }
 ];

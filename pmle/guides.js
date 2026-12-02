@@ -259,14 +259,14 @@ var GUIDES = [
 {
   id: "s5",
   title: "5. ML 파이프라인 자동화·오케스트레이션 (18%)",
-  updated: "2026-12-01",
-  related: [25],
+  updated: "2026-12-03",
+  related: [25, 36],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>ML パイプラインの自動化とオーケストレーション</b>(시험 내용의 약 18%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>1세트</td><td>2</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -274,7 +274,7 @@ var GUIDES = [
   <h2>5.1 エンドツーエンドの ML パイプラインの開発 (엔드투엔드 ML 파이프라인 개발)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>데이터·모델 검증<br><small>データとモデルの検証</small></td><td>—</td><td>미출제</td></tr>
-    <tr><td>파이프라인 구축·오케스트레이션(Agent Platform Pipelines, Managed Service for Apache Airflow, Ray on Agent Platform)<br><small>マネージド サービスまたは非マネージド サービスを使用し、テンプレートまたはカスタム ソリューションから行うパイプラインの構築とオーケストレーション（Agent Platform Pipelines、Managed Service for Apache Airflow、Ray on Gemini Enterprise Agent Platform など）</small></td><td>Pipelines = ML 워크플로(KFP·TFX), Airflow = 일반 작업 스케줄링, <mark>Ray on Agent Platform</mark> = 관리형 Ray 클러스터(Python 분산 계산·강화 학습·분산 학습, 기존 Ray 코드 그대로)</td><td><button class="qref" data-id="25">Q25</button></td></tr>
+    <tr><td>파이프라인 구축·오케스트레이션(Agent Platform Pipelines, Managed Service for Apache Airflow, Ray on Agent Platform)<br><small>マネージド サービスまたは非マネージド サービスを使用し、テンプレートまたはカスタム ソリューションから行うパイプラインの構築とオーケストレーション（Agent Platform Pipelines、Managed Service for Apache Airflow、Ray on Gemini Enterprise Agent Platform など）</small></td><td>Pipelines = ML 워크플로(KFP·TFX), Airflow = 일반 작업 스케줄링, <mark>Ray on Agent Platform</mark> = 관리형 Ray 클러스터(Python 분산 계산·강화 학습·분산 학습, 기존 Ray 코드 그대로). <mark>KFP SDK 정의 + 서버리스·클러스터 관리 회피 → Agent Platform Pipelines</mark>(단계별 아티팩트·캐시·ML Metadata 리니지). GKE에 Kubeflow 직접 설치는 기존 GKE 자산이 있을 때만(Q22), 단일 스크립트·VM cron은 오답</td><td><button class="qref" data-id="25">Q25</button> <button class="qref" data-id="36">Q36</button></td></tr>
     <tr><td>학습·서빙 간 일관된 전처리<br><small>トレーニングとサービングの間で一貫したデータ前処理の保証</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
 </section>
@@ -282,7 +282,7 @@ var GUIDES = [
 <section>
   <h2>5.2 モデル再トレーニングの自動化 (모델 재학습 자동화)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>재학습 정책 결정<br><small>適切な再トレーニング ポリシーの決定</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>재학습 정책 결정<br><small>適切な再トレーニング ポリシーの決定</small></td><td>정기 재학습(예: 매주) → Pipelines 스케줄 기능 또는 Cloud Scheduler로 파이프라인 실행(Q36). 이벤트·드리프트 기반 트리거는 (추후 문제로 보강)</td><td><button class="qref" data-id="36">Q36</button></td></tr>
     <tr><td>CI/CD/CT 파이프라인(Cloud Build)으로 모델 배포<br><small>継続的インテグレーション、継続的デリバリー、継続的トレーニング（CI / CD / CT）パイプライン（Cloud Build など）を使用したモデルのデプロイ</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
 </section>
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-03",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -399,7 +399,7 @@ var GUIDES = [
     <tr><td class="strong">Gemini Enterprise Agent Platform (Agent Platform)</td><td>Vertex AI</td><td>시험 가이드가 새 이름으로 표기. 모의고사·옛 문서의 “Vertex AI ○○” → “Agent Platform ○○”</td></tr>
     <tr><td class="strong">Agent Platform AutoML</td><td>Vertex AI AutoML</td><td>1.1, 3.1, 3.2</td></tr>
     <tr><td class="strong">Agent Platform Workbench</td><td>Vertex AI Workbench</td><td>2.2. Colab Enterprise는 이름 그대로</td></tr>
-    <tr><td class="strong">Agent Platform Pipelines</td><td>Vertex AI Pipelines</td><td>2.3, 3.1, 5.1. Kubeflow Pipelines(KFP)·TFX 파이프라인 실행</td></tr>
+    <tr><td class="strong">Agent Platform Pipelines</td><td>Vertex AI Pipelines</td><td>2.3, 3.1, 5.1. Kubeflow Pipelines(KFP)·TFX 파이프라인을 서버리스로 실행(<button class="qref" data-id="36">Q36</button>). KFP SDK = 영어 그대로, オーケストレーター = 오케스트레이터, 可観測性 = 관측 가능성, 再実行性 = 재실행성</td></tr>
     <tr><td class="strong">Experiments / ML Metadata</td><td>Vertex AI Experiments / Vertex ML Metadata</td><td>2.3. 문제집 표기는 “Experiments on Agent Platform（旧 Vertex AI Experiments）”(<button class="qref" data-id="12">Q12</button>)</td></tr>
     <tr><td class="strong">Agent Platform Feature Store</td><td>Vertex AI Feature Store</td><td>2.1, 4.2. 새 구조는 BigQuery가 오프라인 스토어(PDE 노트 참고)</td></tr>
     <tr><td class="strong">Model Registry</td><td>Vertex AI Model Registry</td><td>4.1. 별칭 = エイリアス, バージョン管理(<button class="qref" data-id="32">Q32</button>)</td></tr>
