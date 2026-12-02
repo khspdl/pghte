@@ -223,13 +223,13 @@ var GUIDES = [
   id: "s4",
   title: "4. 모델 서빙·확장 (20%)",
   updated: "2026-12-03",
-  related: [9, 26, 27, 28, 29, 30, 31, 32],
+  related: [9, 26, 27, 28, 29, 30, 31, 32, 33],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>モデルのサービングとスケーリング</b>(시험 내용의 약 20%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>8</td><td>1</td><td>1</td></tr>
+    <tr><td>1세트</td><td>9</td><td>2</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -240,7 +240,7 @@ var GUIDES = [
     <tr><td>사전 빌드·커스텀 컨테이너로 패키징·서빙(PyTorch, XGBoost)<br><small>ビルド済みコンテナとカスタム コンテナを使用した、さまざまなフレームワーク（PyTorch、XGBoost など）のモデルのパッケージ化とサービング</small></td><td>지원 프레임워크 + 전후처리 없음 → 사전 빌드. 자체 전후처리·미지원 프레임워크 → <mark>커스텀 컨테이너</mark>: 지정 포트(AIP_HTTP_PORT)의 HTTP 서버 + 헬스(AIP_HEALTH_ROUTE)·예측(AIP_PREDICT_ROUTE) 경로 응답. 모델은 GCS·이미지 둘 다 가능, GPU 선택</td><td><button class="qref" data-id="26">Q26</button> △</td></tr>
     <tr><td>Model Registry에서 모델 정리·버전 관리<br><small>Gemini Enterprise Agent Platform Model Registry でのモデルの整理とバージョン管理</small></td><td>어느 버전이 프로덕션·평가 완료인지 관리 → <mark>Model Registry</mark>: 파생 버전을 한 모델 아래 버전으로 묶고 평가·배포 상태 추적, <mark>별칭(alias)</mark>으로 역할 표시(승격 = 별칭 이동, 참조는 <code>model@production</code>). Artifact Registry는 컨테이너·패키지용, GCS 폴더·Git은 상태 관리 불가</td><td><button class="qref" data-id="32">Q32</button></td></tr>
     <tr><td>모델 버전 비교용 롤아웃 전략(A/B 테스트, 카나리)<br><small>モデル バージョンを比較するためのモデル ロールアウト戦略（A/B テストやカナリア デプロイなど）の実装</small></td><td>프로덕션 트래픽으로 검증 + 즉시 롤백 → <mark>같은 엔드포인트에 신구 모델 + 트래픽 분할</mark>(카나리: 소량→확대, A/B: 고정 비율 비교, 롤백 = 비율만 되돌림). 배포 해제 후 배포·새 엔드포인트 전면 전환은 검증·롤백 불가</td><td><button class="qref" data-id="27">Q27</button></td></tr>
-    <tr><td>추론 전처리·후처리<br><small>推論の前処理と後処理のためのソリューションの開発</small></td><td>비즈니스 규칙 점수 보정 같은 후처리 → 커스텀 컨테이너의 예측 경로 안에서 구현. Python만이면 Custom Prediction Routine(preprocess·predict·postprocess)</td><td><button class="qref" data-id="26">Q26</button> △</td></tr>
+    <tr><td>추론 전처리·후처리<br><small>推論の前処理と後処理のためのソリューションの開発</small></td><td>비즈니스 규칙 점수 보정 같은 후처리 → 커스텀 컨테이너의 예측 경로 안에서 구현. Python만이면 Custom Prediction Routine(preprocess·predict·postprocess). <mark>여러 클라이언트</mark>가 쓰면 전처리·후처리 <b>둘 다</b> 서빙 측에 집약(모델과 같은 버전으로 배포, 스큐 방지). 일부라도 클라이언트로 나누면 오답</td><td><button class="qref" data-id="26">Q26</button> △ <button class="qref" data-id="33">Q33</button> ✕</td></tr>
   </tbody></table></div>
 </section>
 
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-03",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -374,7 +374,7 @@ var GUIDES = [
     <tr><td class="strong">batch inference / online inference</td><td><mark>バッチ推論</mark> / <mark>オンライン推論</mark></td><td>4.1</td></tr>
     <tr><td class="strong">prebuilt container / custom container</td><td><mark>ビルド済みコンテナ</mark> / <mark>カスタム コンテナ</mark></td><td>4.1. 문제집은 事前ビルド コンテナ. 後処理 = 후처리, ヘルスチェック = 헬스 체크(<button class="qref" data-id="26">Q26</button>)</td></tr>
     <tr><td class="strong">A/B testing / canary deployment</td><td>A/B テスト / <mark>カナリア デプロイ</mark></td><td>모델 롤아웃 전략(4.1)</td></tr>
-    <tr><td class="strong">pre-processing / post-processing</td><td>推論の<mark>前処理</mark>と<mark>後処理</mark></td><td>4.1</td></tr>
+    <tr><td class="strong">pre-processing / post-processing</td><td>推論の<mark>前処理</mark>と<mark>後処理</mark></td><td>4.1. Custom Prediction Routine = 문제집 カスタム推論ルーティン(공식 표기 확인 필요). トークン化 = 토큰화, ロジット = 로짓, 閾値処理 = 임곗값 처리, 集約 = 집약(<button class="qref" data-id="33">Q33</button>)</td></tr>
     <tr><td class="strong">public endpoint / private endpoint</td><td><mark>パブリック エンドポイント</mark> / <mark>プライベート エンドポイント</mark></td><td>4.2. Private Service Connect(영어 그대로)로 VPC 내부 IP에서만 접근(<button class="qref" data-id="29">Q29</button>). 到達可能 = 도달 가능, 認可 = 인가</td></tr>
     <tr><td class="strong">min / max replica count / autoscaling</td><td><mark>最小レプリカ数</mark> / <mark>最大レプリカ数</mark> / <mark>自動スケーリング</mark></td><td>엔드포인트 확장(<button class="qref" data-id="30">Q30</button>). 閑散時 = 한산할 때, 縮退 = 축소, アイドル時 = 유휴 시, 可用性 = 가용성</td></tr>
     <tr><td class="strong">edge</td><td><mark>エッジ</mark> / <mark>エッジ デバイス</mark> / エッジ デプロイ</td><td>하드웨어 선택(4.2). 네트워크 불안정·초저지연 현장 추론(<button class="qref" data-id="31">Q31</button>). 往復 = 왕복, ネットワーク断 = 네트워크 단절, イベント駆動 = 이벤트 기반, ローカルで推論 = 로컬 추론</td></tr>
