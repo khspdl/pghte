@@ -223,13 +223,13 @@ var GUIDES = [
   id: "s4",
   title: "4. 모델 서빙·확장 (20%)",
   updated: "2026-12-02",
-  related: [9, 26, 27],
+  related: [9, 26, 27, 28],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>モデルのサービングとスケーリング</b>(시험 내용의 약 20%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>3</td><td>0</td><td>1</td></tr>
+    <tr><td>1세트</td><td>4</td><td>0</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -247,7 +247,7 @@ var GUIDES = [
 <section>
   <h2>4.2 オンライン モデル サービングのスケーリング (온라인 서빙 확장)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>Feature Store로 특징 관리·서빙<br><small>Agent Platform Feature Store を使用した特徴の管理とサービング</small></td><td>온라인 추론에서 특징량을 저지연 조회 → Feature Store <mark>온라인 서빙</mark>(BigQuery 오프라인 원천에서 온라인 스토어로 동기화). 종류: Bigtable 온라인 서빙(대용량), 최적화된 온라인 서빙(초저지연·벡터 검색)</td><td><button class="qref" data-id="9">Q9</button></td></tr>
+    <tr><td>Feature Store로 특징 관리·서빙<br><small>Agent Platform Feature Store を使用した特徴の管理とサービング</small></td><td>온라인 추론에서 특징량을 저지연 조회 → Feature Store <mark>온라인 서빙</mark>(BigQuery 오프라인 원천에서 온라인 스토어로 동기화). 종류: Bigtable 온라인 서빙(대용량), 최적화된 온라인 서빙(초저지연·벡터 검색). 엄격한 응답 예산(예: 100ms) + 학습과 같은 정의 → 온라인 서빙. 요청마다 BigQuery 쿼리(지연 초과)·클라이언트 계산(스큐)·시작 시 전체 메모리 적재(규모·신선도)는 오답</td><td><button class="qref" data-id="9">Q9</button> <button class="qref" data-id="28">Q28</button></td></tr>
     <tr><td>공개·비공개 엔드포인트에 배포<br><small>パブリック エンドポイントとプライベート エンドポイントへのモデルのデプロイ</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>하드웨어 선택(CPU, GPU, TPU, 엣지)<br><small>適切なハードウェア（CPU、GPU、TPU、エッジなど）の選択</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>처리량 기반 서빙 백엔드 확장(Agent Platform Inference, 컨테이너 서빙)<br><small>スループットに基づいたサービング バックエンドのスケーリング（Gemini Enterprise Agent Platform Inference、コンテナ化されたサービングなど）</small></td><td>—</td><td>미출제</td></tr>
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-02",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -350,7 +350,7 @@ var GUIDES = [
     <tr><td class="strong">image classification / label detection / AutoML Edge</td><td><mark>画像分類</mark> / <mark>ラベル検出</mark> / AutoML Edge</td><td>ラベル検出 = Vision API 범용 라벨(<button class="qref" data-id="6">Q6</button>). エッジデバイス, エクスポート, 外観不良 = 외관 불량</td></tr>
     <tr><td class="strong">remote model / supervised · unsupervised learning</td><td><mark>リモートモデル</mark> / <mark>教師あり学習</mark> / 教師なし学習</td><td>BigQuery에서 Gemini 호출(AI.GENERATE_TEXT)(<button class="qref" data-id="7">Q7</button>). 正解ラベル = 정답 라벨, 中立 = 중립</td></tr>
     <tr><td class="strong">unified programming model / window aggregation</td><td><mark>統一プログラミング モデル</mark> / <mark>ウィンドウ集計</mark></td><td>Apache Beam(Dataflow)(<button class="qref" data-id="8">Q8</button>). 自動スケーリング, 外部テーブル, パース</td></tr>
-    <tr><td class="strong">online serving / centralized management</td><td><mark>オンライン サービング</mark> / <mark>一元管理</mark> / オンライン推論</td><td>Feature Store(<button class="qref" data-id="9">Q9</button>). マテリアライズド ビュー = 구체화된 뷰, 低レイテンシ = 저지연</td></tr>
+    <tr><td class="strong">online serving / centralized management</td><td><mark>オンライン サービング</mark> / <mark>一元管理</mark> / オンライン推論</td><td>Feature Store(<button class="qref" data-id="9">Q9</button> <button class="qref" data-id="28">Q28</button>). マテリアライズド ビュー = 구체화된 뷰, 低レイテンシ = 저지연, オフライン取得 = 학습용 오프라인 조회, 応答予算 = 응답 시간 예산, 鮮度 = 신선도</td></tr>
     <tr><td class="strong">deterministic tokenization / pseudonymization / masking</td><td><mark>暗号ベースのトークン化</mark> / <mark>決定的な仮名化</mark> / <mark>マスキング</mark></td><td>문제집 표기(<button class="qref" data-id="10">Q10</button>). 識別子 = 식별자, 参照整合性 = 참조 무결성, 不可逆 = 비가역</td></tr>
     <tr><td class="strong">Private Google Access / VPC Service Controls</td><td><mark>プライベート Google アクセス</mark>(옛 限定公開の Google アクセス, 문제집은 영어) / <mark>サービス境界</mark> / データの持ち出し</td><td>인터넷 금지 노트북(<button class="qref" data-id="11">Q11</button>). 外部 IP, 下り（外向き）通信 = egress, 多層防御 = 다층 방어</td></tr>
     <tr><td class="strong">mini-batch size / input pipeline / out of memory</td><td><mark>ミニバッチ サイズ</mark> / <mark>入力パイプライン</mark> / 逐次ストリーミング</td><td>학습 OOM 대책(<button class="qref" data-id="17">Q17</button>). 学習率 = 학습률, エポック数 = 에포크 수, ワーカー = 워커</td></tr>
@@ -384,7 +384,7 @@ var GUIDES = [
     <tr><td class="strong">safety filter / regular expression</td><td><mark>安全フィルタ</mark> / <mark>正規表現</mark></td><td>6.1. Model Armor와 함께</td></tr>
     <tr><td class="strong">data exfiltration / malicious prompt</td><td><mark>データの引き出し</mark> / <mark>悪意のあるプロンプト</mark> / センシティブ データの共有</td><td>6.1</td></tr>
     <tr><td class="strong">responsible AI / bias</td><td><mark>責任ある AI</mark> / <mark>バイアス</mark>のモニタリング</td><td>6.1</td></tr>
-    <tr><td class="strong">training-serving skew</td><td><mark>トレーニング サービング スキュー</mark></td><td>6.2(PDE 문서 표기는 トレーニング・サービングスキュー, 문제집은 トレーニング / サービング スキュー <button class="qref" data-id="2">Q2</button>)</td></tr>
+    <tr><td class="strong">training-serving skew</td><td><mark>トレーニング サービング スキュー</mark></td><td>6.2(PDE 문서 표기는 トレーニング・サービングスキュー, 문제집은 トレーニング / サービング スキュー <button class="qref" data-id="2">Q2</button> <button class="qref" data-id="28">Q28</button>)</td></tr>
     <tr><td class="strong">data drift / concept drift / feature attribution drift</td><td><mark>データドリフト</mark> / <mark>コンセプト ドリフト</mark> / <mark>特徴アトリビューションのドリフト</mark></td><td>6.2</td></tr>
     <tr><td class="strong">prompt engineering / context engineering</td><td>プロンプト エンジニアリング / コンテキスト エンジニアリング</td><td>가이드 머리말</td></tr>
     <tr><td class="strong">generative AI (GenAI)</td><td><mark>生成 AI</mark>（GenAI） / 予測 AI</td><td>“予測 AI ソリューションと生成 AI ソリューションの評価”(2.3)</td></tr>
