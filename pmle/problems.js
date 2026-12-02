@@ -2027,5 +2027,60 @@ var PROBLEMS = [
   ],
   oneLine: "KFP SDK로 정의한 ML 파이프라인을 클러스터 관리 없이 서버리스로 돌리려면 Agent Platform Pipelines에서 실행한다.",
   tip: "오케스트레이터 구분: <b>Agent Platform Pipelines</b> = ML 파이프라인(KFP·TFX), 서버리스, 아티팩트·리니지 자동 기록 / <b>Airflow</b> = 범용 작업 흐름(ETL + 여러 서비스 호출) / <b>Kubeflow on GKE</b> = 기존 GKE 자산 활용. 재학습 주기 실행은 Pipelines 스케줄 기능이나 Cloud Scheduler, 데이터 도착·드리프트 같은 이벤트 기반이면 Pub/Sub·Eventarc로 파이프라인을 트리거합니다."
+},
+{
+  id: 37,
+  title: "이미 Airflow DAG로 ETL 다수 운영 + ML 재학습도 같은 흐름에, 기존 오퍼레이터·노하우 활용 → Managed Service for Apache Airflow DAG에 ML 태스크 추가",
+  added: "2026-12-03",
+  tags: ["Managed Service for Apache Airflow", "Cloud Composer", "DAG", "오케스트레이션", "재학습", "기존 자산"],
+  mine: "D",
+  correct: "D",
+  section: ["5.1","5.2"],
+  freq: "high",
+  freqNote: "시험 가이드 5.1에 Agent Platform Pipelines와 나란히 “Managed Service for Apache Airflow”가 이름으로 나옵니다. <b>“기존 Airflow 자산 = Airflow, 새 ML 파이프라인·서버리스 = Pipelines”</b> 구분은 Q36과 짝으로 나오는 패턴입니다.",
+  question: {
+    en: "データ エンジニアリング チームが既に Apache Airflow の DAG で ETL ワークフローを多数運用しており、ML の再トレーニングもその一連の流れの中に組み込みたいと考えています。既存のオペレーターと運用ノウハウを活かしたいです。最も適した選択肢はどれですか。",
+    ko: "데이터 엔지니어링 팀이 이미 Apache Airflow의 DAG로 ETL 워크플로를 다수 운영하고 있으며, ML 재학습도 그 일련의 흐름 안에 포함하고 싶어 합니다. 기존 오퍼레이터와 운영 노하우를 활용하고 싶습니다. 가장 적합한 선택지는 무엇입니까?"
+  },
+  options: {
+    A: { en: "既存のすべての DAG を KFP SDK のパイプライン定義として書き換える", ko: "기존의 모든 DAG를 KFP SDK 파이프라인 정의로 다시 작성한다" },
+    B: { en: "Cloud Scheduler と Pub/Sub で DAG 相当のタスク間の依存関係とリトライを自前で実装する", ko: "Cloud Scheduler와 Pub/Sub으로 DAG에 해당하는 태스크 간 의존 관계와 재시도를 직접 구현한다" },
+    C: { en: "Dataflow のパイプラインとして ETL と ML の処理を一体で実装し直す", ko: "Dataflow 파이프라인으로 ETL과 ML 처리를 일체로 다시 구현한다" },
+    D: { en: "Managed Service for Apache Airflow の DAG に ML のタスクを追加する", ko: "Managed Service for Apache Airflow의 DAG에 ML 태스크를 추가한다" }
+  },
+  explanation: {
+    A: { en: "既存の ETL 資産をすべて書き直すことになり、運用ノウハウも失われます。移行コストが大きすぎます。", ko: "기존 ETL 자산을 모두 다시 작성하게 되고, 운영 노하우도 잃습니다. 이전 비용이 너무 큽니다." },
+    B: { en: "タスク間の依存関係、リトライ、可視化といった Airflow が提供する機能を自作することになり、非効率です。", ko: "태스크 간 의존 관계, 재시도, 시각화 같은 Airflow가 제공하는 기능을 직접 만들게 되어 비효율적입니다." },
+    C: { en: "Dataflow はデータ処理の実行基盤であり、異種タスクの依存関係を管理するワークフロー オーケストレーターではありません。", ko: "Dataflow는 데이터 처리 실행 기반이며, 이종 태스크 간 의존 관계를 관리하는 워크플로 오케스트레이터가 아닙니다." },
+    D: { en: "正解です。Airflow のマネージド サービスなので既存の DAG とオペレーター、運用ノウハウをそのまま活かしつつ ML タスクを組み込めます。", ko: "정답입니다. Airflow의 관리형 서비스이므로 기존 DAG와 오퍼레이터, 운영 노하우를 그대로 활용하면서 ML 태스크를 포함할 수 있습니다." }
+  },
+  explanationAll: {
+    en: "既に Airflow の DAG 資産と運用ノウハウがある組織では、そのマネージド サービスである Managed Service for Apache Airflow（旧 Cloud Composer）を利用して同じワークフローの中に ML タスクを組み込むのが最も現実的です。公式試験ガイドでも、パイプラインの構築とオーケストレーションの選択肢として Agent Platform Pipelines と並んで Managed Service for Apache Airflow が挙げられています。全面的な書き換えや自前実装は移行コストと運用負荷の面で不利です。",
+    ko: "이미 Airflow DAG 자산과 운영 노하우가 있는 조직에서는, 그 관리형 서비스인 Managed Service for Apache Airflow(옛 Cloud Composer)를 이용해 같은 워크플로 안에 ML 태스크를 포함하는 것이 가장 현실적입니다. 공식 시험 가이드에서도 파이프라인 구축과 오케스트레이션의 선택지로 Agent Platform Pipelines와 나란히 Managed Service for Apache Airflow가 거론되고 있습니다. 전면적인 재작성이나 직접 구현은 이전 비용과 운영 부하 면에서 불리합니다."
+  },
+  refs: [],
+  keywords: [
+    ["既に Apache Airflow の DAG で ETL ワークフローを多数運用", "기존 자산 = <mark>Airflow</mark>", "A·C 제외(재작성)"],
+    ["既存のオペレーターと運用ノウハウを活かしたい", "같은 Airflow를 계속 쓰는 선택지", "B 제외(자작)"],
+    ["ML の再トレーニングもその一連の流れの中に", "ETL 다음 단계로 ML 태스크 추가", "D"],
+    ["Managed Service for Apache Airflow", "Airflow의 관리형 서비스(옛 Cloud Composer)", "D가 정답"]
+  ],
+  keywordNote: "일본어 표기: DAG = 영어 그대로(有向非巡回グラフ), オペレーター = operator, 運用ノウハウ = 운영 노하우, 異種タスク = 이종 태스크, リトライ = retry, 可視化 = 시각화, 移行コスト = 이전 비용. 문제집 표기 “Managed Service for Apache Airflow（旧 Cloud Composer）”.",
+  whyWrong: "",
+  whyRight: "<p>조건: <mark>이미 Airflow DAG를 다수 운영</mark> + <mark>기존 오퍼레이터·운영 노하우 활용</mark> → 같은 Airflow의 관리형 서비스 <b>Managed Service for Apache Airflow</b>(옛 Cloud Composer)에서 기존 DAG에 ML 태스크를 추가.</p>\n<pre><code># 기존 ETL DAG 끝에 ML 재학습 단계를 붙이는 예\netl_task &gt;&gt; RunPipelineJobOperator(          # Agent Platform Pipelines 실행\n    task_id=\"retrain\", template_path=\"gs://.../pipeline.yaml\", ...)\n# 또는 CreateCustomTrainingJobOperator 등 Google 제공 오퍼레이터</code></pre>\n<p>Airflow는 BigQuery·Dataflow·Agent Platform용 Google 오퍼레이터를 이미 갖고 있어, ML 단계도 같은 DAG의 태스크 하나로 넣을 수 있습니다. ML 단계 자체는 Agent Platform Pipelines 파이프라인으로 두고 <b>Airflow가 그걸 호출</b>하는 조합도 흔합니다(전체 흐름은 Airflow, ML 내부는 Pipelines).</p>",
+  others: {
+    A: "모든 DAG를 KFP로 다시 쓰면 기존 ETL 자산과 운영 노하우를 버리게 되어 이전 비용이 너무 큽니다. KFP(Pipelines)는 <b>새로 만드는 ML 파이프라인</b>에 맞습니다(Q36).",
+    B: "Cloud Scheduler + Pub/Sub으로 의존 관계·재시도·시각화를 직접 구현하면 Airflow가 이미 제공하는 기능을 다시 만드는 셈입니다.",
+    C: "Dataflow는 데이터 처리 실행 엔진(Beam)이지, 학습·배포 같은 이종 태스크의 순서를 관리하는 워크플로 오케스트레이터가 아닙니다."
+  },
+  rules: [
+    ["기존 Airflow DAG 자산 + ML 단계 추가", "Managed Service for Apache Airflow에 ML 태스크 추가"],
+    ["새 ML 파이프라인(KFP·TFX) + 서버리스(Q36)", "Agent Platform Pipelines"],
+    ["ETL 전체 흐름 + ML 내부 단계 관리 둘 다", "Airflow가 Pipelines 실행을 호출(조합)"],
+    ["대규모 데이터 변환 자체", "Dataflow(오케스트레이터 아님)"],
+    ["의존 관계·재시도를 Scheduler·Pub/Sub으로 자작", "비효율(오답)"]
+  ],
+  oneLine: "이미 Airflow DAG로 워크플로를 운영 중이면 Managed Service for Apache Airflow의 DAG에 ML 태스크를 추가해 기존 자산을 살린다.",
+  tip: "오케스트레이터는 <b>“기존 자산”이 먼저</b>입니다: Airflow 자산 → Airflow(Q37), Kubeflow on GKE 자산 → GKE(Q22), Ray 코드 → Ray on Agent Platform(Q25), 아무것도 없는 새 ML 파이프라인 → Agent Platform Pipelines(Q36). Airflow에서 Pipelines를 호출하는 Google 오퍼레이터가 있어 둘을 함께 쓰는 구성도 정답이 될 수 있습니다."
 }
 ];

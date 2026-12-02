@@ -260,13 +260,13 @@ var GUIDES = [
   id: "s5",
   title: "5. ML 파이프라인 자동화·오케스트레이션 (18%)",
   updated: "2026-12-03",
-  related: [25, 36],
+  related: [25, 36, 37],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>ML パイプラインの自動化とオーケストレーション</b>(시험 내용의 약 18%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>2</td><td>0</td><td>0</td></tr>
+    <tr><td>1세트</td><td>3</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -274,7 +274,7 @@ var GUIDES = [
   <h2>5.1 エンドツーエンドの ML パイプラインの開発 (엔드투엔드 ML 파이프라인 개발)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>데이터·모델 검증<br><small>データとモデルの検証</small></td><td>—</td><td>미출제</td></tr>
-    <tr><td>파이프라인 구축·오케스트레이션(Agent Platform Pipelines, Managed Service for Apache Airflow, Ray on Agent Platform)<br><small>マネージド サービスまたは非マネージド サービスを使用し、テンプレートまたはカスタム ソリューションから行うパイプラインの構築とオーケストレーション（Agent Platform Pipelines、Managed Service for Apache Airflow、Ray on Gemini Enterprise Agent Platform など）</small></td><td>Pipelines = ML 워크플로(KFP·TFX), Airflow = 일반 작업 스케줄링, <mark>Ray on Agent Platform</mark> = 관리형 Ray 클러스터(Python 분산 계산·강화 학습·분산 학습, 기존 Ray 코드 그대로). <mark>KFP SDK 정의 + 서버리스·클러스터 관리 회피 → Agent Platform Pipelines</mark>(단계별 아티팩트·캐시·ML Metadata 리니지). GKE에 Kubeflow 직접 설치는 기존 GKE 자산이 있을 때만(Q22), 단일 스크립트·VM cron은 오답</td><td><button class="qref" data-id="25">Q25</button> <button class="qref" data-id="36">Q36</button></td></tr>
+    <tr><td>파이프라인 구축·오케스트레이션(Agent Platform Pipelines, Managed Service for Apache Airflow, Ray on Agent Platform)<br><small>マネージド サービスまたは非マネージド サービスを使用し、テンプレートまたはカスタム ソリューションから行うパイプラインの構築とオーケストレーション（Agent Platform Pipelines、Managed Service for Apache Airflow、Ray on Gemini Enterprise Agent Platform など）</small></td><td>Pipelines = ML 워크플로(KFP·TFX), Airflow = 일반 작업 스케줄링, <mark>Ray on Agent Platform</mark> = 관리형 Ray 클러스터(Python 분산 계산·강화 학습·분산 학습, 기존 Ray 코드 그대로). <mark>KFP SDK 정의 + 서버리스·클러스터 관리 회피 → Agent Platform Pipelines</mark>(단계별 아티팩트·캐시·ML Metadata 리니지). GKE에 Kubeflow 직접 설치는 기존 GKE 자산이 있을 때만(Q22), 단일 스크립트·VM cron은 오답. <mark>기존 Airflow DAG 자산 + ML 단계 추가 → Managed Service for Apache Airflow DAG에 ML 태스크</mark>(KFP로 전면 재작성·Scheduler 자작·Dataflow는 오답, Airflow에서 Pipelines 호출 조합 가능). 원칙: 기존 자산에 맞춘다</td><td><button class="qref" data-id="25">Q25</button> <button class="qref" data-id="36">Q36</button> <button class="qref" data-id="37">Q37</button></td></tr>
     <tr><td>학습·서빙 간 일관된 전처리<br><small>トレーニングとサービングの間で一貫したデータ前処理の保証</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
 </section>
@@ -282,7 +282,7 @@ var GUIDES = [
 <section>
   <h2>5.2 モデル再トレーニングの自動化 (모델 재학습 자동화)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>재학습 정책 결정<br><small>適切な再トレーニング ポリシーの決定</small></td><td>정기 재학습(예: 매주) → Pipelines 스케줄 기능 또는 Cloud Scheduler로 파이프라인 실행(Q36). 이벤트·드리프트 기반 트리거는 (추후 문제로 보강)</td><td><button class="qref" data-id="36">Q36</button></td></tr>
+    <tr><td>재학습 정책 결정<br><small>適切な再トレーニング ポリシーの決定</small></td><td>정기 재학습(예: 매주) → Pipelines 스케줄 기능 또는 Cloud Scheduler로 파이프라인 실행(Q36). ETL 뒤에 이어서 재학습 → 기존 Airflow DAG에 태스크 추가(Q37). 이벤트·드리프트 기반 트리거는 (추후 문제로 보강)</td><td><button class="qref" data-id="36">Q36</button> <button class="qref" data-id="37">Q37</button></td></tr>
     <tr><td>CI/CD/CT 파이프라인(Cloud Build)으로 모델 배포<br><small>継続的インテグレーション、継続的デリバリー、継続的トレーニング（CI / CD / CT）パイプライン（Cloud Build など）を使用したモデルのデプロイ</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
 </section>
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-03",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -406,7 +406,7 @@ var GUIDES = [
     <tr><td class="strong">Model Monitoring</td><td>Vertex AI Model Monitoring</td><td>6.2</td></tr>
     <tr><td class="strong">Gemini Enterprise Agent Platform Inference</td><td>Vertex AI Prediction(예측). 문제집 표기 “Agent Platform Inference（旧 Vertex AI Prediction）”(<button class="qref" data-id="26">Q26</button>), 공식 문서 확인 필요</td><td>4.2, 6.1</td></tr>
     <tr><td class="strong">Ray on Gemini Enterprise Agent Platform</td><td>Ray on Vertex AI</td><td>5.1. 문제집 표기는 “Ray on Agent Platform（旧 Ray on Vertex AI）”. 強化学習 = 강화 학습, 分散協調 = 분산 협조(<button class="qref" data-id="25">Q25</button>)</td></tr>
-    <tr><td class="strong">Managed Service for Apache Airflow</td><td>Cloud Composer</td><td>5.1. 일본어 문서 “Cloud Composer は Managed Service for Apache Airflow に進化します”</td></tr>
+    <tr><td class="strong">Managed Service for Apache Airflow</td><td>Cloud Composer</td><td>5.1. 일본어 문서 “Cloud Composer は Managed Service for Apache Airflow に進化します”. 문제집 “Managed Service for Apache Airflow（旧 Cloud Composer）”(<button class="qref" data-id="37">Q37</button>). オペレーター = 오퍼레이터, 運用ノウハウ = 운영 노하우, 移行コスト = 이전 비용</td></tr>
     <tr><td class="strong">Managed Service for Apache Spark</td><td>Dataproc</td><td>가이드 2.1은 “Apache Spark”로만 표기. 문제집은 “Managed Service for Apache Spark（旧 Dataproc）”(<button class="qref" data-id="8">Q8</button>)</td></tr>
     <tr><td class="strong">Embeddings API / Vector Search / RAG Engine</td><td>Vertex AI Embeddings / Vertex AI Vector Search / Vertex AI RAG Engine</td><td>가이드에 직접 이름은 없음. 생성 AI 앱 문제에 나올 수 있음</td></tr>
     <tr><td class="strong">Sensitive Data Protection</td><td>Cloud DLP</td><td>PII 처리(2.1)</td></tr>
