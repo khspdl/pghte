@@ -292,13 +292,13 @@ var GUIDES = [
   id: "s6",
   title: "6. AI 솔루션 모니터링 (13%)",
   updated: "2026-12-03",
-  related: [45, 46, 47, 48],
+  related: [45, 46, 47, 48, 49],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>AI ソリューションのモニタリング</b>(시험 내용의 약 13%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>4</td><td>1</td><td>1</td></tr>
+    <tr><td>1세트</td><td>5</td><td>1</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -315,7 +315,7 @@ var GUIDES = [
   <h2>6.2 AI ソリューションのモニタリング、テスト、トラブルシューティング (AI 솔루션 모니터링·테스트·문제 해결)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>Model Monitoring으로 프로덕션 모델의 지속 평가 지표<br><small>Gemini Enterprise Agent Platform における Model Monitoring の設定と活用による、本番環境モデルの継続評価指標の確立</small></td><td>프로덕션 입력 분포 지속 감시 + 알림 → <mark>Model Monitoring</mark>: 요청·응답 샘플링 → 특징별 분포 계산 → 기준과의 통계적 거리(범주형 L-infinity, 수치형 Jensen-Shannon)가 특징별 임곗값 초과 시 알림(이메일·Cloud Monitoring·Pub/Sub) → 재학습 트리거(Q39). CPU 지표·수동 로그 분석·정기 재학습은 분포 감지 아님</td><td><button class="qref" data-id="45">Q45</button></td></tr>
-    <tr><td>학습-서빙 스큐·데이터 드리프트·콘셉트 드리프트·특징 기여도 드리프트 모니터링<br><small>一般的な問題（トレーニング サービング スキュー、データドリフト、コンセプト ドリフト、特徴アトリビューションのドリフトなど）のモニタリング</small></td><td><mark>스큐 감지</mark> = 기준이 <b>학습 데이터</b> 분포 / <mark>드리프트 감지</mark> = 기준이 <b>이전 기간 프로덕션</b> 분포(학습 데이터 없어도 가능) / 특징 기여도 드리프트 = 특징 기여도 변화. 원인이 전처리 차이면 공통화(Q38), 실제 분포 변화면 재학습(Q39). <mark>콘셉트 드리프트</mark> = 입력 분포는 그대로인데 <b>입력과 정답의 관계 P(y|x)가 변함</b>(예: 경기 후퇴로 같은 속성 고객의 디폴트율 상승) → 입력 분포 감시로는 못 잡고 <b>실측 라벨로 정확도를 계속 평가</b>, 최근 라벨 데이터로 재학습. 기여도 드리프트는 원인 분석용 지표</td><td><button class="qref" data-id="45">Q45</button> <button class="qref" data-id="46">Q46</button> ✕</td></tr>
+    <tr><td>학습-서빙 스큐·데이터 드리프트·콘셉트 드리프트·특징 기여도 드리프트 모니터링<br><small>一般的な問題（トレーニング サービング スキュー、データドリフト、コンセプト ドリフト、特徴アトリビューションのドリフトなど）のモニタリング</small></td><td><mark>스큐 감지</mark> = 기준이 <b>학습 데이터</b> 분포 / <mark>드리프트 감지</mark> = 기준이 <b>이전 기간 프로덕션</b> 분포(학습 데이터 없어도 가능) / 특징 기여도 드리프트 = 특징 기여도 변화. 원인이 전처리 차이면 공통화(Q38), 실제 분포 변화면 재학습(Q39). <mark>콘셉트 드리프트</mark> = 입력 분포는 그대로인데 <b>입력과 정답의 관계 P(y|x)가 변함</b>(예: 경기 후퇴로 같은 속성 고객의 디폴트율 상승) → 입력 분포 감시로는 못 잡고 <b>실측 라벨로 정확도를 계속 평가</b>, 최근 라벨 데이터로 재학습. <mark>특징 기여도 드리프트</mark> = 입력 통계량은 그대로인데 각 특징의 예측 기여 비중(판단 근거)이 바뀜 → 기여도 분포 변화 감시(설명 설정 필요, 표 형식 모델, 라벨 없이 조기 경보). 현상 이름을 물으면 콘셉트 드리프트(Q46), 감시 방법을 물으면 기여도(Q49)</td><td><button class="qref" data-id="45">Q45</button> <button class="qref" data-id="46">Q46</button> ✕ <button class="qref" data-id="49">Q49</button></td></tr>
     <tr><td>생성 AI 모니터링·테스트·평가<br><small>生成 AI ソリューションのモニタリング、テスト、評価</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
 </section>
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-03",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -388,7 +388,7 @@ var GUIDES = [
     <tr><td class="strong">data exfiltration / malicious prompt</td><td><mark>データの引き出し</mark> / <mark>悪意のあるプロンプト</mark> / センシティブ データの共有</td><td>6.1</td></tr>
     <tr><td class="strong">responsible AI / bias</td><td><mark>責任ある AI</mark> / <mark>バイアス</mark>のモニタリング</td><td>6.1. 公平性 = 공정성, 属性グループ = 속성 그룹, 誤り率 = 오류율, 不均衡 = 불균형, 誤検知率 = 오탐률, 見逃し率 = 미탐률, センシティブな属性 = 민감 속성(<button class="qref" data-id="48">Q48</button>)</td></tr>
     <tr><td class="strong">training-serving skew</td><td><mark>トレーニング サービング スキュー</mark></td><td>6.2(PDE 문서 표기는 トレーニング・サービングスキュー, 문제집은 トレーニング / サービング スキュー <button class="qref" data-id="2">Q2</button> <button class="qref" data-id="28">Q28</button> <button class="qref" data-id="38">Q38</button> <button class="qref" data-id="45">Q45</button>). 欠損値 = 결측값, 中央値 = 중앙값, 補完 = 보완(imputation), 一貫性 = 일관성, 単体テスト = 단위 테스트, 根本原因 = 근본 원인</td></tr>
-    <tr><td class="strong">data drift / concept drift / feature attribution drift</td><td><mark>データドリフト</mark> / <mark>コンセプト ドリフト</mark> / <mark>特徴アトリビューションのドリフト</mark></td><td>6.2. 문제집은 コンセプトドリフト, 特徴量アトリビューション ドリフト(<button class="qref" data-id="46">Q46</button>). 目的変数 = 목적 변수, 与信 = 여신, デフォルト率 = 디폴트율, 実測ラベル = 실측 라벨, 寄与度 = 기여도, 切り分け = 원인 가려내기</td></tr>
+    <tr><td class="strong">data drift / concept drift / feature attribution drift</td><td><mark>データドリフト</mark> / <mark>コンセプト ドリフト</mark> / <mark>特徴アトリビューションのドリフト</mark></td><td>6.2. 문제집은 コンセプトドリフト, 特徴量アトリビューション ドリフト(<button class="qref" data-id="46">Q46</button>). 目的変数 = 목적 변수, 与信 = 여신, デフォルト率 = 디폴트율, 実測ラベル = 실측 라벨, 寄与度 = 기여도, 切り分け = 원인 가려내기. 判断根拠 = 판단 근거, 予兆 = 징조, 変質 = 변질(<button class="qref" data-id="49">Q49</button>)</td></tr>
     <tr><td class="strong">prompt engineering / context engineering</td><td>プロンプト エンジニアリング / コンテキスト エンジニアリング</td><td>가이드 머리말</td></tr>
     <tr><td class="strong">generative AI (GenAI)</td><td><mark>生成 AI</mark>（GenAI） / 予測 AI</td><td>“予測 AI ソリューションと生成 AI ソリューションの評価”(2.3)</td></tr>
   </tbody></table></div>
