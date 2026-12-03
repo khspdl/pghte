@@ -2193,5 +2193,59 @@ var PROBLEMS = [
   ],
   oneLine: "분포 변화에 빨리 따라가면서 불필요한 재학습 비용을 피하려면 Model Monitoring의 드리프트 감지를 재학습 트리거로 쓴다.",
   tip: "재학습 정책 3종: <b>정기</b>(단순·예측 가능) / <b>이벤트</b>(데이터 도착) / <b>모니터링 기반</b>(드리프트·성능 저하 감지). 문제의 조건이 “비용”이면 모니터링 기반, “단순·규칙적”이면 정기입니다. 단, 스큐(학습·서빙 처리 차이, Q38)는 재학습으로 해결되지 않으니 드리프트와 구분하세요."
+},
+{
+  id: 40,
+  title: "모델 코드를 Git에 푸시하면 자동으로 테스트·빌드·파이프라인 실행, CI/CD의 핵심 서비스 → Cloud Build 트리거",
+  added: "2026-12-03",
+  tags: ["Cloud Build", "CI/CD/CT", "빌드 트리거", "Agent Platform Pipelines", "MLOps"],
+  mine: "C",
+  correct: "C",
+  section: "5.2",
+  freq: "high",
+  freqNote: "시험 가이드 5.2 “CI / CD / CT パイプライン（Cloud Build など）を使用したモデルのデプロイ”에 Cloud Build가 이름으로 나옵니다. <b>“코드 푸시 → 자동 빌드·테스트” = Cloud Build</b>, 데이터·일정 기반 재학습(CT) = Pipelines라는 역할 구분이 핵심입니다.",
+  question: {
+    en: "ML チームが、モデルのコードを Git にプッシュしたら自動的にテスト・ビルド・パイプライン実行が走る仕組みを構築します。継続的インテグレーションと継続的デリバリーを担う中核サービスとして最も適したものはどれですか。",
+    ko: "ML 팀이 모델 코드를 Git에 푸시하면 자동으로 테스트·빌드·파이프라인 실행이 돌아가는 구조를 구축합니다. 지속적 통합과 지속적 전달을 담당하는 핵심 서비스로 가장 적합한 것은 무엇입니까?"
+  },
+  options: {
+    A: { en: "Cloud Scheduler で毎晩ビルド スクリプトを実行する", ko: "Cloud Scheduler로 매일 밤 빌드 스크립트를 실행한다" },
+    B: { en: "Agent Platform Pipelines のスケジュール機能でパイプラインを定期実行する", ko: "Agent Platform Pipelines의 스케줄 기능으로 파이프라인을 정기 실행한다" },
+    C: { en: "Cloud Build でトリガーを設定し、ビルドとテストとパイプライン起動を自動化する", ko: "Cloud Build로 트리거를 설정해, 빌드와 테스트와 파이프라인 기동을 자동화한다" },
+    D: { en: "Cloud Logging のログベース指標でコード変更を検知する", ko: "Cloud Logging의 로그 기반 지표로 코드 변경을 감지한다" }
+  },
+  explanation: {
+    A: { en: "定時実行であってプッシュに反応する継続的インテグレーションではありません。フィードバックが遅れます。", ko: "정시 실행이지 푸시에 반응하는 지속적 통합이 아닙니다. 피드백이 늦어집니다." },
+    B: { en: "パイプラインの定期実行は継続的トレーニングの一部ですが、コード変更に対するビルドとテストという CI の役割は担いません。", ko: "파이프라인의 정기 실행은 지속적 학습의 일부이지만, 코드 변경에 대한 빌드와 테스트라는 CI의 역할은 담당하지 않습니다." },
+    C: { en: "正解です。Cloud Build はソース リポジトリへのプッシュをトリガーにビルド・テスト・デプロイの各ステップを実行でき、ML の CI/CD の中核として利用されます。", ko: "정답입니다. Cloud Build는 소스 저장소로의 푸시를 트리거로 빌드·테스트·배포의 각 단계를 실행할 수 있어, ML CI/CD의 핵심으로 이용됩니다." },
+    D: { en: "ログベース指標は監視のための仕組みで、ビルドやテストを実行する CI/CD の基盤ではありません。", ko: "로그 기반 지표는 모니터링을 위한 구조로, 빌드나 테스트를 실행하는 CI/CD 기반이 아닙니다." }
+  },
+  explanationAll: {
+    en: "コードのプッシュを起点にビルド、テスト、デプロイを自動実行する CI/CD の中核サービスは Cloud Build です。リポジトリのイベントをトリガーに構成ファイルで定義したステップを順に実行し、成功時にパイプラインの起動やコンテナ イメージの公開まで自動化できます。公式試験ガイドでも CI/CD/CT パイプラインの例として Cloud Build が挙げられています。",
+    ko: "코드 푸시를 기점으로 빌드, 테스트, 배포를 자동 실행하는 CI/CD의 핵심 서비스는 Cloud Build입니다. 저장소 이벤트를 트리거로 구성 파일에 정의한 단계를 차례로 실행하고, 성공 시 파이프라인 기동이나 컨테이너 이미지 공개까지 자동화할 수 있습니다. 공식 시험 가이드에서도 CI/CD/CT 파이프라인의 예로 Cloud Build가 거론되고 있습니다."
+  },
+  refs: [],
+  keywords: [
+    ["Git にプッシュしたら自動的に", "<mark>코드 변경 이벤트</mark>에 반응해야 함", "A·B 제외(정시 실행)"],
+    ["テスト・ビルド", "CI의 역할 = 코드를 검증·빌드", "B·D 제외"],
+    ["継続的インテグレーションと継続的デリバリーの中核", "CI/CD 실행 기반", "D 제외(모니터링용)"],
+    ["Cloud Build・トリガー", "푸시 트리거 → 구성 파일의 단계를 순서대로 실행", "C가 정답"]
+  ],
+  keywordNote: "일본어 표기: 継続的インテグレーション = CI(지속적 통합), 継続的デリバリー = CD(지속적 전달), 継続的トレーニング = CT(지속적 학습), トリガー = trigger, プッシュ = push, 構成ファイル = 구성 파일(cloudbuild.yaml), ログベース指標 = log-based metrics, 中核 = 핵심, 定時実行 = 정시 실행.",
+  whyWrong: "",
+  whyRight: "<p>“<mark>Git 푸시하면 자동으로</mark> 테스트·빌드·파이프라인 실행” = 코드 변경 이벤트에 반응하는 CI/CD → <b>Cloud Build 트리거</b>.</p>\n<pre><code># cloudbuild.yaml 예 (푸시 트리거로 실행)\nsteps:\n- name: python:3.11            # ① 단위 테스트(컴포넌트 코드)\n  entrypoint: bash\n  args: [-c, \"pip install -r requirements.txt &amp;&amp; pytest\"]\n- name: gcr.io/cloud-builders/docker   # ② 학습·서빙 컨테이너 빌드\n  args: [build, -t, REGION-docker.pkg.dev/PROJ/ml/trainer:$SHORT_SHA, .]\n- name: gcr.io/cloud-builders/docker   # ③ Artifact Registry에 푸시\n  args: [push, REGION-docker.pkg.dev/PROJ/ml/trainer:$SHORT_SHA]\n- name: python:3.11            # ④ KFP 컴파일 + Agent Platform Pipelines 실행\n  entrypoint: bash\n  args: [-c, \"pip install kfp google-cloud-aiplatform &amp;&amp; python run_pipeline.py\"]</code></pre>\n<div class=\"tbl\"><table><thead><tr><th>구분</th><th>무엇이 바뀌면 도나</th><th>담당</th></tr></thead><tbody>\n<tr><td><b>CI</b>(Continuous Integration, 지속적 통합)</td><td><mark>코드</mark> 변경 → 테스트·빌드</td><td>Cloud Build</td></tr>\n<tr><td><b>CD</b>(Continuous Delivery, 지속적 전달)</td><td>빌드 결과·파이프라인·모델을 환경에 배포</td><td>Cloud Build(+ Cloud Deploy)</td></tr>\n<tr><td><b>CT</b>(Continuous Training, 지속적 학습)</td><td><mark>데이터</mark> 변화·일정 → 재학습</td><td>Agent Platform Pipelines(스케줄·드리프트 트리거, Q36·Q39)</td></tr>\n</tbody></table></div>",
+  others: {
+    A: "Cloud Scheduler로 매일 밤 실행은 정시 실행이라 푸시에 반응하지 않고, 문제를 다음 날에야 알게 됩니다(CI가 아님).",
+    B: "Pipelines 스케줄 실행은 <b>CT(지속적 학습)</b>의 일부(Q36)이지만, 코드 변경을 테스트·빌드하는 CI 역할은 하지 않습니다. Cloud Build가 마지막 단계에서 Pipelines를 실행하는 식으로 함께 씁니다.",
+    D: "로그 기반 지표는 모니터링용으로, 빌드·테스트를 실행하는 기능이 없습니다."
+  },
+  rules: [
+    ["코드 푸시 → 자동 테스트·빌드·배포(CI/CD)", "Cloud Build 트리거"],
+    ["정기·데이터·드리프트 기반 재학습(CT)", "Agent Platform Pipelines(Q36·Q39)"],
+    ["빌드한 컨테이너 이미지 저장", "Artifact Registry"],
+    ["정시 실행(Scheduler) / 로그 지표", "CI가 아님(오답)"]
+  ],
+  oneLine: "코드 푸시를 기점으로 테스트·빌드·파이프라인 실행을 자동화하는 ML CI/CD의 핵심은 Cloud Build 트리거다.",
+  tip: "MLOps 자동화 3단 구분: <b>CI</b> = 코드가 바뀌면(Cloud Build) / <b>CD</b> = 결과물을 배포(Cloud Build, Model Registry 별칭 이동·엔드포인트 트래픽 분할 Q27·Q32) / <b>CT</b> = 데이터가 바뀌면 재학습(Pipelines). PCD에서 익힌 Cloud Build 트리거·cloudbuild.yaml·Artifact Registry 흐름이 그대로 쓰입니다."
 }
 ];
