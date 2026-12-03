@@ -260,13 +260,13 @@ var GUIDES = [
   id: "s5",
   title: "5. ML 파이프라인 자동화·오케스트레이션 (18%)",
   updated: "2026-12-03",
-  related: [25, 36, 37],
+  related: [25, 36, 37, 38],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>ML パイプラインの自動化とオーケストレーション</b>(시험 내용의 약 18%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>3</td><td>0</td><td>0</td></tr>
+    <tr><td>1세트</td><td>4</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -275,7 +275,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>데이터·모델 검증<br><small>データとモデルの検証</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>파이프라인 구축·오케스트레이션(Agent Platform Pipelines, Managed Service for Apache Airflow, Ray on Agent Platform)<br><small>マネージド サービスまたは非マネージド サービスを使用し、テンプレートまたはカスタム ソリューションから行うパイプラインの構築とオーケストレーション（Agent Platform Pipelines、Managed Service for Apache Airflow、Ray on Gemini Enterprise Agent Platform など）</small></td><td>Pipelines = ML 워크플로(KFP·TFX), Airflow = 일반 작업 스케줄링, <mark>Ray on Agent Platform</mark> = 관리형 Ray 클러스터(Python 분산 계산·강화 학습·분산 학습, 기존 Ray 코드 그대로). <mark>KFP SDK 정의 + 서버리스·클러스터 관리 회피 → Agent Platform Pipelines</mark>(단계별 아티팩트·캐시·ML Metadata 리니지). GKE에 Kubeflow 직접 설치는 기존 GKE 자산이 있을 때만(Q22), 단일 스크립트·VM cron은 오답. <mark>기존 Airflow DAG 자산 + ML 단계 추가 → Managed Service for Apache Airflow DAG에 ML 태스크</mark>(KFP로 전면 재작성·Scheduler 자작·Dataflow는 오답, Airflow에서 Pipelines 호출 조합 가능). 원칙: 기존 자산에 맞춘다</td><td><button class="qref" data-id="25">Q25</button> <button class="qref" data-id="36">Q36</button> <button class="qref" data-id="37">Q37</button></td></tr>
-    <tr><td>학습·서빙 간 일관된 전처리<br><small>トレーニングとサービングの間で一貫したデータ前処理の保証</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>학습·서빙 간 일관된 전처리<br><small>トレーニングとサービングの間で一貫したデータ前処理の保証</small></td><td>학습·서빙 전처리 불일치(예: 결측값 중앙값 vs 0) = 학습-서빙 스큐 → 재발 방지는 <mark>공통 전처리 컴포넌트·변환 정의 공유</mark>(학습에서 계산한 통계·변환을 아티팩트로 저장해 서빙에서 재사용, TFX Transform). 같은 계열: TRANSFORM(Q2), 서빙 측 집약(Q33), Feature Store(Q9·Q28). 값 수정·리뷰 강화·재학습·입력 거부는 구조가 그대로라 오답</td><td><button class="qref" data-id="38">Q38</button></td></tr>
   </tbody></table></div>
 </section>
 
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-03",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -386,7 +386,7 @@ var GUIDES = [
     <tr><td class="strong">safety filter / regular expression</td><td><mark>安全フィルタ</mark> / <mark>正規表現</mark></td><td>6.1. Model Armor와 함께</td></tr>
     <tr><td class="strong">data exfiltration / malicious prompt</td><td><mark>データの引き出し</mark> / <mark>悪意のあるプロンプト</mark> / センシティブ データの共有</td><td>6.1</td></tr>
     <tr><td class="strong">responsible AI / bias</td><td><mark>責任ある AI</mark> / <mark>バイアス</mark>のモニタリング</td><td>6.1</td></tr>
-    <tr><td class="strong">training-serving skew</td><td><mark>トレーニング サービング スキュー</mark></td><td>6.2(PDE 문서 표기는 トレーニング・サービングスキュー, 문제집은 トレーニング / サービング スキュー <button class="qref" data-id="2">Q2</button> <button class="qref" data-id="28">Q28</button>)</td></tr>
+    <tr><td class="strong">training-serving skew</td><td><mark>トレーニング サービング スキュー</mark></td><td>6.2(PDE 문서 표기는 トレーニング・サービングスキュー, 문제집은 トレーニング / サービング スキュー <button class="qref" data-id="2">Q2</button> <button class="qref" data-id="28">Q28</button> <button class="qref" data-id="38">Q38</button>). 欠損値 = 결측값, 中央値 = 중앙값, 補完 = 보완(imputation), 一貫性 = 일관성, 単体テスト = 단위 테스트, 根本原因 = 근본 원인</td></tr>
     <tr><td class="strong">data drift / concept drift / feature attribution drift</td><td><mark>データドリフト</mark> / <mark>コンセプト ドリフト</mark> / <mark>特徴アトリビューションのドリフト</mark></td><td>6.2</td></tr>
     <tr><td class="strong">prompt engineering / context engineering</td><td>プロンプト エンジニアリング / コンテキスト エンジニアリング</td><td>가이드 머리말</td></tr>
     <tr><td class="strong">generative AI (GenAI)</td><td><mark>生成 AI</mark>（GenAI） / 予測 AI</td><td>“予測 AI ソリューションと生成 AI ソリューションの評価”(2.3)</td></tr>
