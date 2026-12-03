@@ -291,14 +291,14 @@ var GUIDES = [
 {
   id: "s6",
   title: "6. AI 솔루션 모니터링 (13%)",
-  updated: "2026-11-14",
-  related: [],
+  updated: "2026-12-03",
+  related: [45],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>AI ソリューションのモニタリング</b>(시험 내용의 약 13%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td colspan="4">아직 문제가 없습니다</td></tr>
+    <tr><td>1세트</td><td>1</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -314,8 +314,8 @@ var GUIDES = [
 <section>
   <h2>6.2 AI ソリューションのモニタリング、テスト、トラブルシューティング (AI 솔루션 모니터링·테스트·문제 해결)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>Model Monitoring으로 프로덕션 모델의 지속 평가 지표<br><small>Gemini Enterprise Agent Platform における Model Monitoring の設定と活用による、本番環境モデルの継続評価指標の確立</small></td><td>—</td><td>미출제</td></tr>
-    <tr><td>학습-서빙 스큐·데이터 드리프트·콘셉트 드리프트·특징 기여도 드리프트 모니터링<br><small>一般的な問題（トレーニング サービング スキュー、データドリフト、コンセプト ドリフト、特徴アトリビューションのドリフトなど）のモニタリング</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>Model Monitoring으로 프로덕션 모델의 지속 평가 지표<br><small>Gemini Enterprise Agent Platform における Model Monitoring の設定と活用による、本番環境モデルの継続評価指標の確立</small></td><td>프로덕션 입력 분포 지속 감시 + 알림 → <mark>Model Monitoring</mark>: 요청·응답 샘플링 → 특징별 분포 계산 → 기준과의 통계적 거리(범주형 L-infinity, 수치형 Jensen-Shannon)가 특징별 임곗값 초과 시 알림(이메일·Cloud Monitoring·Pub/Sub) → 재학습 트리거(Q39). CPU 지표·수동 로그 분석·정기 재학습은 분포 감지 아님</td><td><button class="qref" data-id="45">Q45</button></td></tr>
+    <tr><td>학습-서빙 스큐·데이터 드리프트·콘셉트 드리프트·특징 기여도 드리프트 모니터링<br><small>一般的な問題（トレーニング サービング スキュー、データドリフト、コンセプト ドリフト、特徴アトリビューションのドリフトなど）のモニタリング</small></td><td><mark>스큐 감지</mark> = 기준이 <b>학습 데이터</b> 분포 / <mark>드리프트 감지</mark> = 기준이 <b>이전 기간 프로덕션</b> 분포(학습 데이터 없어도 가능) / 특징 기여도 드리프트 = 특징 기여도 변화. 원인이 전처리 차이면 공통화(Q38), 실제 분포 변화면 재학습(Q39)</td><td><button class="qref" data-id="45">Q45</button></td></tr>
     <tr><td>생성 AI 모니터링·테스트·평가<br><small>生成 AI ソリューションのモニタリング、テスト、評価</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
 </section>
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-03",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -386,7 +386,7 @@ var GUIDES = [
     <tr><td class="strong">safety filter / regular expression</td><td><mark>安全フィルタ</mark> / <mark>正規表現</mark></td><td>6.1. Model Armor와 함께</td></tr>
     <tr><td class="strong">data exfiltration / malicious prompt</td><td><mark>データの引き出し</mark> / <mark>悪意のあるプロンプト</mark> / センシティブ データの共有</td><td>6.1</td></tr>
     <tr><td class="strong">responsible AI / bias</td><td><mark>責任ある AI</mark> / <mark>バイアス</mark>のモニタリング</td><td>6.1</td></tr>
-    <tr><td class="strong">training-serving skew</td><td><mark>トレーニング サービング スキュー</mark></td><td>6.2(PDE 문서 표기는 トレーニング・サービングスキュー, 문제집은 トレーニング / サービング スキュー <button class="qref" data-id="2">Q2</button> <button class="qref" data-id="28">Q28</button> <button class="qref" data-id="38">Q38</button>). 欠損値 = 결측값, 中央値 = 중앙값, 補完 = 보완(imputation), 一貫性 = 일관성, 単体テスト = 단위 테스트, 根本原因 = 근본 원인</td></tr>
+    <tr><td class="strong">training-serving skew</td><td><mark>トレーニング サービング スキュー</mark></td><td>6.2(PDE 문서 표기는 トレーニング・サービングスキュー, 문제집은 トレーニング / サービング スキュー <button class="qref" data-id="2">Q2</button> <button class="qref" data-id="28">Q28</button> <button class="qref" data-id="38">Q38</button> <button class="qref" data-id="45">Q45</button>). 欠損値 = 결측값, 中央値 = 중앙값, 補完 = 보완(imputation), 一貫性 = 일관성, 単体テスト = 단위 테스트, 根本原因 = 근본 원인</td></tr>
     <tr><td class="strong">data drift / concept drift / feature attribution drift</td><td><mark>データドリフト</mark> / <mark>コンセプト ドリフト</mark> / <mark>特徴アトリビューションのドリフト</mark></td><td>6.2</td></tr>
     <tr><td class="strong">prompt engineering / context engineering</td><td>プロンプト エンジニアリング / コンテキスト エンジニアリング</td><td>가이드 머리말</td></tr>
     <tr><td class="strong">generative AI (GenAI)</td><td><mark>生成 AI</mark>（GenAI） / 予測 AI</td><td>“予測 AI ソリューションと生成 AI ソリューションの評価”(2.3)</td></tr>
@@ -403,7 +403,7 @@ var GUIDES = [
     <tr><td class="strong">Experiments / ML Metadata</td><td>Vertex AI Experiments / Vertex ML Metadata</td><td>2.3. 문제집 표기는 “Experiments on Agent Platform（旧 Vertex AI Experiments）”(<button class="qref" data-id="12">Q12</button>)</td></tr>
     <tr><td class="strong">Agent Platform Feature Store</td><td>Vertex AI Feature Store</td><td>2.1, 4.2. 새 구조는 BigQuery가 오프라인 스토어(PDE 노트 참고)</td></tr>
     <tr><td class="strong">Model Registry</td><td>Vertex AI Model Registry</td><td>4.1. 별칭 = エイリアス, バージョン管理(<button class="qref" data-id="32">Q32</button>)</td></tr>
-    <tr><td class="strong">Model Monitoring</td><td>Vertex AI Model Monitoring</td><td>6.2</td></tr>
+    <tr><td class="strong">Model Monitoring</td><td>Vertex AI Model Monitoring</td><td>6.2. 문제집 “Model Monitoring on Agent Platform（旧 Vertex AI Model Monitoring）”(<button class="qref" data-id="45">Q45</button>). 乖離 = 괴리, スキュー検知 = 스큐 감지, 統計的な距離 = 통계적 거리, アラート ポリシー = 알림 정책</td></tr>
     <tr><td class="strong">Gemini Enterprise Agent Platform Inference</td><td>Vertex AI Prediction(예측). 문제집 표기 “Agent Platform Inference（旧 Vertex AI Prediction）”(<button class="qref" data-id="26">Q26</button>), 공식 문서 확인 필요</td><td>4.2, 6.1</td></tr>
     <tr><td class="strong">Ray on Gemini Enterprise Agent Platform</td><td>Ray on Vertex AI</td><td>5.1. 문제집 표기는 “Ray on Agent Platform（旧 Ray on Vertex AI）”. 強化学習 = 강화 학습, 分散協調 = 분산 협조(<button class="qref" data-id="25">Q25</button>)</td></tr>
     <tr><td class="strong">Managed Service for Apache Airflow</td><td>Cloud Composer</td><td>5.1. 일본어 문서 “Cloud Composer は Managed Service for Apache Airflow に進化します”. 문제집 “Managed Service for Apache Airflow（旧 Cloud Composer）”(<button class="qref" data-id="37">Q37</button>). オペレーター = 오퍼레이터, 運用ノウハウ = 운영 노하우, 移行コスト = 이전 비용</td></tr>
