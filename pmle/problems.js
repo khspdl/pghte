@@ -2356,5 +2356,63 @@ var PROBLEMS = [
   ],
   oneLine: "재학습 전에 새 데이터의 스키마·분포 이상을 잡으려면 파이프라인에 데이터 검증 단계를 두고 참조 스키마·통계에서 벗어나면 실패시킨다.",
   tip: "파이프라인 게이트는 2단: <b>데이터 검증</b>(학습 전, 스키마·통계, TFDV) → 학습 → <b>모델 검증</b>(배포 전, 현재 프로덕션 모델보다 좋은가). 둘 다 실패하면 다음 단계로 안 넘어가게 조건 분기(<code>dsl.If</code>)나 컴포넌트 실패로 막습니다. 데이터 검증의 “분포 이탈”과 Model Monitoring의 “드리프트”는 같은 아이디어를 학습 데이터 / 프로덕션 입력에 각각 적용한 것입니다."
+},
+{
+  id: 43,
+  title: "파이프라인 트리거 2계통: 매주 일요일 심야 정기 + GCS 새 파일 도착 시 → Cloud Scheduler cron + Eventarc(GCS 객체 생성 이벤트) (2개 선택)",
+  added: "2026-12-03",
+  tags: ["파이프라인 트리거", "Cloud Scheduler", "Eventarc", "이벤트 기반", "재학습", "Cloud Run functions"],
+  mine: "AC",
+  correct: "AC",
+  section: "5.2",
+  freq: "high",
+  freqNote: "시험 가이드 5.2 “適切な再トレーニング ポリシーの決定”과 5.1 오케스트레이션에 걸칩니다. <b>“시간 = Scheduler(또는 Pipelines 스케줄), 이벤트 = Eventarc”</b>는 PCD에서도 나온 기본 패턴으로, Q36·Q39와 함께 재학습 트리거 3종(정기·이벤트·드리프트)을 완성합니다.",
+  question: {
+    en: "パイプラインの実行を自動化するにあたり、複数のトリガー条件を組み合わせたいと考えています。要件は、毎週日曜の深夜に定期実行すること、および新しいデータ ファイルが Cloud Storage に到着したときにも実行することです。適切な実装方法を 2 つ選んでください。",
+    ko: "파이프라인 실행을 자동화하면서, 여러 트리거 조건을 조합하고 싶습니다. 요건은 매주 일요일 심야에 정기 실행하는 것, 그리고 새 데이터 파일이 Cloud Storage에 도착했을 때에도 실행하는 것입니다. 적절한 구현 방법을 2개 고르세요."
+  },
+  options: {
+    A: { en: "Cloud Scheduler の cron ジョブでパイプラインの実行を定期的に起動する", ko: "Cloud Scheduler의 cron 작업으로 파이프라인 실행을 정기적으로 기동한다" },
+    B: { en: "パイプラインのコンポーネント内で無限ループを回し、一定間隔でファイルの有無を確認する", ko: "파이프라인 컴포넌트 안에서 무한 루프를 돌려, 일정 간격으로 파일 유무를 확인한다" },
+    C: { en: "Cloud Storage のオブジェクト作成イベントを Eventarc で受けて起動を中継する", ko: "Cloud Storage의 객체 생성 이벤트를 Eventarc로 받아 기동을 중계한다" },
+    D: { en: "BigQuery のスケジュール クエリからパイプラインの実行を毎週直接起動する", ko: "BigQuery의 예약 쿼리에서 파이프라인 실행을 매주 직접 기동한다" },
+    E: { en: "推論エンドポイントの自動スケーリング設定からパイプラインの実行数を制御する", ko: "추론 엔드포인트의 자동 스케일링 설정에서 파이프라인 실행 수를 제어한다" }
+  },
+  explanation: {
+    A: { en: "正解です。Cloud Scheduler は cron 式でジョブを定義でき、定期的なパイプライン起動に利用できます（Agent Platform Pipelines 自体のスケジュール機能でも同等の定期実行が可能です）。", ko: "정답입니다. Cloud Scheduler는 cron 식으로 작업을 정의할 수 있어, 정기적인 파이프라인 기동에 이용할 수 있습니다(Agent Platform Pipelines 자체의 스케줄 기능으로도 동등한 정기 실행이 가능합니다)." },
+    B: { en: "実行中のジョブが資源を占有し続ける実装で、コストと信頼性の両面で不適切です。", ko: "실행 중인 작업이 자원을 계속 점유하는 구현으로, 비용과 신뢰성 양면에서 부적절합니다." },
+    C: { en: "正解です。Eventarc で Cloud Storage のオブジェクト作成イベントを受け取り、Cloud Run functions などのハンドラからパイプラインを起動できます。", ko: "정답입니다. Eventarc로 Cloud Storage의 객체 생성 이벤트를 받아, Cloud Run functions 등의 핸들러에서 파이프라인을 기동할 수 있습니다." },
+    D: { en: "スケジュール クエリは SQL の定期実行を行う機能で、パイプラインの実行そのものを起動する仕組みではありません。", ko: "예약 쿼리는 SQL을 정기 실행하는 기능으로, 파이프라인 실행 자체를 기동하는 구조가 아닙니다." },
+    E: { en: "自動スケーリングは推論エンドポイントのレプリカ数を調整する機能で、パイプラインの起動とは無関係です。", ko: "자동 스케일링은 추론 엔드포인트의 레플리카 수를 조정하는 기능으로, 파이프라인 기동과는 무관합니다." }
+  },
+  explanationAll: {
+    en: "定期実行には Cloud Scheduler の cron ジョブ（または Agent Platform Pipelines のスケジュール機能）が、ファイル到着などのイベント駆動には Eventarc が適します。Eventarc の宛先は Cloud Run functions などのハンドラで、そこから API を呼んでパイプラインを起動します。両者を併用すれば、スケジュールとイベントの 2 系統のトリガーを共存させられます。コンポーネント内でのポーリングは資源を浪費し、スケジュール クエリや自動スケーリングはパイプライン起動の手段ではありません。",
+    ko: "정기 실행에는 Cloud Scheduler의 cron 작업(또는 Agent Platform Pipelines의 스케줄 기능)이, 파일 도착 같은 이벤트 기반에는 Eventarc가 적합합니다. Eventarc의 대상은 Cloud Run functions 등의 핸들러이며, 거기서 API를 호출해 파이프라인을 기동합니다. 둘을 병용하면 스케줄과 이벤트의 두 계통 트리거를 공존시킬 수 있습니다. 컴포넌트 안에서의 폴링은 자원을 낭비하고, 예약 쿼리나 자동 스케일링은 파이프라인 기동 수단이 아닙니다."
+  },
+  refs: [],
+  keywords: [
+    ["毎週日曜の深夜に定期実行", "시간 기반 = <mark>cron</mark>", "A"],
+    ["新しいデータ ファイルが Cloud Storage に到着したとき", "이벤트 기반 = <mark>Eventarc</mark>(객체 생성)", "C"],
+    ["無限ループで一定間隔に確認", "폴링 = 자원 상시 점유", "B 제외"],
+    ["BigQuery のスケジュール クエリ", "SQL 정기 실행 기능, 파이프라인 기동 아님", "D 제외"],
+    ["自動スケーリング設定", "추론 레플리카 조정, 무관", "E 제외"]
+  ],
+  keywordNote: "일본어 표기: トリガー = trigger, cron ジョブ = cron job, 定期実行 = 정기 실행, オブジェクト作成イベント = object finalized 이벤트, 中継 = 중계, イベント駆動 = event-driven, ハンドラ = handler, 宛先 = destination(대상), ポーリング = polling, 2 系統 = 두 계통, 無限ループ = 무한 루프.",
+  whyWrong: "",
+  whyRight: "<p>트리거가 두 계통입니다: <mark>시간(매주 일요일 심야)</mark> + <mark>이벤트(GCS 파일 도착)</mark>. 각각 맞는 서비스를 하나씩 고르면 됩니다.</p>\n<div class=\"tbl\"><table><thead><tr><th>트리거</th><th>서비스</th><th>흐름</th></tr></thead><tbody>\n<tr><td>정기(시간)</td><td><b>Cloud Scheduler</b>(cron 식 <code>0 0 * * 0</code>) 또는 Pipelines 스케줄 기능</td><td>Scheduler → (HTTP/Pub/Sub) → 파이프라인 실행 API</td></tr>\n<tr><td>이벤트(파일 도착)</td><td><b>Eventarc</b>(GCS <code>object.finalized</code> 이벤트)</td><td>GCS 객체 생성 → Eventarc → Cloud Run functions 핸들러 → <code>PipelineJob.submit()</code></td></tr>\n</tbody></table></div>\n<p>Eventarc는 이벤트를 <b>전달</b>만 하고, 실제 파이프라인 실행은 대상(Cloud Run functions·Cloud Run)이 Agent Platform API를 호출해 합니다. 두 트리거는 같은 파이프라인 템플릿을 서로 다른 파라미터(예: 도착한 파일 경로)로 실행할 수 있습니다.</p>",
+  others: {
+    B: "컴포넌트 안에서 무한 루프로 파일을 확인(폴링)하면 작업이 자원을 계속 점유해 비용이 들고, 실패 시 복구도 어렵습니다. 이벤트는 Eventarc로 받습니다.",
+    D: "BigQuery 예약 쿼리는 SQL을 정기 실행하는 기능이지 파이프라인을 기동하는 수단이 아닙니다(데이터 준비용, Q24).",
+    E: "자동 스케일링은 추론 엔드포인트의 레플리카 수 조정(Q30)이라 파이프라인 기동과 무관합니다."
+  },
+  rules: [
+    ["정해진 시간에 파이프라인 실행", "Cloud Scheduler cron 또는 Pipelines 스케줄"],
+    ["GCS 파일 도착 시 실행", "Eventarc → Cloud Run functions → 파이프라인 실행"],
+    ["드리프트 감지 시 재학습(Q39)", "Model Monitoring 알림 → 파이프라인 실행"],
+    ["코드 푸시 시(Q40)", "Cloud Build 트리거"],
+    ["컴포넌트 내 폴링 / 예약 쿼리 / 자동 스케일링", "트리거 수단 아님(오답)"]
+  ],
+  oneLine: "정기 실행은 Cloud Scheduler(또는 Pipelines 스케줄), 파일 도착 같은 이벤트는 Eventarc로 받아 핸들러에서 파이프라인을 실행하고, 둘을 함께 쓴다.",
+  tip: "파이프라인 트리거 총정리: <b>시간</b> = Scheduler·Pipelines 스케줄(Q36·Q43) / <b>데이터 도착</b> = Eventarc(Q43) / <b>드리프트</b> = Model Monitoring 알림(Q39) / <b>코드 변경</b> = Cloud Build(Q40) / <b>ETL 후속</b> = Airflow DAG(Q37). Eventarc는 이벤트 전달자라 대상(Cloud Run functions 등)이 실제 API를 호출한다는 점을 기억하세요."
 }
 ];

@@ -260,13 +260,13 @@ var GUIDES = [
   id: "s5",
   title: "5. ML 파이프라인 자동화·오케스트레이션 (18%)",
   updated: "2026-12-03",
-  related: [25, 36, 37, 38, 39, 40, 41, 42],
+  related: [25, 36, 37, 38, 39, 40, 41, 42, 43],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>ML パイプラインの自動化とオーケストレーション</b>(시험 내용의 약 18%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
-    <tr><td>1세트</td><td>8</td><td>0</td><td>0</td></tr>
+    <tr><td>1세트</td><td>9</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -282,7 +282,7 @@ var GUIDES = [
 <section>
   <h2>5.2 モデル再トレーニングの自動化 (모델 재학습 자동화)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>재학습 정책 결정<br><small>適切な再トレーニング ポリシーの決定</small></td><td>정기 재학습(예: 매주) → Pipelines 스케줄 기능 또는 Cloud Scheduler로 파이프라인 실행(Q36). ETL 뒤에 이어서 재학습 → 기존 Airflow DAG에 태스크 추가(Q37). 분포 변화가 불규칙(계절성·신상품) + 신속 추종 + 비용 최소 → <mark>Model Monitoring 드리프트 감지를 재학습 트리거</mark>(임곗값 초과 → 알림 → Pipelines 실행). 고정 고빈도는 낭비, 불만 후 수동은 뒷북, 갱신 안 함은 열화 방치. 스큐는 재학습으로 안 고쳐짐(Q38)</td><td><button class="qref" data-id="36">Q36</button> <button class="qref" data-id="37">Q37</button> <button class="qref" data-id="39">Q39</button></td></tr>
+    <tr><td>재학습 정책 결정<br><small>適切な再トレーニング ポリシーの決定</small></td><td>정기 재학습(예: 매주) → Pipelines 스케줄 기능 또는 Cloud Scheduler로 파이프라인 실행(Q36). ETL 뒤에 이어서 재학습 → 기존 Airflow DAG에 태스크 추가(Q37). 분포 변화가 불규칙(계절성·신상품) + 신속 추종 + 비용 최소 → <mark>Model Monitoring 드리프트 감지를 재학습 트리거</mark>(임곗값 초과 → 알림 → Pipelines 실행). 고정 고빈도는 낭비, 불만 후 수동은 뒷북, 갱신 안 함은 열화 방치. 스큐는 재학습으로 안 고쳐짐(Q38). 정기 + 파일 도착 두 계통 → <mark>Cloud Scheduler cron + Eventarc</mark>(GCS 객체 생성 → Cloud Run functions → 파이프라인 실행). 컴포넌트 내 폴링·예약 쿼리·자동 스케일링은 트리거 아님</td><td><button class="qref" data-id="36">Q36</button> <button class="qref" data-id="37">Q37</button> <button class="qref" data-id="39">Q39</button> <button class="qref" data-id="43">Q43</button></td></tr>
     <tr><td>CI/CD/CT 파이프라인(Cloud Build)으로 모델 배포<br><small>継続的インテグレーション、継続的デリバリー、継続的トレーニング（CI / CD / CT）パイプライン（Cloud Build など）を使用したモデルのデプロイ</small></td><td>코드 푸시 → 자동 테스트·빌드·파이프라인 실행 → <mark>Cloud Build 트리거</mark>(cloudbuild.yaml 단계: 테스트 → 컨테이너 빌드 → Artifact Registry → Pipelines 실행). CI = 코드 변경(Cloud Build), CD = 배포, CT = 데이터·일정 재학습(Pipelines). Scheduler 정시 실행·Pipelines 스케줄·로그 지표는 CI가 아님</td><td><button class="qref" data-id="40">Q40</button></td></tr>
   </tbody></table></div>
 </section>
@@ -325,7 +325,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-03",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -381,7 +381,7 @@ var GUIDES = [
     <tr><td class="strong">edge</td><td><mark>エッジ</mark> / <mark>エッジ デバイス</mark> / エッジ デプロイ</td><td>하드웨어 선택(4.2). 네트워크 불안정·초저지연 현장 추론(<button class="qref" data-id="31">Q31</button>). 往復 = 왕복, ネットワーク断 = 네트워크 단절, イベント駆動 = 이벤트 기반, ローカルで推論 = 로컬 추론</td></tr>
     <tr><td class="strong">data and model validation</td><td><mark>データとモデルの検証</mark></td><td>5.1. データ検証 = 데이터 검증, 参照スキーマ = 참조 스키마, 統計量 = 통계량, 逸脱 = 이탈, 未知の値 = 미지의 값, 目視 = 육안, 下流 = 하류(<button class="qref" data-id="42">Q42</button>)</td></tr>
     <tr><td class="strong">consistent preprocessing between training and serving</td><td>トレーニングとサービングの間で<mark>一貫したデータ前処理</mark></td><td>5.1. 어긋나면 학습-서빙 스큐</td></tr>
-    <tr><td class="strong">retraining policy</td><td><mark>再トレーニング ポリシー</mark></td><td>5.2. 드리프트 감지 기반(<button class="qref" data-id="39">Q39</button>). ドリフト = 드리프트, 検知 = 감지, 追随 = 추종, 閾値 = 임곗값, 後手 = 뒷북, 季節性 = 계절성, イベント駆動 = 이벤트 기반</td></tr>
+    <tr><td class="strong">retraining policy</td><td><mark>再トレーニング ポリシー</mark></td><td>5.2. 드리프트 감지 기반(<button class="qref" data-id="39">Q39</button>). ドリフト = 드리프트, 検知 = 감지, 追随 = 추종, 閾値 = 임곗값, 後手 = 뒷북, 季節性 = 계절성, イベント駆動 = 이벤트 기반. トリガー 2 系統(<button class="qref" data-id="43">Q43</button>): cron ジョブ, オブジェクト作成イベント(Eventarc), ハンドラ, 宛先 = 대상, ポーリング = 폴링</td></tr>
     <tr><td class="strong">CI / CD / CT</td><td>継続的インテグレーション、継続的デリバリー、<mark>継続的トレーニング（CT）</mark></td><td>5.2. CI/CD 핵심 = Cloud Build(<button class="qref" data-id="40">Q40</button>). トリガー = 트리거, 構成ファイル = 구성 파일, ログベース指標 = 로그 기반 지표, 定時実行 = 정시 실행</td></tr>
     <tr><td class="strong">safety filter / regular expression</td><td><mark>安全フィルタ</mark> / <mark>正規表現</mark></td><td>6.1. Model Armor와 함께</td></tr>
     <tr><td class="strong">data exfiltration / malicious prompt</td><td><mark>データの引き出し</mark> / <mark>悪意のあるプロンプト</mark> / センシティブ データの共有</td><td>6.1</td></tr>
