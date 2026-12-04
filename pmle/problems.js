@@ -3021,5 +3021,60 @@ var PROBLEMS = [
   ],
   oneLine: "즉시성이 필요 없는 대량의 Gemini 처리는 배치 추론 작업으로 제출하면 실시간 대비 50% 할인으로 비용을 최소화할 수 있다.",
   tip: "“リアルタイム性は求められない / 当日中 / 夜間 / 月次 / 一括”이 보이면 배치. 배치는 Gemini뿐 아니라 커스텀 모델(Agent Platform 배치 추론, Q24)·BigQuery ML(ML.PREDICT, AI.GENERATE_TEXT)에도 있는 공통 패턴입니다. BigQuery 테이블을 입력·출력으로 바로 쓸 수 있어 대량 텍스트 처리에 편합니다."
+},
+{
+  id: 205,
+  title: "구매 이력으로 고객을 비슷한 행동 그룹으로 분류, 사전 세그먼트 없음·그룹 수도 모름, SQL로 완결 → BigQuery ML KMEANS + 클러스터 수를 바꿔 평가",
+  added: "2026-12-04",
+  tags: ["BigQuery ML", "KMEANS", "클러스터링", "비지도 학습", "고객 세분화"],
+  mine: "B",
+  correct: "B",
+  section: "1.1",
+  freq: "high",
+  freqNote: "시험 가이드 1.1 “各種モデル（分類、回帰、予測、クラスタリングなど）の構築”에 클러스터링이 이름으로 나옵니다. <b>“라벨 없음 + 그룹 발견” = KMEANS</b>, 라벨 필요한 분류·회귀와 구분하는 기본 문제입니다.",
+  question: {
+    en: "小売企業のマーケティング チームが、購買履歴に基づいて顧客を似た行動パターンのグループに分けたいと考えています。事前に定義したセグメントはなく、いくつのグループに分かれるのが自然かも分かっていません。データは BigQuery にあり、SQL で完結させたいです。最も適したアプローチはどれですか。",
+    ko: "소매 기업의 마케팅 팀이 구매 이력을 바탕으로 고객을 비슷한 행동 패턴의 그룹으로 나누고 싶어 합니다. 사전에 정의한 세그먼트는 없고, 몇 개의 그룹으로 나뉘는 것이 자연스러운지도 모릅니다. 데이터는 BigQuery에 있고, SQL로 완결하고 싶습니다. 가장 적합한 접근 방식은 무엇입니까?"
+  },
+  options: {
+    A: { en: "BigQuery ML で LOGISTIC_REG モデルを作成し、セグメントを予測する", ko: "BigQuery ML로 LOGISTIC_REG 모델을 만들어, 세그먼트를 예측한다" },
+    B: { en: "BigQuery ML で KMEANS モデルを作成し、クラスタ数を変えて評価する", ko: "BigQuery ML로 KMEANS 모델을 만들고, 클러스터 수를 바꿔 가며 평가한다" },
+    C: { en: "BigQuery ML で ARIMA_PLUS モデルを作成し、購買の周期性を抽出する", ko: "BigQuery ML로 ARIMA_PLUS 모델을 만들어, 구매의 주기성을 추출한다" },
+    D: { en: "BigQuery ML で BOOSTED_TREE_REGRESSOR を作成し、購買金額を予測する", ko: "BigQuery ML로 BOOSTED_TREE_REGRESSOR를 만들어, 구매 금액을 예측한다" }
+  },
+  explanation: {
+    A: { en: "教師あり学習であり、正解となるセグメントのラベルが事前に必要です。分けるべきグループが未定という前提を満たせません。", ko: "지도 학습이며, 정답이 되는 세그먼트 라벨이 사전에 필요합니다. 나눠야 할 그룹이 미정이라는 전제를 충족할 수 없습니다." },
+    B: { en: "正解です。教師なしのクラスタリングでラベルなしにグループ化でき、クラスタ数を変えて評価指標を比較することで妥当な分割数を選べます。", ko: "정답입니다. 비지도 클러스터링으로 라벨 없이 그룹화할 수 있고, 클러스터 수를 바꿔 평가 지표를 비교함으로써 타당한 분할 수를 고를 수 있습니다." },
+    C: { en: "時系列予測のモデルであり、顧客を似た行動でグループ化するタスクには使えません。", ko: "시계열 예측 모델이며, 고객을 비슷한 행동으로 그룹화하는 작업에는 쓸 수 없습니다." },
+    D: { en: "回帰は連続値を予測する教師あり学習で、顧客のグループ分けを行う手法ではありません。", ko: "회귀는 연속값을 예측하는 지도 학습으로, 고객의 그룹 나누기를 하는 방법이 아닙니다." }
+  },
+  explanationAll: {
+    en: "事前にラベルがなく、いくつのグループに分けるかも未定という状況は、教師なしのクラスタリングが適する典型例です。BigQuery ML の KMEANS はクラスタ数を指定してモデルを作成でき、複数のクラスタ数で作成して評価指標を比較することで妥当な分割を選べます。ロジスティック回帰やブースト決定木は教師あり学習でラベルが必須、ARIMA_PLUS は時系列予測用です。",
+    ko: "사전에 라벨이 없고, 몇 개의 그룹으로 나눌지도 미정인 상황은 비지도 클러스터링이 적합한 전형적인 예입니다. BigQuery ML의 KMEANS는 클러스터 수를 지정해 모델을 만들 수 있고, 여러 클러스터 수로 만들어 평가 지표를 비교함으로써 타당한 분할을 고를 수 있습니다. 로지스틱 회귀나 부스트 결정 트리는 지도 학습이라 라벨이 필수이고, ARIMA_PLUS는 시계열 예측용입니다."
+  },
+  refs: [],
+  keywords: [
+    ["事前に定義したセグメントはなく", "정답 라벨 없음 = <mark>비지도</mark>", "A·D 제외(지도)"],
+    ["いくつのグループに分かれるのが自然かも分からない", "k를 바꿔 평가해 고름", "B"],
+    ["似た行動パターンのグループに分けたい", "<mark>클러스터링</mark>", "B"],
+    ["ARIMA_PLUS・周期性", "시계열 예측용", "C 제외"]
+  ],
+  keywordNote: "일본어 표기: クラスタリング = clustering, クラスタ数 = number of clusters(k), 教師なし学習 = unsupervised learning, 教師あり学習 = supervised learning, セグメント = segment, 購買履歴 = 구매 이력, 連続値 = 연속값, ブースト決定木 = boosted tree, 妥当な分割数 = 타당한 분할 수.",
+  whyWrong: "",
+  whyRight: "<p>조건: <mark>사전 정의 세그먼트 없음(라벨 없음)</mark> + <mark>그룹 수도 모름</mark> + <mark>SQL로 완결</mark> → 비지도 클러스터링 = BigQuery ML <b><code>KMEANS</code></b>, 클러스터 수(k)를 바꿔 가며 평가.</p>\n<pre><code>CREATE MODEL mydataset.cust_k4\nOPTIONS(model_type='KMEANS', num_clusters=4, standardize_features=TRUE) AS\nSELECT total_spend, order_count, days_since_last, avg_basket FROM mydataset.customer_features;\n\nSELECT * FROM ML.EVALUATE(MODEL mydataset.cust_k4);   -- davies_bouldin_index, mean_squared_distance\nSELECT * FROM ML.CENTROIDS(MODEL mydataset.cust_k4);  -- 클러스터별 중심(특징 해석)\nSELECT * FROM ML.PREDICT(MODEL mydataset.cust_k4, TABLE mydataset.customer_features);  -- 고객별 CENTROID_ID</code></pre>\n<div class=\"tbl\"><table><thead><tr><th>k 고르는 법</th><th>내용</th></tr></thead><tbody>\n<tr><td>Davies-Bouldin 지수</td><td>클러스터 내 응집 대비 클러스터 간 분리. <b>낮을수록</b> 좋음</td></tr>\n<tr><td>평균 제곱 거리 + 엘보 방법</td><td>k를 늘릴 때 감소 폭이 꺾이는 지점</td></tr>\n<tr><td>업무 해석</td><td>ML.CENTROIDS로 각 클러스터의 의미를 설명할 수 있는가(마케팅에서 실제로 쓸 수 있는 수)</td></tr>\n</tbody></table></div>\n<p>Q7과의 차이: Q7은 <b>정해진 클래스</b>(긍정/부정/중립)로 나누는 문제라 KMEANS가 오답(클러스터 의미 보장 없음)이었고, 이번은 <b>그룹을 데이터에서 발견</b>하는 문제라 KMEANS가 정답입니다.</p>",
+  others: {
+    A: "LOGISTIC_REG는 지도 학습(분류)이라 정답 세그먼트 라벨이 미리 있어야 합니다. 그룹이 정해지지 않았다는 전제와 맞지 않습니다.",
+    C: "ARIMA_PLUS는 시계열 예측 모델(Q1)로, 고객을 그룹으로 나누는 작업에 쓰지 않습니다.",
+    D: "BOOSTED_TREE_REGRESSOR는 연속값(구매 금액)을 예측하는 지도 학습 회귀로, 그룹 나누기가 아닙니다."
+  },
+  rules: [
+    ["라벨 없음 + 데이터에서 그룹 발견", "KMEANS(k를 바꿔 Davies-Bouldin 지수 등으로 평가)"],
+    ["정해진 클래스로 분류 + 라벨 없음(Q7)", "원격 모델 + AI.GENERATE_TEXT"],
+    ["정해진 클래스 + 라벨 있음", "LOGISTIC_REG·BOOSTED_TREE_CLASSIFIER"],
+    ["연속값 예측", "LINEAR_REG·BOOSTED_TREE_REGRESSOR"],
+    ["시계열 예측", "ARIMA_PLUS(Q1)"]
+  ],
+  oneLine: "사전 라벨도 그룹 수도 없는 고객 세분화는 BigQuery ML KMEANS로 클러스터링하고, 클러스터 수를 바꿔 평가 지표를 비교해 고른다.",
+  tip: "KMEANS 평가: <code>ML.EVALUATE</code>의 <b>Davies-Bouldin 지수(낮을수록 좋음)</b>·평균 제곱 거리, 해석은 <code>ML.CENTROIDS</code>. 특징 단위가 다르면 <code>standardize_features=TRUE</code>(KMEANS 기본값). <code>num_clusters</code>를 생략하면 행 수에 따라 기본값이 정해지지만, 시험에서는 “여러 k로 만들어 비교”가 정답 쪽입니다. ML 기초 1장(문제 유형 → 모델)과 함께 보세요."
 }
 ];
