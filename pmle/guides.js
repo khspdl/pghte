@@ -322,6 +322,207 @@ var GUIDES = [
 `
 },
 {
+  id: "ml",
+  title: "ML 기초 (지표·과적합·불균형·누수 등)",
+  updated: "2026-12-04",
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50],
+  html: `
+<section>
+  <h2>0. 이 가이드</h2>
+  <p>PMLE는 GCP 서비스 선택 말고도 <b>ML 자체의 판단</b>(지표 선택, 과적합 대응, 불균형 데이터, 데이터 누수 등)을 묻습니다. 1세트 모의고사에는 이 계열이 적었지만 실제 시험에서는 시나리오 속 “판단 근거”로 자주 쓰이므로, 시험에 나오는 수준만 모았습니다. 일본어는 Google 일본어 문서·ML 용어집에서 흔히 쓰는 표기이며, 확인하지 못한 것은 “(확인 필요)”로 표시했습니다.</p>
+  <div class="tbl"><table><thead><tr><th>장</th><th>주제</th><th>시험에서 묻는 방식</th></tr></thead><tbody>
+    <tr><td>1</td><td>문제 유형 → 모델</td><td>“이 업무에 맞는 모델 유형은?”</td></tr>
+    <tr><td>2</td><td>데이터 분할·누수</td><td>“검증 점수는 높은데 프로덕션에서 나쁨, 원인은?”</td></tr>
+    <tr><td>3</td><td>특징 엔지니어링</td><td>“범주 수가 많은 특징을 어떻게 표현?”</td></tr>
+    <tr><td>4</td><td>평가 지표</td><td>“사기 탐지에서 가장 적합한 지표는?”</td></tr>
+    <tr><td>5</td><td>불균형 데이터</td><td>“양성 0.1%, 모델이 전부 음성으로 예측”</td></tr>
+    <tr><td>6</td><td>과적합·과소적합</td><td>“학습 손실↓ 검증 손실↑, 대책은?”</td></tr>
+    <tr><td>7</td><td>학습 문제 해결</td><td>“손실이 NaN / 진동 / 안 줄어듦”</td></tr>
+    <tr><td>8</td><td>튜닝·분산·경량화</td><td>“시도 횟수 최소화”, “칩 하나에 안 들어감”, “지연 단축”</td></tr>
+    <tr><td>9</td><td>설명 가능성</td><td>“어떤 특징이 예측에 기여했나”</td></tr>
+    <tr><td>10</td><td>스큐·드리프트</td><td>“입력은 그대로인데 정확도 하락”</td></tr>
+    <tr><td>11</td><td>생성 AI 기초</td><td>“프롬프트 vs RAG vs 튜닝”, “평가 방법”</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>1. 문제 유형 → 모델 선택</h2>
+  <div class="tbl"><table><thead><tr><th>업무 예</th><th>문제 유형</th><th>대표 모델 / GCP</th></tr></thead><tbody>
+    <tr><td>이탈 여부, 사기 여부, 스팸</td><td><mark>이진 분류</mark></td><td>로지스틱 회귀, 부스팅 트리(XGBoost), DNN / BigQuery ML <code>LOGISTIC_REG</code>·<code>BOOSTED_TREE_CLASSIFIER</code>, AutoML 표 형식</td></tr>
+    <tr><td>상품 카테고리, 이미지 라벨</td><td>다중 클래스 분류(하나만) / 다중 라벨(여러 개)</td><td>DNN, CNN / AutoML 이미지·텍스트</td></tr>
+    <tr><td>가격, 소요 시간</td><td><mark>회귀</mark></td><td>선형 회귀, 부스팅 트리 / BigQuery ML <code>LINEAR_REG</code></td></tr>
+    <tr><td>일별 수요·매출</td><td><mark>시계열 예측</mark></td><td>ARIMA, 시계열 DNN / BigQuery ML <code>ARIMA_PLUS</code>(<button class="qref" data-id="1">Q1</button>), TimesFM</td></tr>
+    <tr><td>상품 추천</td><td>추천</td><td>행렬 분해, 2타워 모델 / BigQuery ML <code>MATRIX_FACTORIZATION</code></td></tr>
+    <tr><td>고객 세그먼트(라벨 없음)</td><td><mark>클러스터링</mark>(비지도)</td><td>k-means / BigQuery ML <code>KMEANS</code></td></tr>
+    <tr><td>이상 거래 탐지(라벨 거의 없음)</td><td>이상 탐지</td><td>오토인코더, Isolation Forest / BigQuery ML <code>ML.DETECT_ANOMALIES</code></td></tr>
+  </tbody></table></div>
+  <p><b>판단 순서</b>: ① 라벨이 있나(지도/비지도) → ② 예측 대상이 범주인가 수치인가(분류/회귀) → ③ 시간 순서가 중요한가(시계열) → ④ 설명이 필요한가(규제 업무면 트리·선형 + 특징 기여도, <button class="qref" data-id="16">Q16</button>). 표 형식 데이터는 <mark>부스팅 트리가 DNN보다 먼저</mark> 검토 대상인 경우가 많습니다.</p>
+</section>
+
+<section>
+  <h2>2. 데이터 분할·데이터 누수</h2>
+  <div class="tbl"><table><thead><tr><th>개념</th><th>내용</th><th>시험 포인트</th></tr></thead><tbody>
+    <tr><td>학습 / 검증 / 테스트</td><td>학습 = 가중치 학습, 검증 = 하이퍼파라미터·조기 종료 판단, 테스트 = 최종 1회 평가</td><td>테스트 세트로 튜닝하면 성능을 과대평가</td></tr>
+    <tr><td><mark>시계열 분할</mark></td><td>과거로 학습, 미래로 검증(무작위 분할 금지)</td><td>무작위로 섞으면 미래 정보가 학습에 섞임</td></tr>
+    <tr><td>그룹 분할</td><td>같은 사용자·환자의 데이터는 한쪽에만</td><td>같은 사람이 양쪽에 있으면 암기만으로 높은 점수</td></tr>
+    <tr><td>k-겹 교차 검증</td><td>데이터를 k개로 나눠 돌아가며 검증</td><td>데이터가 적을 때 평가 안정화</td></tr>
+    <tr><td><mark>데이터 누수</mark>(leakage)</td><td>예측 시점에 알 수 없는 정보가 특징에 들어감</td><td>“검증 정확도가 비정상적으로 높다 / 프로덕션에서 급락” → 누수 의심</td></tr>
+  </tbody></table></div>
+  <p><b>누수 전형</b>: ① 정답에서 파생된 특징(“환불 여부”로 “사기 여부” 예측) ② 미래 정보(예측일 이후 데이터로 만든 집계) ③ 전체 데이터로 정규화·결측값 통계를 계산한 뒤 분할(통계는 <b>학습 데이터로만</b> 계산해 서빙에서도 그대로 사용, <button class="qref" data-id="38">Q38</button>).</p>
+</section>
+
+<section>
+  <h2>3. 특징 엔지니어링</h2>
+  <div class="tbl"><table><thead><tr><th>상황</th><th>기법</th><th>메모</th></tr></thead><tbody>
+    <tr><td>수치 범위가 제각각</td><td>정규화(min-max, 0~1) / <mark>표준화</mark>(평균 0·표준편차 1)</td><td>경사 하강 기반 모델(DNN·선형)에 필요, 트리 모델은 불필요</td></tr>
+    <tr><td>분포가 한쪽으로 치우침(소득 등)</td><td>로그 변환, 클리핑(이상치 자르기)</td><td>이상치 영향 감소</td></tr>
+    <tr><td>수치와 결과가 비선형(나이 등)</td><td>버킷화(구간화)</td><td>BigQuery ML <code>ML.BUCKETIZE</code>·<code>ML.QUANTILE_BUCKETIZE</code></td></tr>
+    <tr><td>범주 수가 적음(요일 등)</td><td><mark>원-핫 인코딩</mark></td><td>범주마다 0/1 열</td></tr>
+    <tr><td>범주 수가 매우 많음(상품 ID, 우편번호)</td><td><mark>임베딩</mark> / 해싱</td><td>원-핫은 차원 폭발. 임베딩 = 학습되는 저차원 벡터, 해싱 = 고정 개수 버킷(충돌 허용)</td></tr>
+    <tr><td>두 특징의 조합이 의미(위도 × 경도)</td><td>교차 특징(feature cross)</td><td>선형 모델에 비선형성 추가. BigQuery ML <code>ML.FEATURE_CROSS</code></td></tr>
+    <tr><td>결측값</td><td>중앙값·최빈값 대체 + “결측 여부” 표시 특징</td><td>대체 통계는 학습 데이터 기준(<button class="qref" data-id="38">Q38</button>)</td></tr>
+    <tr><td>텍스트</td><td>토큰화 → 임베딩(Embeddings API)</td><td>전처리는 학습·서빙 공통(<button class="qref" data-id="33">Q33</button>)</td></tr>
+  </tbody></table></div>
+  <p>학습과 서빙에서 같은 변환을 쓰는 방법: BigQuery ML <code>TRANSFORM</code>(<button class="qref" data-id="2">Q2</button>), 모델에 전처리 레이어 포함, 파이프라인 공통 컴포넌트(<button class="qref" data-id="38">Q38</button>), Feature Store(<button class="qref" data-id="28">Q28</button>).</p>
+</section>
+
+<section>
+  <h2>4. 평가 지표</h2>
+  <h3>분류: 혼동 행렬</h3>
+  <div class="tbl"><table><thead><tr><th></th><th>실제 양성</th><th>실제 음성</th></tr></thead><tbody>
+    <tr><td><b>예측 양성</b></td><td>TP(맞게 잡음)</td><td>FP(잘못 경보 = 오탐)</td></tr>
+    <tr><td><b>예측 음성</b></td><td>FN(놓침 = 미탐)</td><td>TN</td></tr>
+  </tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>지표</th><th>식</th><th>중시할 때(업무 예)</th></tr></thead><tbody>
+    <tr><td><mark>정밀도</mark>(precision)</td><td>TP / (TP + FP) = 양성이라 한 것 중 진짜 비율</td><td><b>오탐 비용이 클 때</b>: 스팸 필터(정상 메일을 버리면 곤란), 고가의 후속 조치</td></tr>
+    <tr><td><mark>재현율</mark>(recall)</td><td>TP / (TP + FN) = 진짜 양성 중 잡은 비율</td><td><b>놓침 비용이 클 때</b>: 암 진단, 사기 탐지, 불량품 검사</td></tr>
+    <tr><td>F1 점수</td><td>정밀도·재현율의 조화 평균</td><td>둘 다 균형 있게, 불균형 데이터</td></tr>
+    <tr><td>정확도(accuracy)</td><td>(TP + TN) / 전체</td><td>클래스가 균형일 때만. <b>불균형이면 오해 유발</b>(99% 음성이면 전부 음성 예측만으로 99%)</td></tr>
+    <tr><td>ROC-AUC</td><td>임곗값 전체에서 TPR vs FPR</td><td>균형 데이터에서 모델 전체 비교</td></tr>
+    <tr><td><mark>PR-AUC</mark></td><td>임곗값 전체에서 정밀도 vs 재현율</td><td><b>양성이 드문 불균형 데이터</b>에서 ROC-AUC보다 적합</td></tr>
+    <tr><td>로그 손실</td><td>예측 확률의 정확도</td><td>확률 자체를 써야 할 때(보정)</td></tr>
+  </tbody></table></div>
+  <p><b>임곗값 조정</b>: 분류 모델은 확률을 내고, 임곗값(기본 0.5)을 낮추면 재현율↑·정밀도↓, 높이면 반대. “모델은 그대로 두고 놓침을 줄이고 싶다” → <mark>임곗값을 낮춤</mark>.</p>
+  <h3>회귀·기타</h3>
+  <div class="tbl"><table><thead><tr><th>지표</th><th>특징</th></tr></thead><tbody>
+    <tr><td>MAE(평균 절대 오차)</td><td>이상치에 덜 민감, 해석 쉬움(“평균 몇 개 틀림”)</td></tr>
+    <tr><td>RMSE(제곱근 평균 제곱 오차)</td><td>큰 오차에 큰 벌점 → 큰 오차를 특히 피하고 싶을 때</td></tr>
+    <tr><td>MAPE(평균 절대 백분율 오차)</td><td>규모가 다른 시계열 비교, 실제값 0 근처에서 불안정</td></tr>
+    <tr><td>R²</td><td>설명된 분산 비율</td></tr>
+    <tr><td>NDCG·MAP</td><td>추천·검색의 순위 품질</td></tr>
+    <tr><td>BLEU·ROUGE</td><td>번역·요약의 참조 답변 일치도(생성 AI 계산 지표, <button class="qref" data-id="50">Q50</button>)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>5. 불균형 데이터</h2>
+  <p>양성이 극히 적은 데이터(사기 0.1% 등)에서는 모델이 “전부 음성”만 예측해도 정확도가 높아 보입니다.</p>
+  <div class="tbl"><table><thead><tr><th>대책</th><th>내용</th><th>주의</th></tr></thead><tbody>
+    <tr><td>지표 변경</td><td>정확도 대신 <mark>PR-AUC·재현율·F1</mark></td><td>첫 번째로 할 일</td></tr>
+    <tr><td><mark>클래스 가중치</mark></td><td>소수 클래스 오류에 큰 벌점(BigQuery ML <code>AUTO_CLASS_WEIGHTS=TRUE</code>)</td><td>데이터를 바꾸지 않아 간단</td></tr>
+    <tr><td>다운샘플링 + 가중치 보정</td><td>다수 클래스를 줄이고, 줄인 만큼 가중치를 키움</td><td>학습 시간 단축</td></tr>
+    <tr><td>업샘플링·SMOTE</td><td>소수 클래스를 복제·합성</td><td>과적합 위험, <b>학습 데이터에만</b> 적용(검증·테스트는 원래 분포)</td></tr>
+    <tr><td>임곗값 조정</td><td>4장 참고</td><td>업무 비용에 맞춤</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>6. 과적합·과소적합</h2>
+  <div class="tbl"><table><thead><tr><th>증상(학습 곡선)</th><th>진단</th><th>대책</th></tr></thead><tbody>
+    <tr><td>학습 손실↓, <b>검증 손실↑</b>(차이가 벌어짐)</td><td><mark>과적합</mark>(분산 큼)</td><td>데이터 추가·데이터 증강, <mark>정규화(L1·L2)</mark>, <mark>드롭아웃</mark>, <mark>조기 종료</mark>, 모델 축소, 특징 줄이기</td></tr>
+    <tr><td>학습·검증 손실 <b>둘 다 높음</b></td><td><mark>과소적합</mark>(편향 큼)</td><td>모델 키우기(층·노드), 특징 추가·교차 특징, 정규화 약화, 더 오래 학습</td></tr>
+    <tr><td>학습·검증 모두 낮고 비슷</td><td>적정</td><td>—</td></tr>
+  </tbody></table></div>
+  <div class="tbl"><table><thead><tr><th>정규화</th><th>효과</th></tr></thead><tbody>
+    <tr><td>L1(Lasso)</td><td>불필요한 특징의 가중치를 <b>0으로</b> → 특징 선택 효과(희소한 모델)</td></tr>
+    <tr><td>L2(Ridge)</td><td>가중치를 전반적으로 작게 → 안정화(0으로 만들지는 않음)</td></tr>
+    <tr><td>드롭아웃</td><td>학습 중 무작위로 노드를 꺼서 특정 노드 의존 방지(DNN)</td></tr>
+    <tr><td>조기 종료</td><td>검증 손실이 더 안 줄면 학습 중단</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>7. 학습 문제 해결</h2>
+  <div class="tbl"><table><thead><tr><th>증상</th><th>원인 후보</th><th>대책</th></tr></thead><tbody>
+    <tr><td>손실이 <b>진동·발산</b>, NaN</td><td>학습률이 너무 큼, 기울기 폭주, 입력 미정규화</td><td>학습률 낮추기, 기울기 클리핑, 입력 표준화</td></tr>
+    <tr><td>손실이 <b>거의 안 줄어듦</b></td><td>학습률이 너무 작음, 기울기 소실(깊은 망·sigmoid)</td><td>학습률 올리기, ReLU 계열 활성화, 배치 정규화, 잔차 연결</td></tr>
+    <tr><td><b>메모리 부족(OOM)</b></td><td>배치가 큼, 데이터를 한 번에 메모리로 읽음</td><td>배치 축소, <code>tf.data</code> 스트리밍(<button class="qref" data-id="17">Q17</button>), 더 큰 메모리 가속기, 모델 병렬(<button class="qref" data-id="18">Q18</button>)</td></tr>
+    <tr><td>GPU 사용률이 낮음</td><td>입력 파이프라인 병목(I/O)</td><td><code>tf.data</code>의 prefetch·병렬 읽기, TFRecord, 데이터를 가까운 리전에</td></tr>
+  </tbody></table></div>
+  <p>배치 크기: 크면 빠르고 안정적이지만 메모리↑·일반화가 약간 나빠질 수 있음(배치를 키우면 학습률도 함께 키우는 것이 일반적).</p>
+</section>
+
+<section>
+  <h2>8. 튜닝·분산 학습·경량화</h2>
+  <div class="tbl"><table><thead><tr><th>주제</th><th>선택지</th><th>판단</th></tr></thead><tbody>
+    <tr><td>하이퍼파라미터 탐색</td><td>그리드 / 랜덤 / <mark>베이즈 최적화</mark></td><td>1회 학습이 비싸고 시도를 줄여야 함 → 베이즈(<button class="qref" data-id="20">Q20</button>). 파라미터가 많으면 그리드는 폭발, 랜덤이 그리드보다 효율적</td></tr>
+    <tr><td>분산 학습</td><td><mark>데이터 병렬</mark> / <mark>모델 병렬</mark></td><td>모델은 칩 하나에 들어감 + 데이터가 많음 → 데이터 병렬. 모델 자체가 안 들어감 → 모델 병렬(<button class="qref" data-id="18">Q18</button>)</td></tr>
+    <tr><td>가속기</td><td>CPU / GPU / TPU</td><td>행렬 연산 중심·큰 배치·커스텀 연산 없음 → TPU(<button class="qref" data-id="19">Q19</button>)</td></tr>
+    <tr><td>추론 경량화</td><td><mark>양자화</mark> / 지식 증류 / 가지치기</td><td>정확도 손실 최소로 지연 단축 → 양자화(<button class="qref" data-id="34">Q34</button>). 증류 = 큰 모델을 흉내 내는 작은 모델, 가지치기 = 작은 가중치 제거</td></tr>
+    <tr><td>전이 학습</td><td>사전 학습 모델 + 마지막 층만 재학습(미세 조정)</td><td>라벨 데이터가 적을 때 가장 먼저 검토</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>9. 설명 가능성</h2>
+  <div class="tbl"><table><thead><tr><th>구분</th><th>내용</th><th>방법(Agent Platform Explainable AI)</th></tr></thead><tbody>
+    <tr><td>특징 기여도(로컬)</td><td>예측 <b>한 건</b>에서 각 특징이 결과를 얼마나 밀었나(거절 사유 설명, <button class="qref" data-id="16">Q16</button>)</td><td><mark>Sampled Shapley</mark>(미분 불가 모델: 트리·앙상블), <mark>Integrated Gradients</mark>(미분 가능 모델: DNN), <mark>XRAI</mark>(이미지 영역)</td></tr>
+    <tr><td>전역 중요도</td><td>모델 <b>전체</b>에서 어떤 특징이 중요한가</td><td>기여도의 평균, 트리 모델의 특징 중요도</td></tr>
+    <tr><td>예시 기반 설명</td><td>비슷한 학습 예시를 보여 줌</td><td>Example-based explanations</td></tr>
+  </tbody></table></div>
+  <p>기여도의 시간 변화를 감시하면 특징 기여도 드리프트(<button class="qref" data-id="49">Q49</button>). 규제 업무에서 “설명 필수”면 해석하기 쉬운 모델 + 기여도가 정답 쪽입니다.</p>
+</section>
+
+<section>
+  <h2>10. 스큐·드리프트 한눈에</h2>
+  <p>모델은 “입력 x일 때 정답 y” 관계 P(y | x)를 배웁니다. <b>무엇이 바뀌었나</b>로 구분합니다.</p>
+  <div class="tbl"><table><thead><tr><th>현상</th><th>바뀐 것</th><th>감지</th><th>대응</th></tr></thead><tbody>
+    <tr><td>학습-서빙 스큐</td><td>프로덕션 입력 ≠ 학습 데이터(전처리 차이 등)</td><td>스큐 감지(<button class="qref" data-id="45">Q45</button>)</td><td>전처리 공통화(<button class="qref" data-id="38">Q38</button>), 재학습 무효</td></tr>
+    <tr><td>데이터 드리프트</td><td>입력 분포 P(x)가 시간에 따라</td><td>드리프트 감지(라벨 불필요)</td><td>재학습(<button class="qref" data-id="39">Q39</button>)</td></tr>
+    <tr><td>콘셉트 드리프트</td><td>관계 P(y | x)(같은 입력, 다른 정답)</td><td>실측 라벨로 정확도 평가(<button class="qref" data-id="46">Q46</button>)</td><td>최근 라벨로 재학습</td></tr>
+    <tr><td>특징 기여도 드리프트</td><td>각 특징의 예측 기여 비중</td><td>기여도 분포 감시(<button class="qref" data-id="49">Q49</button>)</td><td>원인 조사(조기 경보)</td></tr>
+  </tbody></table></div>
+</section>
+
+<section>
+  <h2>11. 생성 AI 기초</h2>
+  <div class="tbl"><table><thead><tr><th>요구</th><th>먼저 검토할 것</th></tr></thead><tbody>
+    <tr><td>답변 형식·어조 조정, 예시 몇 개</td><td>프롬프트 설계(시스템 지시, few-shot)</td></tr>
+    <tr><td>최신·사내 지식을 근거로 답변, 출처 표시</td><td><mark>RAG</mark>(검색 증강 생성: 임베딩 → 벡터 검색 → 프롬프트에 삽입)</td></tr>
+    <tr><td>고유 서식·전문 용어를 안정적으로, 고품질 입출력 쌍 다수</td><td><mark>지도 미세 조정(SFT)</mark>(<button class="qref" data-id="21">Q21</button>)</td></tr>
+    <tr><td>같은 긴 문맥을 반복 사용</td><td>컨텍스트 캐시(<button class="qref" data-id="4">Q4</button>)</td></tr>
+    <tr><td>품질 평가</td><td>평가 데이터셋 + 계산 지표·LLM-as-a-judge(<button class="qref" data-id="14">Q14</button>), 운영 중 사용자 피드백(<button class="qref" data-id="50">Q50</button>)</td></tr>
+    <tr><td>프롬프트 인젝션·유출 방지</td><td>Model Armor(<button class="qref" data-id="47">Q47</button>)</td></tr>
+  </tbody></table></div>
+  <p>생성 파라미터: <b>temperature</b>(높을수록 다양·창의, 낮을수록 일관·결정적), top-p·top-k(후보 단어 범위), 최대 출력 토큰. 사실 정확성이 중요하면 temperature를 낮추지만, <b>보안 대책은 아님</b>(<button class="qref" data-id="47">Q47</button>). 환각(hallucination) 대책은 RAG + 근거 충실성(groundedness) 평가.</p>
+</section>
+
+<section>
+  <h2>12. 일본어 표기</h2>
+  <div class="tbl"><table><thead><tr><th>한국어 / 영어</th><th>일본어</th></tr></thead><tbody>
+    <tr><td>정밀도 / 재현율 / F1</td><td><mark>適合率</mark> / <mark>再現率</mark> / F1 スコア</td></tr>
+    <tr><td>정확도(accuracy)</td><td>正解率(문서에 따라 精度, 확인 필요)</td></tr>
+    <tr><td>혼동 행렬</td><td>混同行列</td></tr>
+    <tr><td>위양성 / 위음성</td><td>偽陽性 / 偽陰性(문제집은 誤検知 / 見逃し, <button class="qref" data-id="48">Q48</button>)</td></tr>
+    <tr><td>임곗값</td><td>しきい値 / 閾値</td></tr>
+    <tr><td>과적합 / 과소적합</td><td><mark>過学習</mark> / 学習不足(확인 필요)</td></tr>
+    <tr><td>정규화(regularization)</td><td><mark>正則化</mark>(입력 정규화 normalization = 正規化와 구분)</td></tr>
+    <tr><td>드롭아웃 / 조기 종료</td><td>ドロップアウト / 早期停止(확인 필요)</td></tr>
+    <tr><td>데이터 누수</td><td>データ漏洩 / リーク(확인 필요)</td></tr>
+    <tr><td>교차 검증</td><td>交差検証</td></tr>
+    <tr><td>불균형 데이터 / 클래스 가중치</td><td>不均衡データ / クラスの重み(확인 필요)</td></tr>
+    <tr><td>원-핫 인코딩 / 임베딩</td><td>ワンホット エンコーディング / エンベディング(문제집은 埋め込み)</td></tr>
+    <tr><td>교차 특징 / 버킷화</td><td>特徴クロス / バケット化(확인 필요)</td></tr>
+    <tr><td>학습률 / 기울기 소실</td><td>学習率 / 勾配消失</td></tr>
+    <tr><td>하이퍼파라미터 조정</td><td>ハイパーパラメータ調整(Agent Platform 문서 표기)</td></tr>
+    <tr><td>전이 학습 / 미세 조정</td><td>転移学習 / ファインチューニング(チューニング)</td></tr>
+    <tr><td>양자화 / 지식 증류</td><td>量子化(<button class="qref" data-id="34">Q34</button>) / 知識蒸留(확인 필요)</td></tr>
+    <tr><td>환각</td><td>ハルシネーション</td></tr>
+  </tbody></table></div>
+</section>
+`
+},
+{
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-03",
