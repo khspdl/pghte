@@ -99,14 +99,14 @@ var GUIDES = [
   id: "s1",
   title: "1. 로우코드 AI 솔루션 구축 (13%)",
   updated: "2026-12-04",
-  related: [1, 2, 3, 4, 5, 6, 7, 201],
+  related: [1, 2, 3, 4, 5, 6, 7, 201, 202],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>ローコード AI ソリューションの構築</b>(시험 내용의 약 13%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>7</td><td>2</td><td>2</td></tr>
-    <tr><td>2세트</td><td>1</td><td>0</td><td>1</td></tr>
+    <tr><td>2세트</td><td>2</td><td>0</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -115,7 +115,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>BigQuery ML 또는 Agent Platform AutoML에서 과제별 모델(분류·회귀·예측·클러스터링) 구축<br><small>BigQuery ML または Agent Platform AutoML における、ビジネス課題に応じた各種モデル（分類、回帰、予測、クラスタリングなど）の構築</small></td><td>시계열 예측(SQL만, 계절성·공휴일) → <mark>ARIMA_PLUS</mark>(외부 변수까지면 ARIMA_PLUS_XREG). 날짜를 숫자로 넣는 LINEAR_REG는 주기성을 못 잡음. 매장별처럼 여러 시계열은 <code>TIME_SERIES_ID_COL</code>. 라벨 없음 + <b>정해진 클래스</b>(긍정/부정/중립) → 원격 모델 + <mark>AI.GENERATE_TEXT</mark>(Gemini 프롬프트 분류). KMEANS는 클러스터의 의미를 보장하지 않음, 지도 학습(LOGISTIC_REG)은 라벨 필요. 분류 모델 평가: 임곗값별 재현율·위양성률 = <mark><code>ML.ROC_CURVE</code></mark>, 한 임곗값의 종합 지표 = <code>ML.EVALUATE</code>, 수렴 = <code>ML.TRAINING_INFO</code>, 특징 통계 = <code>ML.FEATURE_INFO</code>. 놓침 감소 = 임곗값 낮춤</td><td><button class="qref" data-id="1">Q1</button> <button class="qref" data-id="7">Q7</button> ✕ <button class="qref" data-id="201">2세트 Q1</button> △</td></tr>
     <tr><td>BigQuery ML로 특징량 엔지니어링·특징량 선택<br><small>BigQuery ML を使用した特徴量エンジニアリングまたは特徴量選択の実行</small></td><td>추론 때도 같은 전처리 → <mark>CREATE MODEL의 TRANSFORM 절</mark>(모델에 저장, ML.PREDICT가 자동 적용). 표준화·원-핫은 자동이라 비닝(ML.QUANTILE_BUCKETIZE)·교차(ML.FEATURE_CROSS)만 명시. SELECT 절·뷰는 추론 쪽 재현 책임이 남음</td><td><button class="qref" data-id="2">Q2</button></td></tr>
-    <tr><td>BigQuery ML로 예측 생성<br><small>BigQuery ML を使用した予測の生成</small></td><td>시계열 모델 → <code>ML.FORECAST</code>(HORIZON·신뢰 구간), 그 외 모델 → <code>ML.PREDICT</code>. 성분 분해는 <code>ML.EXPLAIN_FORECAST</code></td><td><button class="qref" data-id="1">Q1</button></td></tr>
+    <tr><td>BigQuery ML로 예측 생성<br><small>BigQuery ML を使用した予測の生成</small></td><td>시계열 모델 → <code>ML.FORECAST</code>(HORIZON·신뢰 구간), 그 외 모델 → <code>ML.PREDICT</code>. 성분 분해는 <code>ML.EXPLAIN_FORECAST</code>. BigQuery만으로 의미 검색 → <mark><code>AI.GENERATE_EMBEDDING</code>(옛 ML.GENERATE_EMBEDDING) + <code>VECTOR_SEARCH</code></mark>(대량이면 벡터 인덱스 = 근사 최근접 이웃, 없으면 전수 탐색). LIKE·KMEANS·ML.EVALUATE는 의미 검색 아님</td><td><button class="qref" data-id="1">Q1</button> <button class="qref" data-id="202">2세트 Q2</button></td></tr>
     <tr><td>Agent Platform AutoML로 모델 학습<br><small>Agent Platform AutoML を使用したモデルのトレーニング</small></td><td>자사 고유 클래스 + 라벨 이미지 + 전문 지식 없음 → <mark>AutoML 이미지 분류</mark>. 엣지 배포면 처음부터 <mark>AutoML Edge</mark>로 학습 → TensorFlow Lite 등으로 내보내기(Cloud 모델은 엣지로 못 내보냄)</td><td><button class="qref" data-id="6">Q6</button> ✕</td></tr>
     <tr><td>BigQuery로 Gemini 모델 미세 조정<br><small>BigQuery を使用した Gemini モデルのファインチューニング</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
@@ -528,7 +528,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-04",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -613,6 +613,7 @@ var GUIDES = [
     <tr><td class="strong">Managed Service for Apache Airflow</td><td>Cloud Composer</td><td>5.1. 일본어 문서 “Cloud Composer は Managed Service for Apache Airflow に進化します”. 문제집 “Managed Service for Apache Airflow（旧 Cloud Composer）”(<button class="qref" data-id="37">Q37</button>). オペレーター = 오퍼레이터, 運用ノウハウ = 운영 노하우, 移行コスト = 이전 비용</td></tr>
     <tr><td class="strong">Managed Service for Apache Spark</td><td>Dataproc</td><td>가이드 2.1은 “Apache Spark”로만 표기. 문제집은 “Managed Service for Apache Spark（旧 Dataproc）”(<button class="qref" data-id="8">Q8</button>)</td></tr>
     <tr><td class="strong">Embeddings API / Vector Search / RAG Engine</td><td>Vertex AI Embeddings / Vertex AI Vector Search / Vertex AI RAG Engine</td><td>가이드에 직접 이름은 없음. 생성 AI 앱 문제에 나올 수 있음</td></tr>
+    <tr><td class="strong">AI.GENERATE_EMBEDDING</td><td>ML.GENERATE_EMBEDDING</td><td>BigQuery ML 임베딩 함수(새 쿼리는 AI.GENERATE_EMBEDDING 권장, 문제집은 옛 이름). VECTOR_SEARCH, ベクトル インデックス, 近似最近傍, 総当たり(공식 ブルート フォース), 埋め込み(공식 エンベディング), セマンティック検索(<button class="qref" data-id="202">2세트 Q2</button>)</td></tr>
     <tr><td class="strong">Sensitive Data Protection</td><td>Cloud DLP</td><td>PII 처리(2.1)</td></tr>
     <tr><td class="strong">Gemini</td><td>PaLM 2 / PaLM API</td><td>보기에 PaLM이 보이면 옛 문제</td></tr>
     <tr><td class="strong">Looker Studio</td><td>Data Studio / Google データポータル</td><td>대시보드</td></tr>

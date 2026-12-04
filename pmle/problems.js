@@ -2857,5 +2857,60 @@ var PROBLEMS = [
   ],
   oneLine: "BigQuery ML 이진 분류에서 임곗값별 재현율·위양성률 트레이드오프를 보려면 ML.ROC_CURVE를 쓰고, 놓침을 줄이려면 재현율이 높아지도록 임곗값을 낮춘다.",
   tip: "BigQuery ML 평가 함수 이름이 곧 답입니다: <b>EVALUATE</b>(종합 지표) / <b>ROC_CURVE</b>(임곗값별) / <b>CONFUSION_MATRIX</b>(혼동 행렬) / <b>TRAINING_INFO</b>(학습 추이) / <b>FEATURE_INFO</b>(특징 통계) / <b>EXPLAIN_PREDICT·GLOBAL_EXPLAIN</b>(기여도). 고른 임곗값은 ML.EVALUATE·ML.PREDICT에 <code>STRUCT(0.3 AS threshold)</code>로 넘깁니다. ML 기초 4장(정밀도·재현율·임곗값)과 함께 보세요."
+},
+{
+  id: 202,
+  title: "BigQuery만으로 사내 FAQ 유사 질문 검색(수십만 건, 의미적 근접, 고속) → AI.GENERATE_EMBEDDING(옛 ML.GENERATE_EMBEDDING)으로 임베딩 + VECTOR_SEARCH(벡터 인덱스)",
+  added: "2026-12-04",
+  tags: ["BigQuery ML", "AI.GENERATE_EMBEDDING", "VECTOR_SEARCH", "벡터 인덱스", "시맨틱 검색", "임베딩"],
+  mine: "B",
+  correct: "B",
+  section: "1.1",
+  freq: "high",
+  freqNote: "시험 가이드 1.1 BigQuery ML 활용과 RAG·임베딩(생성 AI)이 겹치는 영역입니다. <b>“의미 검색 = 임베딩 + 벡터 검색”</b>은 PDE에서도 나온 기본 패턴이며, BigQuery 안에서 끝내려면 임베딩 함수 + VECTOR_SEARCH입니다.",
+  question: {
+    en: "社内 FAQ の類似質問検索を BigQuery だけで実現したいと考えています。数十万件の質問文をベクトル化し、入力された質問に意味的に近いものを高速に探したいです。BigQuery ML を使った実現方法として最も適したものはどれですか。",
+    ko: "사내 FAQ의 유사 질문 검색을 BigQuery만으로 실현하고 싶습니다. 수십만 건의 질문문을 벡터화하고, 입력된 질문에 의미적으로 가까운 것을 빠르게 찾고 싶습니다. BigQuery ML을 사용한 실현 방법으로 가장 적합한 것은 무엇입니까?"
+  },
+  options: {
+    A: { en: "ML.GENERATE_TEXT で質問文を要約してから LIKE 演算子で部分一致検索し、一致語数の多い順に並べる", ko: "ML.GENERATE_TEXT로 질문문을 요약한 뒤 LIKE 연산자로 부분 일치 검색하고, 일치 단어 수가 많은 순으로 정렬한다" },
+    B: { en: "ML.GENERATE_EMBEDDING で埋め込みを作り、VECTOR_SEARCH で近傍検索する", ko: "ML.GENERATE_EMBEDDING으로 임베딩을 만들고, VECTOR_SEARCH로 근방 검색한다" },
+    C: { en: "KMEANS で質問文をクラスタリングし、同じクラスタに属する質問を返す", ko: "KMEANS로 질문문을 클러스터링하고, 같은 클러스터에 속한 질문을 반환한다" },
+    D: { en: "ML.EVALUATE で質問文どうしの類似度スコアを算出して順位付けする", ko: "ML.EVALUATE로 질문문끼리의 유사도 점수를 산출해 순위를 매긴다" }
+  },
+  explanation: {
+    A: { en: "要約しても文字列の一致に頼る検索であることは変わらず、意味的な近さを捉えられません。", ko: "요약해도 문자열 일치에 의존하는 검색이라는 점은 바뀌지 않아, 의미적인 가까움을 포착할 수 없습니다." },
+    B: { en: "正解です。テキストを埋め込みベクトルに変換したうえで、ベクトル検索の関数によって意味的に近い項目を効率よく取得できます。", ko: "정답입니다. 텍스트를 임베딩 벡터로 변환한 뒤, 벡터 검색 함수로 의미적으로 가까운 항목을 효율적으로 가져올 수 있습니다." },
+    C: { en: "クラスタは粗いグループ分けであり、入力に最も近い個別の質問を順位付けして返す用途には適しません。", ko: "클러스터는 거친 그룹 나누기이며, 입력에 가장 가까운 개별 질문을 순위 매겨 반환하는 용도에는 적합하지 않습니다." },
+    D: { en: "ML.EVALUATE はモデルの評価指標を算出する関数で、テキスト間の類似度を計算する用途のものではありません。", ko: "ML.EVALUATE는 모델의 평가 지표를 산출하는 함수로, 텍스트 간 유사도를 계산하는 용도가 아닙니다." }
+  },
+  explanationAll: {
+    en: "意味的な近さで検索するには、まずテキストを埋め込みベクトルに変換し、ベクトル空間上の近傍を探すのが定石です。BigQuery ML では ML.GENERATE_EMBEDDING で埋め込みを生成し、VECTOR_SEARCH 関数で近傍を検索できます。なお新規クエリでは同等の機能を提供する AI.GENERATE_EMBEDDING の利用が推奨されており、また VECTOR_SEARCH が近似最近傍検索で高速に動作するには対象列にベクトル インデックスを作成しておく必要があります（インデックスがない場合は総当たりの厳密検索になります）。LIKE による部分一致は表層的な文字列一致にとどまり、クラスタリングは個別項目の順位付けを行いません。",
+    ko: "의미적인 가까움으로 검색하려면, 먼저 텍스트를 임베딩 벡터로 변환하고, 벡터 공간상의 근방을 찾는 것이 정석입니다. BigQuery ML에서는 ML.GENERATE_EMBEDDING으로 임베딩을 생성하고, VECTOR_SEARCH 함수로 근방을 검색할 수 있습니다. 또한 새 쿼리에서는 동등한 기능을 제공하는 AI.GENERATE_EMBEDDING의 이용이 권장되며, VECTOR_SEARCH가 근사 최근접 이웃 검색으로 빠르게 동작하려면 대상 열에 벡터 인덱스를 만들어 둘 필요가 있습니다(인덱스가 없는 경우에는 전수 대입의 엄밀 검색이 됩니다). LIKE에 의한 부분 일치는 표층적인 문자열 일치에 그치고, 클러스터링은 개별 항목의 순위 매기기를 하지 않습니다."
+  },
+  refs: [],
+  keywords: [
+    ["意味的に近いもの", "문자열 일치가 아니라 <mark>의미</mark> = 임베딩", "A 제외(LIKE)"],
+    ["ベクトル化・高速に探したい", "<mark>벡터 근방 검색</mark>(인덱스로 ANN)", "B"],
+    ["BigQuery だけで", "BigQuery ML 임베딩 함수 + VECTOR_SEARCH", "B"],
+    ["KMEANS でクラスタリング", "거친 그룹, 개별 순위 없음", "C 제외"],
+    ["ML.EVALUATE", "모델 평가 지표 함수", "D 제외"]
+  ],
+  keywordNote: "일본어 표기: 埋め込み = embedding(공식 エンベディング), ベクトル化 = 벡터화, 近傍検索 = nearest neighbor search, 近似最近傍 = ANN(근사 최근접 이웃), ベクトル インデックス = vector index, 総当たり = 전수 탐색(공식 ブルート フォース), 意味的 = semantic(セマンティック検索), 部分一致 = 부분 일치. ML.GENERATE_EMBEDDING → AI.GENERATE_EMBEDDING(권장).",
+  whyWrong: "",
+  whyRight: "<p>“<mark>의미적으로 가까운</mark> 것을 <mark>빠르게</mark>, <mark>BigQuery만으로</mark>” → 텍스트를 <b>임베딩 벡터</b>로 바꾸고 <b>벡터 근방 검색</b>. BigQuery 안에서는 임베딩 생성 함수 + <code>VECTOR_SEARCH</code>.</p>\n<pre><code>-- ① 원격 모델(임베딩 모델) 연결 후 FAQ 질문을 임베딩 (권장: AI.GENERATE_EMBEDDING, 옛 ML.GENERATE_EMBEDDING)\nCREATE TABLE faq_emb AS\nSELECT * FROM AI.GENERATE_EMBEDDING(MODEL mydataset.text_emb, (SELECT id, question AS content FROM faq));\n\n-- ② 수십만 건을 빠르게: 벡터 인덱스(없으면 전수 탐색)\nCREATE VECTOR INDEX faq_idx ON faq_emb(embedding) OPTIONS(index_type='IVF', distance_type='COSINE');\n\n-- ③ 입력 질문과 가까운 상위 5건\nSELECT base.id, base.content, distance\nFROM VECTOR_SEARCH(TABLE faq_emb, 'embedding',\n  (SELECT embedding FROM AI.GENERATE_EMBEDDING(MODEL mydataset.text_emb, (SELECT '비밀번호를 잊었어요' AS content))),\n  top_k =&gt; 5, distance_type =&gt; 'COSINE');</code></pre>\n<div class=\"tbl\"><table><thead><tr><th>VECTOR_SEARCH</th><th>동작</th></tr></thead><tbody>\n<tr><td>벡터 인덱스 있음</td><td><mark>근사 최근접 이웃(ANN)</mark> → 대량 데이터에서 빠름(약간의 정확도 손실)</td></tr>\n<tr><td>벡터 인덱스 없음</td><td>전수 탐색(brute force, 엄밀) → 데이터가 적을 때만</td></tr>\n</tbody></table></div>",
+  others: {
+    A: "요약해도 LIKE 부분 일치는 문자열 일치라 “비밀번호 분실”과 “로그인이 안 돼요” 같은 의미상 같은 질문을 못 찾습니다.",
+    C: "KMEANS는 질문을 거친 그룹으로 나눌 뿐, 입력 질문과 가장 가까운 개별 질문을 순위대로 돌려주지 못합니다.",
+    D: "ML.EVALUATE는 모델 평가 지표(정밀도·RMSE 등)를 구하는 함수로 텍스트 간 유사도 계산용이 아닙니다(2세트 Q1 참고)."
+  },
+  rules: [
+    ["BigQuery 안에서 의미 검색·유사 항목 찾기", "AI.GENERATE_EMBEDDING + VECTOR_SEARCH"],
+    ["대량 데이터에서 빠른 벡터 검색", "CREATE VECTOR INDEX(ANN), 없으면 전수 탐색"],
+    ["앱에서 밀리초 저지연 벡터 검색·대규모 서빙", "Vector Search(Agent Platform)"],
+    ["문자열 부분 일치 / 클러스터링 / 평가 함수", "의미 검색 아님(오답)"]
+  ],
+  oneLine: "BigQuery만으로 의미가 가까운 텍스트를 빠르게 찾으려면 AI.GENERATE_EMBEDDING으로 임베딩을 만들고 벡터 인덱스를 둔 뒤 VECTOR_SEARCH로 근방 검색한다.",
+  tip: "이름 주의: 문제집의 <b>ML.GENERATE_EMBEDDING</b>은 새 쿼리에서 <b>AI.GENERATE_EMBEDDING</b>이 권장(해설에도 명시). 같은 흐름에 <code>AI.GENERATE_TEXT</code>를 붙이면 BigQuery 안의 RAG가 됩니다. BigQuery VECTOR_SEARCH는 분석·배치용, 앱의 실시간 저지연 검색은 Vector Search가 정답 쪽입니다(PDE 노트의 같은 주제 참고)."
 }
 ];
