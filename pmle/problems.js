@@ -5,7 +5,8 @@
 
 /* 모의고사 세트 목록. 새 세트를 시작하면 여기에 추가 */
 var SETS = [
-  { id: 1, name: "1세트" }
+  { id: 1, name: "1세트" },
+  { id: 2, name: "2세트" }
 ];
 
 var PROBLEMS = [
@@ -2799,5 +2800,62 @@ var PROBLEMS = [
   ],
   oneLine: "생성 AI 앱의 품질 열화는 고정 평가 데이터셋으로 정기 자동 평가(오프라인)와 사용자 피드백 추적(온라인)을 함께 해 잡는다.",
   tip: "생성 AI 모니터링 문제의 소거법: <b>내용을 보는가?</b> 토큰 수·응답 길이·문서 건수·CPU·지연은 모두 내용과 무관해 제외. 남는 것은 평가 데이터셋(오프라인)·LLM-as-a-judge·사용자 피드백(온라인)·근거 충실성 같은 <b>내용 지표</b>입니다. 모델·프롬프트·RAG 색인을 바꿀 때마다 같은 평가 세트로 돌리면 회귀 테스트도 됩니다."
+},
+{
+  id: 201,
+  title: "BigQuery ML 해지 예측 이진 분류, 놓침을 줄이려 임곗값 조정 → 임곗값별 재현율(참양성률)·위양성률은 ML.ROC_CURVE로 확인",
+  added: "2026-12-04",
+  tags: ["BigQuery ML", "ML.ROC_CURVE", "분류 임곗값", "재현율", "위양성률", "모델 평가"],
+  mine: "A",
+  correct: "A",
+  guess: true,
+  section: "1.1",
+  freq: "mid",
+  freqNote: "시험 가이드 1.1 BigQuery ML 분류 모델 구축의 <b>평가 함수 세부</b>를 묻는 문제라 “중간”입니다. 가져갈 것: <b>“임곗값별 TPR·FPR” = ML.ROC_CURVE</b>, 한 임곗값의 종합 지표 = ML.EVALUATE, 놓침 줄이기 = 재현율 우선 = 임곗값 낮춤.",
+  question: {
+    en: "アナリストが BigQuery ML で解約予測のバイナリ分類モデルを作成しました。解約する顧客の取りこぼしを特に減らしたいため、分類のしきい値を調整する必要があります。しきい値ごとの真陽性率と偽陽性率のトレードオフを確認するために参照すべき出力はどれですか。",
+    ko: "애널리스트가 BigQuery ML로 해지 예측 이진 분류 모델을 만들었습니다. 해지하는 고객을 놓치는 것을 특히 줄이고 싶어서, 분류 임곗값을 조정할 필요가 있습니다. 임곗값별 참양성률과 위양성률의 트레이드오프를 확인하기 위해 참조해야 할 출력은 무엇입니까?"
+  },
+  options: {
+    A: { en: "ML.ROC_CURVE が返すしきい値ごとの再現率と偽陽性率を確認する", ko: "ML.ROC_CURVE가 반환하는 임곗값별 재현율과 위양성률을 확인한다" },
+    B: { en: "ML.TRAINING_INFO が返す各イテレーションの損失の推移を確認する", ko: "ML.TRAINING_INFO가 반환하는 각 반복의 손실 추이를 확인한다" },
+    C: { en: "ML.FEATURE_INFO が返す各特徴量の統計量を確認する", ko: "ML.FEATURE_INFO가 반환하는 각 특징량의 통계량을 확인한다" },
+    D: { en: "ML.PREDICT が返す予測ラベルの件数分布を確認する", ko: "ML.PREDICT가 반환하는 예측 라벨의 건수 분포를 확인한다" }
+  },
+  explanation: {
+    A: { en: "正解です。しきい値を変化させたときの再現率（真陽性率）と偽陽性率の組が行として返るため、取りこぼしと誤検知のトレードオフを直接比較できます。", ko: "정답입니다. 임곗값을 변화시켰을 때의 재현율(참양성률)과 위양성률 쌍이 행으로 반환되므로, 놓침과 오탐의 트레이드오프를 직접 비교할 수 있습니다." },
+    B: { en: "学習が収束したかどうかを見る情報であり、しきい値ごとの分類性能のトレードオフは分かりません。", ko: "학습이 수렴했는지를 보는 정보이며, 임곗값별 분류 성능의 트레이드오프는 알 수 없습니다." },
+    C: { en: "入力特徴量の分布や欠損の状況を示すもので、分類しきい値の評価には使えません。", ko: "입력 특징량의 분포나 결측 상황을 나타내는 것으로, 분류 임곗값 평가에는 쓸 수 없습니다." },
+    D: { en: "既定のしきい値で決まった予測結果の集計にすぎず、他のしきい値での挙動は分かりません。", ko: "기본 임곗값으로 정해진 예측 결과의 집계에 불과하며, 다른 임곗값에서의 동작은 알 수 없습니다." }
+  },
+  explanationAll: {
+    en: "BigQuery ML の ML.ROC_CURVE は、分類しきい値を変化させたときの再現率（真陽性率）と偽陽性率を行として返します。解約顧客の取りこぼしを減らしたい場合は再現率を優先するしきい値を選ぶことになり、その代償としてどれだけ偽陽性が増えるかをこの出力で定量的に比較できます。ML.TRAINING_INFO は学習の収束状況、ML.FEATURE_INFO は入力統計量であり、しきい値の評価には使えません。",
+    ko: "BigQuery ML의 ML.ROC_CURVE는 분류 임곗값을 변화시켰을 때의 재현율(참양성률)과 위양성률을 행으로 반환합니다. 해지 고객의 놓침을 줄이고 싶은 경우에는 재현율을 우선하는 임곗값을 고르게 되며, 그 대가로 위양성이 얼마나 늘어나는지를 이 출력으로 정량적으로 비교할 수 있습니다. ML.TRAINING_INFO는 학습의 수렴 상황, ML.FEATURE_INFO는 입력 통계량이며, 임곗값 평가에는 쓸 수 없습니다."
+  },
+  refs: [],
+  keywords: [
+    ["しきい値ごとの真陽性率と偽陽性率", "= <mark>ROC 곡선</mark>의 정의", "A"],
+    ["取りこぼしを特に減らしたい", "놓침 감소 = <mark>재현율 우선</mark> → 임곗값 낮춤", "—"],
+    ["ML.TRAINING_INFO", "반복별 손실 = 수렴 확인용", "B 제외"],
+    ["ML.FEATURE_INFO", "입력 특징 통계", "C 제외"],
+    ["ML.PREDICT の件数分布", "기본 임곗값 하나의 결과뿐", "D 제외"]
+  ],
+  keywordNote: "일본어 표기: しきい値 = threshold(임곗값), 真陽性率 = true positive rate(= 再現率), 偽陽性率 = false positive rate, 取りこぼし = 놓침(위음성), 誤検知 = 오탐(위양성), トレードオフ = trade-off, 解約予測 = churn prediction, バイナリ分類 = binary classification, 収束 = 수렴, イテレーション = iteration, 既定 = 기본값.",
+  whyWrong: "",
+  whyRight: "<p>“<mark>임곗값별</mark> 참양성률(= 재현율)과 위양성률의 트레이드오프” = ROC 곡선의 정의 그대로 → <b><code>ML.ROC_CURVE</code></b>.</p>\n<pre><code>SELECT threshold, recall, false_positive_rate,\n       true_positives, false_positives, true_negatives, false_negatives\nFROM ML.ROC_CURVE(MODEL mydataset.churn_model)   -- 임곗값마다 1행\nORDER BY threshold;\n\n-- 고른 임곗값으로 평가·예측\nSELECT * FROM ML.EVALUATE(MODEL mydataset.churn_model, TABLE eval, STRUCT(0.3 AS threshold));\nSELECT * FROM ML.PREDICT(MODEL mydataset.churn_model, TABLE new_users, STRUCT(0.3 AS threshold));</code></pre>\n<div class=\"tbl\"><table><thead><tr><th>BigQuery ML 함수</th><th>알 수 있는 것</th></tr></thead><tbody>\n<tr><td><code>ML.EVALUATE</code></td><td>정밀도·재현율·F1·정확도·로그 손실·ROC-AUC(기본 임곗값 0.5 또는 지정 임곗값 <b>하나</b>)</td></tr>\n<tr><td><mark><code>ML.ROC_CURVE</code></mark></td><td><b>임곗값별</b> 재현율·위양성률·TP/FP/TN/FN(이진 분류)</td></tr>\n<tr><td><code>ML.CONFUSION_MATRIX</code></td><td>지정 임곗값의 혼동 행렬</td></tr>\n<tr><td><code>ML.TRAINING_INFO</code></td><td>반복별 손실·학습률·소요 시간(수렴 확인)</td></tr>\n<tr><td><code>ML.FEATURE_INFO</code></td><td>입력 특징의 통계(최소·최대·평균·결측 수)</td></tr>\n</tbody></table></div>\n<p>“놓침(해지 고객)을 줄이고 싶다” = 재현율 우선 → 임곗값을 <b>낮춤</b>. 대신 위양성(해지 안 할 고객에게 쿠폰 등)이 늘어나는 비용을 ROC_CURVE 출력으로 정량 비교해 정합니다.</p>",
+  others: {
+    B: "ML.TRAINING_INFO는 반복(iteration)별 손실 추이로 학습이 수렴했는지 보는 용도입니다. 임곗값별 성능은 알 수 없습니다(과적합 진단에는 유용, ML 기초 6장).",
+    C: "ML.FEATURE_INFO는 입력 특징의 통계(분포·결측)를 보여 줄 뿐 분류 임곗값 평가와 무관합니다.",
+    D: "ML.PREDICT 결과의 라벨 건수는 기본 임곗값(0.5)으로 정해진 결과 집계일 뿐, 다른 임곗값에서 어떻게 되는지는 알 수 없습니다."
+  },
+  rules: [
+    ["임곗값별 재현율·위양성률 트레이드오프", "ML.ROC_CURVE"],
+    ["한 임곗값의 정밀도·재현율·F1·AUC", "ML.EVALUATE(threshold 지정 가능)"],
+    ["학습 수렴·손실 추이", "ML.TRAINING_INFO"],
+    ["입력 특징 통계", "ML.FEATURE_INFO"],
+    ["놓침을 줄이고 싶음(재현율 우선)", "임곗값을 낮춤(위양성 증가를 감수)"]
+  ],
+  oneLine: "BigQuery ML 이진 분류에서 임곗값별 재현율·위양성률 트레이드오프를 보려면 ML.ROC_CURVE를 쓰고, 놓침을 줄이려면 재현율이 높아지도록 임곗값을 낮춘다.",
+  tip: "BigQuery ML 평가 함수 이름이 곧 답입니다: <b>EVALUATE</b>(종합 지표) / <b>ROC_CURVE</b>(임곗값별) / <b>CONFUSION_MATRIX</b>(혼동 행렬) / <b>TRAINING_INFO</b>(학습 추이) / <b>FEATURE_INFO</b>(특징 통계) / <b>EXPLAIN_PREDICT·GLOBAL_EXPLAIN</b>(기여도). 고른 임곗값은 ML.EVALUATE·ML.PREDICT에 <code>STRUCT(0.3 AS threshold)</code>로 넘깁니다. ML 기초 4장(정밀도·재현율·임곗값)과 함께 보세요."
 }
 ];
