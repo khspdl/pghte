@@ -180,14 +180,14 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-05",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224],
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>プロトタイプの ML モデルへのスケーリング</b>(시험 내용의 약 21%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
-    <tr><td>2세트</td><td>9</td><td>2</td><td>4</td></tr>
+    <tr><td>2세트</td><td>10</td><td>2</td><td>4</td></tr>
   </tbody></table></div>
 </section>
 
@@ -217,7 +217,7 @@ var GUIDES = [
   <h2>3.3 トレーニングに適したハードウェアの選択 (학습용 하드웨어 선택)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>컴퓨팅·가속기 옵션 평가(CPU, GPU, TPU)<br><small>コンピューティング オプションとアクセラレータ オプションの評価（CPU、GPU、TPU など）</small></td><td>행렬 연산 중심 + 커스텀 연산 없음 + 큰 배치 → <mark>TPU</mark>. TPU 미지원 연산·일부 CPU 실행 → GPU. 커스텀 C++ 연산 다수·빠른 프로토타입 → CPU. 고정밀·잦은 분기는 TPU 부적합. 로컬 SSD는 I/O만. 비용 절감으로 <mark>Spot VM</mark>(언제든 중단) → <mark>체크포인트</mark>(가중치 + 옵티마이저 상태)를 Cloud Storage에 정기 저장·재개 시 복원(AIP_CHECKPOINT_DIR). 로그 통지·에포크 감소·타임아웃 단축은 오답</td><td><button class="qref" data-id="19">Q19</button> △ <button class="qref" data-id="218">2세트 Q18</button></td></tr>
-    <tr><td>데이터 병렬·모델 병렬 분산 학습(GPU·TPU)<br><small>データ並列処理戦略とモデル並列処理戦略を用いた、GPU と TPU の分散トレーニングにおけるオプションの把握</small></td><td>모델이 디바이스 하나에 <b>안 들어감</b> → <mark>모델 병렬</mark>(층 분할·텐서 분할). 들어가면 데이터 병렬(전체 복사본, 처리량↑). 변형: 샤딩 데이터 병렬(FSDP·ZeRO). 실전은 둘을 조합. 데이터 병렬에서 노드를 늘려도 처리량 정체 + <b>기울기 집계 통신</b>이 병목 → <mark>Reduction Server</mark>(집계 전담 리듀서 노드 = CPU VM, 링 all-reduce 대비 통신 약 절반, GPU 다중 노드·NCCL 대상). 배치 1·1노드·모델 병렬 전환은 오답</td><td><button class="qref" data-id="18">Q18</button> △ <button class="qref" data-id="217">2세트 Q17</button> △</td></tr>
+    <tr><td>데이터 병렬·모델 병렬 분산 학습(GPU·TPU)<br><small>データ並列処理戦略とモデル並列処理戦略を用いた、GPU と TPU の分散トレーニングにおけるオプションの把握</small></td><td>모델이 디바이스 하나에 <b>안 들어감</b> → <mark>모델 병렬</mark>(층 분할·텐서 분할). 들어가면 데이터 병렬(전체 복사본, 처리량↑). 변형: 샤딩 데이터 병렬(FSDP·ZeRO). 실전은 둘을 조합. 데이터 병렬에서 노드를 늘려도 처리량 정체 + <b>기울기 집계 통신</b>이 병목 → <mark>Reduction Server</mark>(집계 전담 리듀서 노드 = CPU VM, 링 all-reduce 대비 통신 약 절반, GPU 다중 노드·NCCL 대상). 배치 1·1노드·모델 병렬 전환은 오답. 전제: 분산은 통신 부하로 <mark>디바이스 n배 ≠ 속도 n배</mark>(스케일 효율 &lt; 100%) → 실측해 고성능 1대와 총비용 비교, 실효 배치↑로 학습률 재조정. “항상 싸다·정확도↑·튜닝 불필요”는 오답</td><td><button class="qref" data-id="18">Q18</button> △ <button class="qref" data-id="217">2세트 Q17</button> △ <button class="qref" data-id="225">2세트 Q25</button></td></tr>
   </tbody></table></div>
 </section>
 `
@@ -328,7 +328,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-05",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -460,7 +460,7 @@ var GUIDES = [
   <h2>8. 튜닝·분산 학습·경량화</h2>
   <div class="tbl"><table><thead><tr><th>주제</th><th>선택지</th><th>판단</th></tr></thead><tbody>
     <tr><td>하이퍼파라미터 탐색</td><td>그리드 / 랜덤 / <mark>베이즈 최적화</mark></td><td>1회 학습이 비싸고 시도를 줄여야 함 → 베이즈(<button class="qref" data-id="20">Q20</button>). 파라미터가 많으면 그리드는 폭발, 랜덤이 그리드보다 효율적. 같은 시도 수에서 병렬도↑ → 베이즈의 탐색 질↓(<button class="qref" data-id="220">2세트 Q20</button> ✕)</td></tr>
-    <tr><td>분산 학습</td><td><mark>데이터 병렬</mark> / <mark>모델 병렬</mark></td><td>모델은 칩 하나에 들어감 + 데이터가 많음 → 데이터 병렬. 모델 자체가 안 들어감 → 모델 병렬(<button class="qref" data-id="18">Q18</button>). 데이터 병렬에서 노드 간 기울기 집계 통신이 병목 → Reduction Server(<button class="qref" data-id="217">2세트 Q17</button>)</td></tr>
+    <tr><td>분산 학습</td><td><mark>데이터 병렬</mark> / <mark>모델 병렬</mark></td><td>모델은 칩 하나에 들어감 + 데이터가 많음 → 데이터 병렬. 모델 자체가 안 들어감 → 모델 병렬(<button class="qref" data-id="18">Q18</button>). 데이터 병렬에서 노드 간 기울기 집계 통신이 병목 → Reduction Server(<button class="qref" data-id="217">2세트 Q17</button>). n대 ≠ n배 속도(스케일 효율 실측, 학습률 재조정, <button class="qref" data-id="225">2세트 Q25</button>)</td></tr>
     <tr><td>가속기</td><td>CPU / GPU / TPU</td><td>행렬 연산 중심·큰 배치·커스텀 연산 없음 → TPU(<button class="qref" data-id="19">Q19</button>)</td></tr>
     <tr><td>추론 경량화</td><td><mark>양자화</mark> / 지식 증류 / 가지치기</td><td>정확도 손실 최소로 지연 단축 → 양자화(<button class="qref" data-id="34">Q34</button>). 증류 = 큰 모델을 흉내 내는 작은 모델, 가지치기 = 작은 가중치 제거</td></tr>
     <tr><td>Spot VM 학습</td><td>체크포인트 저장·재개</td><td>중단 가능한 할인 VM이면 가중치 + 옵티마이저 상태를 GCS에 정기 저장(<button class="qref" data-id="218">2세트 Q18</button>)</td></tr>
@@ -537,7 +537,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-05",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -581,7 +581,7 @@ var GUIDES = [
     <tr><td class="strong">hyperparameter tuning</td><td><mark>ハイパーパラメータ チューニング</mark></td><td>3.2. 문제집: <mark>ベイズ最適化</mark> / グリッド探索 / ランダム探索, 試行 = trial, 代理モデル = 대리 모델(<button class="qref" data-id="20">Q20</button>). 並列試行数 = 병렬 시도 수, 並列度 = 병렬도, 探索空間 = 탐색 공간, 探索効率 = 탐색 효율(<button class="qref" data-id="220">2세트 Q20</button>)</td></tr>
     <tr><td class="strong">tabular workflows</td><td><mark>表形式ワークフロー</mark></td><td>AutoML 표 형식 학습 파이프라인(3.2)</td></tr>
     <tr><td class="strong">custom training</td><td>Agent Platform <mark>カスタム トレーニング</mark></td><td>3.2</td></tr>
-    <tr><td class="strong">data parallelism / model parallelism</td><td><mark>データ並列処理</mark> / <mark>モデル並列処理</mark></td><td>분산 학습 전략(3.3). 모델이 안 들어가면 モデル並列(<button class="qref" data-id="18">Q18</button>). 문제집: 層分割 = 층 분할, テンソル分割 = 텐서 분할, ゼロから = 처음부터. Reduction Server(영어 그대로): 勾配の集約 = 기울기 집계, リデューサー ノード = 리듀서 노드, ノード間通信 = 노드 간 통신, 帯域効率 = 대역폭 효율(<button class="qref" data-id="217">2세트 Q17</button>)</td></tr>
+    <tr><td class="strong">data parallelism / model parallelism</td><td><mark>データ並列処理</mark> / <mark>モデル並列処理</mark></td><td>분산 학습 전략(3.3). 모델이 안 들어가면 モデル並列(<button class="qref" data-id="18">Q18</button>). 문제집: 層分割 = 층 분할, テンソル分割 = 텐서 분할, ゼロから = 처음부터. Reduction Server(영어 그대로): 勾配の集約 = 기울기 집계, リデューサー ノード = 리듀서 노드, ノード間通信 = 노드 간 통신, 帯域効率 = 대역폭 효율(<button class="qref" data-id="217">2세트 Q17</button>). スケール効率 = 확장 효율, 実効バッチ サイズ = 실효 배치 크기, 実測 = 실측(<button class="qref" data-id="225">2세트 Q25</button>)</td></tr>
     <tr><td class="strong">accelerator (GPU, TPU)</td><td><mark>アクセラレータ</mark></td><td>3.3, 4.2</td></tr>
     <tr><td class="strong">Spot VM / checkpoint</td><td>Spot VM / <mark>チェックポイント</mark> / 永続ストレージ</td><td>중단 가능한 할인 VM에서 학습 재개(<button class="qref" data-id="218">2세트 Q18</button>). 中断 = 중단, 再開 = 재개, 復元 = 복원, 最適化器の状態 = 옵티마이저 상태</td></tr>
     <tr><td class="strong">quantization / utilization / queuing</td><td><mark>量子化</mark> / <mark>使用率</mark> / キューイング・待ち行列</td><td>추론 지연 대책(<button class="qref" data-id="34">Q34</button>). 計算精度 = 계산 정밀도, 軽量化 = 경량화, メモリ帯域 = 메모리 대역폭, 解像度 = 해상도, 表現力 = 표현력</td></tr>
