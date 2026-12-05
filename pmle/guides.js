@@ -136,14 +136,14 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-12-05",
-  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212],
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>チーム内およびチーム間の連携によるデータとモデルの管理</b>(시험 내용의 약 16%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
-    <tr><td>2세트</td><td>5</td><td>0</td><td>1</td></tr>
+    <tr><td>2세트</td><td>6</td><td>0</td><td>2</td></tr>
   </tbody></table></div>
 </section>
 
@@ -170,7 +170,7 @@ var GUIDES = [
   <h2>2.3 ML テストのトラッキングと実行 (ML 실험 추적·실행)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>프레임워크에 맞는 개발·실험 환경 선택(Experiments, Agent Platform Pipelines, Kubeflow Pipelines)<br><small>開発とテストに適した Google Cloud 環境（Gemini Enterprise Agent Platform の Experiments、Gemini Enterprise Agent Platform Pipelines、Kubeflow Pipelines など）をフレームワークに応じて選択</small></td><td>—</td><td>미출제</td></tr>
-    <tr><td>예측 AI·생성 AI 평가(모델 평가 지표, LLM-as-a-Judge)<br><small>予測 AI ソリューションと生成 AI ソリューションの評価（モデル評価指標、LLM-as-a-Judge など）</small></td><td>자유 서술 생성 결과 + 참조 답변 부족 → <mark>LLM-as-a-judge</mark>(평가 기준을 프롬프트로, 평가용 모델이 채점, Gen AI evaluation service). RAG 근거 충실성은 질문·컨텍스트·답변으로 평가. 분류 지표(F1)·토큰 수·지연은 생성 품질 아님. 예측 AI(분류): 양성이 극히 적은데 정확도가 높음 → <mark>정확도는 부적절</mark>, 정밀도·재현율·<mark>PR-AUC</mark>로 평가(Agent Platform 모델 평가가 PR-AUC·ROC-AUC·임곗값별 지표·혼동 행렬 제공). MSE는 회귀 지표</td><td><button class="qref" data-id="14">Q14</button> <button class="qref" data-id="211">2세트 Q11</button> △</td></tr>
+    <tr><td>예측 AI·생성 AI 평가(모델 평가 지표, LLM-as-a-Judge)<br><small>予測 AI ソリューションと生成 AI ソリューションの評価（モデル評価指標、LLM-as-a-Judge など）</small></td><td>자유 서술 생성 결과 + 참조 답변 부족 → <mark>LLM-as-a-judge</mark>(평가 기준을 프롬프트로, 평가용 모델이 채점, Gen AI evaluation service). RAG 근거 충실성은 질문·컨텍스트·답변으로 평가. 분류 지표(F1)·토큰 수·지연은 생성 품질 아님. 예측 AI(분류): 양성이 극히 적은데 정확도가 높음 → <mark>정확도는 부적절</mark>, 정밀도·재현율·<mark>PR-AUC</mark>로 평가(Agent Platform 모델 평가가 PR-AUC·ROC-AUC·임곗값별 지표·혼동 행렬 제공). MSE는 회귀 지표. 놓침·오탐 비용이 비대칭 → 혼동 행렬 셀마다 비용을 매겨 <mark>기대 비용 최소 임곗값</mark>(놓침이 비싸면 재현율↑ 방향). 정확도·정밀도 최대화, 0.5 고정은 오답</td><td><button class="qref" data-id="14">Q14</button> <button class="qref" data-id="211">2세트 Q11</button> △ <button class="qref" data-id="213">2세트 Q13</button> △</td></tr>
     <tr><td>모델 아티팩트·버전·리니지 추적·비교(Experiments, ML Metadata)<br><small>モデルのアーティファクト、バージョン、リネージの追跡と比較（Agent Platform の Experiments、Gemini Enterprise Agent Platform ML Metadata など）</small></td><td>실행(run)별 파라미터·지표 기록·비교·재현 → <mark>Experiments</mark>(내부적으로 ML Metadata에 리니지 저장). Cloud Logging·수동 BigQuery는 비교·리니지 없음, <b>Model Registry는 최종 모델의 버전·배포 관리</b>. 모델 → 학습 실행 → 데이터셋 추적(감사) → <mark>ML Metadata 리니지</mark>(Pipelines가 자동 기록). Audit Logs = API 호출 이력, Asset Inventory = 리소스 구성 이력. <mark>재현성</mark> = 환경 고정(버전 고정 컨테이너 이미지를 Artifact Registry에 두고 <b>다이제스트</b>로 참조, 태그는 가변) + 무작위성 고정(난수 시드·결정적 데이터 분할). 최신 자동 갱신·머신 변경·로그 보존은 재현 수단 아님</td><td><button class="qref" data-id="12">Q12</button> <button class="qref" data-id="13">Q13</button> <button class="qref" data-id="210">2세트 Q10</button></td></tr>
   </tbody></table></div>
 </section>
@@ -327,7 +327,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-05",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -404,7 +404,7 @@ var GUIDES = [
     <tr><td><mark>PR-AUC</mark></td><td>임곗값 전체에서 정밀도 vs 재현율</td><td><b>양성이 드문 불균형 데이터</b>에서 ROC-AUC보다 적합</td></tr>
     <tr><td>로그 손실</td><td>예측 확률의 정확도</td><td>확률 자체를 써야 할 때(보정)</td></tr>
   </tbody></table></div>
-  <p><b>임곗값 조정</b>: 분류 모델은 확률을 내고, 임곗값(기본 0.5)을 낮추면 재현율↑·정밀도↓, 높이면 반대. “모델은 그대로 두고 놓침을 줄이고 싶다” → <mark>임곗값을 낮춤</mark>. BigQuery ML에서 임곗값별 재현율·위양성률은 <code>ML.ROC_CURVE</code>로 확인(<button class="qref" data-id="201">2세트 Q1</button>).</p>
+  <p><b>임곗값 조정</b>: 분류 모델은 확률을 내고, 임곗값(기본 0.5)을 낮추면 재현율↑·정밀도↓, 높이면 반대. “모델은 그대로 두고 놓침을 줄이고 싶다” → <mark>임곗값을 낮춤</mark>. BigQuery ML에서 임곗값별 재현율·위양성률은 <code>ML.ROC_CURVE</code>로 확인(<button class="qref" data-id="201">2세트 Q1</button>). 오류 비용이 비대칭이면(예: 놓침이 오탐의 10배) <b>기대 비용 = FN × 10 + FP × 1</b>이 최소인 임곗값을 고름(<button class="qref" data-id="213">2세트 Q13</button>).</p>
   <h3>회귀·기타</h3>
   <div class="tbl"><table><thead><tr><th>지표</th><th>특징</th></tr></thead><tbody>
     <tr><td>MAE(평균 절대 오차)</td><td>이상치에 덜 민감, 해석 쉬움(“평균 몇 개 틀림”)</td></tr>
@@ -508,7 +508,7 @@ var GUIDES = [
     <tr><td>혼동 행렬</td><td>混同行列</td></tr>
     <tr><td>위양성 / 위음성</td><td>偽陽性 / 偽陰性(문제집은 誤検知 / 見逃し, <button class="qref" data-id="48">Q48</button>, 取りこぼし = 놓침)</td></tr>
     <tr><td>참양성률 / 위양성률</td><td>真陽性率(= 再現率) / 偽陽性率(<button class="qref" data-id="201">2세트 Q1</button>)</td></tr>
-    <tr><td>임곗값</td><td>しきい値 / 閾値</td></tr>
+    <tr><td>임곗값 / 기대 비용 / 동작점</td><td>しきい値 / 閾値, 期待コスト, 動作点(<button class="qref" data-id="213">2세트 Q13</button>)</td></tr>
     <tr><td>과적합 / 과소적합</td><td><mark>過学習</mark> / 学習不足(확인 필요)</td></tr>
     <tr><td>정규화(regularization)</td><td><mark>正則化</mark>(입력 정규화 normalization = 正規化와 구분)</td></tr>
     <tr><td>드롭아웃 / 조기 종료</td><td>ドロップアウト / 早期停止(확인 필요)</td></tr>
@@ -532,7 +532,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-05",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
