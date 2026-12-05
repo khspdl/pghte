@@ -136,14 +136,14 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-12-05",
-  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211],
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>チーム内およびチーム間の連携によるデータとモデルの管理</b>(시험 내용의 약 16%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
-    <tr><td>2세트</td><td>4</td><td>0</td><td>1</td></tr>
+    <tr><td>2세트</td><td>5</td><td>0</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -153,7 +153,7 @@ var GUIDES = [
     <tr><td>데이터 유형(표 형식·텍스트·이미지)별 정리·탐색<br><small>効率的なテスト、トレーニング、サービングのための、さまざまなデータタイプ（表形式、テキスト、画像など）の整理と探索</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>규모·복잡도에 맞는 전처리 도구 선택(BigQuery SQL, Dataflow, Apache Spark, 인메모리 Python)<br><small>規模と複雑さに応じた、適切なデータ前処理ツールの選択（BigQuery [SQL]、Dataflow、Apache Spark、インメモリ Python フレームワークなど）</small></td><td>배치·스트리밍 같은 로직 + 운영 최소 → <mark>Dataflow(Apache Beam)</mark>. 작은 데이터 = pandas, BigQuery 정형 배치 = SQL, 기존 Spark 코드 = Managed Service for Apache Spark(클러스터면 사이징·튜닝 운영이 남음)</td><td><button class="qref" data-id="8">Q8</button> △</td></tr>
     <tr><td>Agent Platform Feature Store에서 특징 생성·통합<br><small>Gemini Enterprise Agent Platform Feature Store での特徴量の作成と統合</small></td><td><mark>Feature Store</mark>: 특징량 정의 일원 관리 + 학습(BigQuery 오프라인 원천)과 온라인 서빙을 같은 정의로 → 팀 간 불일치·학습-서빙 스큐 해소. BigQuery 직접 조회는 밀리초 응답 아님, Memorystore는 메타데이터·버전 관리 없음. 계속 갱신되는 특징으로 <b>학습 데이터</b> 생성 → 라벨 타임스탬프 시점의 값만 결합 = <mark>포인트 인 타임 조회</mark>(오프라인 서빙, BigQuery). 최신값 일률 결합·전체 기간 평균은 미래 정보 누수</td><td><button class="qref" data-id="9">Q9</button> <button class="qref" data-id="208">2세트 Q8</button></td></tr>
-    <tr><td>데이터 프라이버시·기밀 정보(PII) 취급<br><small>データ プライバシーの確保と機密情報（個人を特定できる情報 [PII] など）の取り扱い</small></td><td>Sensitive Data Protection 비식별화. 숨기되 <b>같은 사람끼리 결합</b> 필요 → <mark>결정적 토큰화(가명화)</mark>·암호 해시(재식별도 필요하면 결정적 암호화·FPE + Cloud KMS). 마스킹·열 삭제는 결합 키까지 없앰</td><td><button class="qref" data-id="10">Q10</button> ✕</td></tr>
+    <tr><td>데이터 프라이버시·기밀 정보(PII) 취급<br><small>データ プライバシーの確保と機密情報（個人を特定できる情報 [PII] など）の取り扱い</small></td><td>Sensitive Data Protection 비식별화. 숨기되 <b>같은 사람끼리 결합</b> 필요 → <mark>결정적 토큰화(가명화)</mark>·암호 해시(재식별도 필요하면 결정적 암호화·FPE + Cloud KMS). 마스킹·열 삭제는 결합 키까지 없앰. BigQuery에서 기밀 열 빼고 참조 + 복제 금지 → <mark>승인된 뷰</mark>(필요한 열만, 뷰에만 권한). 열별 권한은 정책 태그, 행은 행 액세스 정책, 값 가림은 동적 데이터 마스킹. 복사본·공지만·수동 추출은 오답</td><td><button class="qref" data-id="10">Q10</button> ✕ <button class="qref" data-id="212">2세트 Q12</button></td></tr>
   </tbody></table></div>
 </section>
 
@@ -532,7 +532,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-05",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -618,6 +618,7 @@ var GUIDES = [
     <tr><td class="strong">Managed Service for Apache Spark</td><td>Dataproc</td><td>가이드 2.1은 “Apache Spark”로만 표기. 문제집은 “Managed Service for Apache Spark（旧 Dataproc）”(<button class="qref" data-id="8">Q8</button>)</td></tr>
     <tr><td class="strong">Embeddings API / Vector Search / RAG Engine</td><td>Vertex AI Embeddings / Vertex AI Vector Search / Vertex AI RAG Engine</td><td>가이드에 직접 이름은 없음. 생성 AI 앱 문제에 나올 수 있음</td></tr>
     <tr><td class="strong">AI.GENERATE_EMBEDDING</td><td>ML.GENERATE_EMBEDDING</td><td>BigQuery ML 임베딩 함수(새 쿼리는 AI.GENERATE_EMBEDDING 권장, 문제집은 옛 이름). VECTOR_SEARCH, ベクトル インデックス, 近似最近傍, 総当たり(공식 ブルート フォース), 埋め込み(공식 エンベディング), セマンティック検索(<button class="qref" data-id="202">2세트 Q2</button>)</td></tr>
+    <tr><td class="strong">authorized view / policy tag</td><td><mark>承認済みビュー</mark> / ポリシータグ</td><td>BigQuery 열·범위 제한(<button class="qref" data-id="212">2세트 Q12</button>). 機密列 = 기밀 열, 複製 = 복제, 閲覧者ロール = 뷰어 역할, 周知 = 공지, 二重管理 = 이중 관리</td></tr>
     <tr><td class="strong">Sensitive Data Protection</td><td>Cloud DLP</td><td>PII 처리(2.1)</td></tr>
     <tr><td class="strong">Gemini</td><td>PaLM 2 / PaLM API</td><td>보기에 PaLM이 보이면 옛 문제</td></tr>
     <tr><td class="strong">Looker Studio</td><td>Data Studio / Google データポータル</td><td>대시보드</td></tr>
