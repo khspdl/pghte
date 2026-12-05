@@ -136,14 +136,14 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-12-05",
-  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210],
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>チーム内およびチーム間の連携によるデータとモデルの管理</b>(시험 내용의 약 16%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
-    <tr><td>2세트</td><td>3</td><td>0</td><td>0</td></tr>
+    <tr><td>2세트</td><td>4</td><td>0</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -170,7 +170,7 @@ var GUIDES = [
   <h2>2.3 ML テストのトラッキングと実行 (ML 실험 추적·실행)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>프레임워크에 맞는 개발·실험 환경 선택(Experiments, Agent Platform Pipelines, Kubeflow Pipelines)<br><small>開発とテストに適した Google Cloud 環境（Gemini Enterprise Agent Platform の Experiments、Gemini Enterprise Agent Platform Pipelines、Kubeflow Pipelines など）をフレームワークに応じて選択</small></td><td>—</td><td>미출제</td></tr>
-    <tr><td>예측 AI·생성 AI 평가(모델 평가 지표, LLM-as-a-Judge)<br><small>予測 AI ソリューションと生成 AI ソリューションの評価（モデル評価指標、LLM-as-a-Judge など）</small></td><td>자유 서술 생성 결과 + 참조 답변 부족 → <mark>LLM-as-a-judge</mark>(평가 기준을 프롬프트로, 평가용 모델이 채점, Gen AI evaluation service). RAG 근거 충실성은 질문·컨텍스트·답변으로 평가. 분류 지표(F1)·토큰 수·지연은 생성 품질 아님</td><td><button class="qref" data-id="14">Q14</button></td></tr>
+    <tr><td>예측 AI·생성 AI 평가(모델 평가 지표, LLM-as-a-Judge)<br><small>予測 AI ソリューションと生成 AI ソリューションの評価（モデル評価指標、LLM-as-a-Judge など）</small></td><td>자유 서술 생성 결과 + 참조 답변 부족 → <mark>LLM-as-a-judge</mark>(평가 기준을 프롬프트로, 평가용 모델이 채점, Gen AI evaluation service). RAG 근거 충실성은 질문·컨텍스트·답변으로 평가. 분류 지표(F1)·토큰 수·지연은 생성 품질 아님. 예측 AI(분류): 양성이 극히 적은데 정확도가 높음 → <mark>정확도는 부적절</mark>, 정밀도·재현율·<mark>PR-AUC</mark>로 평가(Agent Platform 모델 평가가 PR-AUC·ROC-AUC·임곗값별 지표·혼동 행렬 제공). MSE는 회귀 지표</td><td><button class="qref" data-id="14">Q14</button> <button class="qref" data-id="211">2세트 Q11</button> △</td></tr>
     <tr><td>모델 아티팩트·버전·리니지 추적·비교(Experiments, ML Metadata)<br><small>モデルのアーティファクト、バージョン、リネージの追跡と比較（Agent Platform の Experiments、Gemini Enterprise Agent Platform ML Metadata など）</small></td><td>실행(run)별 파라미터·지표 기록·비교·재현 → <mark>Experiments</mark>(내부적으로 ML Metadata에 리니지 저장). Cloud Logging·수동 BigQuery는 비교·리니지 없음, <b>Model Registry는 최종 모델의 버전·배포 관리</b>. 모델 → 학습 실행 → 데이터셋 추적(감사) → <mark>ML Metadata 리니지</mark>(Pipelines가 자동 기록). Audit Logs = API 호출 이력, Asset Inventory = 리소스 구성 이력. <mark>재현성</mark> = 환경 고정(버전 고정 컨테이너 이미지를 Artifact Registry에 두고 <b>다이제스트</b>로 참조, 태그는 가변) + 무작위성 고정(난수 시드·결정적 데이터 분할). 최신 자동 갱신·머신 변경·로그 보존은 재현 수단 아님</td><td><button class="qref" data-id="12">Q12</button> <button class="qref" data-id="13">Q13</button> <button class="qref" data-id="210">2세트 Q10</button></td></tr>
   </tbody></table></div>
 </section>
@@ -327,7 +327,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-05",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -399,7 +399,7 @@ var GUIDES = [
     <tr><td><mark>정밀도</mark>(precision)</td><td>TP / (TP + FP) = 양성이라 한 것 중 진짜 비율</td><td><b>오탐 비용이 클 때</b>: 스팸 필터(정상 메일을 버리면 곤란), 고가의 후속 조치</td></tr>
     <tr><td><mark>재현율</mark>(recall)</td><td>TP / (TP + FN) = 진짜 양성 중 잡은 비율</td><td><b>놓침 비용이 클 때</b>: 암 진단, 사기 탐지, 불량품 검사</td></tr>
     <tr><td>F1 점수</td><td>정밀도·재현율의 조화 평균</td><td>둘 다 균형 있게, 불균형 데이터</td></tr>
-    <tr><td>정확도(accuracy)</td><td>(TP + TN) / 전체</td><td>클래스가 균형일 때만. <b>불균형이면 오해 유발</b>(99% 음성이면 전부 음성 예측만으로 99%)</td></tr>
+    <tr><td>정확도(accuracy)</td><td>(TP + TN) / 전체</td><td>클래스가 균형일 때만. <b>불균형이면 오해 유발</b>(99% 음성이면 전부 음성 예측만으로 99%, <button class="qref" data-id="211">2세트 Q11</button>)</td></tr>
     <tr><td>ROC-AUC</td><td>임곗값 전체에서 TPR vs FPR</td><td>균형 데이터에서 모델 전체 비교</td></tr>
     <tr><td><mark>PR-AUC</mark></td><td>임곗값 전체에서 정밀도 vs 재현율</td><td><b>양성이 드문 불균형 데이터</b>에서 ROC-AUC보다 적합</td></tr>
     <tr><td>로그 손실</td><td>예측 확률의 정확도</td><td>확률 자체를 써야 할 때(보정)</td></tr>
@@ -420,7 +420,7 @@ var GUIDES = [
   <h2>5. 불균형 데이터</h2>
   <p>양성이 극히 적은 데이터(사기 0.1% 등)에서는 모델이 “전부 음성”만 예측해도 정확도가 높아 보입니다.</p>
   <div class="tbl"><table><thead><tr><th>대책</th><th>내용</th><th>주의</th></tr></thead><tbody>
-    <tr><td>지표 변경</td><td>정확도 대신 <mark>PR-AUC·재현율·F1</mark></td><td>첫 번째로 할 일</td></tr>
+    <tr><td>지표 변경</td><td>정확도 대신 <mark>PR-AUC·재현율·F1</mark></td><td>첫 번째로 할 일(<button class="qref" data-id="211">2세트 Q11</button>). AutoML 표 형식은 최적화 목표를 PR-AUC 최대화로</td></tr>
     <tr><td><mark>클래스 가중치</mark></td><td>소수 클래스 오류에 큰 벌점(BigQuery ML <code>AUTO_CLASS_WEIGHTS=TRUE</code>)</td><td>데이터를 바꾸지 않아 간단</td></tr>
     <tr><td>다운샘플링 + 가중치 보정</td><td>다수 클래스를 줄이고, 줄인 만큼 가중치를 키움</td><td>학습 시간 단축</td></tr>
     <tr><td>업샘플링·SMOTE</td><td>소수 클래스를 복제·합성</td><td>과적합 위험, <b>학습 데이터에만</b> 적용(검증·테스트는 원래 분포)</td></tr>
@@ -503,7 +503,8 @@ var GUIDES = [
   <h2>12. 일본어 표기</h2>
   <div class="tbl"><table><thead><tr><th>한국어 / 영어</th><th>일본어</th></tr></thead><tbody>
     <tr><td>정밀도 / 재현율 / F1</td><td><mark>適合率</mark> / <mark>再現率</mark> / F1 スコア</td></tr>
-    <tr><td>정확도(accuracy)</td><td>正解率(문서에 따라 精度, 확인 필요)</td></tr>
+    <tr><td>정확도(accuracy)</td><td>正解率(문제집 표기, <button class="qref" data-id="211">2세트 Q11</button>. 문서에 따라 精度)</td></tr>
+    <tr><td>PR-AUC / ROC-AUC</td><td>PR 曲線下の面積 / ROC 曲線下の面積</td></tr>
     <tr><td>혼동 행렬</td><td>混同行列</td></tr>
     <tr><td>위양성 / 위음성</td><td>偽陽性 / 偽陰性(문제집은 誤検知 / 見逃し, <button class="qref" data-id="48">Q48</button>, 取りこぼし = 놓침)</td></tr>
     <tr><td>참양성률 / 위양성률</td><td>真陽性率(= 再現率) / 偽陽性率(<button class="qref" data-id="201">2세트 Q1</button>)</td></tr>
@@ -515,7 +516,7 @@ var GUIDES = [
     <tr><td>시점 조회 / 시점 정합</td><td>ポイントインタイム ルックアップ / 時点整合(<button class="qref" data-id="208">2세트 Q8</button>)</td></tr>
     <tr><td>시계열 분할 / 무작위 분할</td><td>時系列分割(Chronological split) / ランダム分割(<button class="qref" data-id="206">2세트 Q6</button>)</td></tr>
     <tr><td>교차 검증</td><td>交差検証</td></tr>
-    <tr><td>불균형 데이터 / 클래스 가중치</td><td>不均衡データ / クラスの重み(확인 필요)</td></tr>
+    <tr><td>불균형 데이터 / 클래스 가중치</td><td>不均衡データ / クラス重み(문제집 표기, <button class="qref" data-id="211">2세트 Q11</button>) / リサンプリング</td></tr>
     <tr><td>원-핫 인코딩 / 임베딩</td><td>ワンホット エンコーディング / エンベディング(문제집은 埋め込み)</td></tr>
     <tr><td>교차 특징 / 버킷화</td><td>特徴クロス / バケット化(확인 필요)</td></tr>
     <tr><td>학습률 / 기울기 소실</td><td>学習率 / 勾配消失</td></tr>
@@ -531,7 +532,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-05",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
