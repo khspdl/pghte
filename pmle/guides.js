@@ -180,21 +180,21 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-05",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218],
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>プロトタイプの ML モデルへのスケーリング</b>(시험 내용의 약 21%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
-    <tr><td>2세트</td><td>3</td><td>0</td><td>2</td></tr>
+    <tr><td>2세트</td><td>4</td><td>0</td><td>2</td></tr>
   </tbody></table></div>
 </section>
 
 <section>
   <h2>3.1 費用、複雑さ、レイテンシ、スケーラビリティを考慮し、タスクに応じたモデルの構築 (비용·복잡도·지연·확장성을 고려한 모델 구축)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>모델 유형 선택(ARIMA, DNN, LLM)<br><small>モデルタイプの選択（ARIMA、DNN、LLM など）</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>모델 유형 선택(ARIMA, DNN, LLM)<br><small>モデルタイプの選択（ARIMA、DNN、LLM など）</small></td><td>라벨 데이터가 적고(클래스당 수백 장) 처음부터 학습하면 과적합 → <mark>전이 학습</mark>(사전 학습 모델의 하위 층 재사용 + 상위 층만 재학습) + 데이터 증강. 모델 확대·학습률 증가·검증 데이터 축소는 오답</td><td><button class="qref" data-id="219">2세트 Q19</button></td></tr>
     <tr><td>제품 선택(AutoML, BigQuery ML, Agent Platform Pipelines)<br><small>プロダクトの選択（Agent Platform AutoML、BigQuery ML、Agent Platform Pipelines など）</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>배포 전략 선택<br><small>デプロイ戦略の選択</small></td><td>정시 1회·실시간 불필요 → <mark>배치 추론</mark>(예약 실행, 결과는 테이블). 데이터가 BigQuery면 <mark>BigQuery ML + ML.PREDICT 예약 쿼리</mark>. 즉시 응답 → 온라인 엔드포인트. 엣지는 현장 오프라인·초저지연일 때만(매장 수가 많다는 이유로 엣지 X)</td><td><button class="qref" data-id="24">Q24</button> ✕</td></tr>
     <tr><td>해석 가능성 요건이 있는 모델 기법<br><small>解釈可能性要件のあるモデル手法</small></td><td>표 데이터 + 개별 예측 설명 필수(규제) → <mark>트리 계열(GBDT) + 특징량 기여도</mark>(로컬 설명). Agent Platform은 Explainable AI, BigQuery ML은 ML.EXPLAIN_PREDICT. “정확도 최대화”만인 DNN·앙상블은 함정, 클러스터링은 스코어링 아님</td><td><button class="qref" data-id="16">Q16</button></td></tr>
@@ -328,7 +328,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-05",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -464,7 +464,7 @@ var GUIDES = [
     <tr><td>가속기</td><td>CPU / GPU / TPU</td><td>행렬 연산 중심·큰 배치·커스텀 연산 없음 → TPU(<button class="qref" data-id="19">Q19</button>)</td></tr>
     <tr><td>추론 경량화</td><td><mark>양자화</mark> / 지식 증류 / 가지치기</td><td>정확도 손실 최소로 지연 단축 → 양자화(<button class="qref" data-id="34">Q34</button>). 증류 = 큰 모델을 흉내 내는 작은 모델, 가지치기 = 작은 가중치 제거</td></tr>
     <tr><td>Spot VM 학습</td><td>체크포인트 저장·재개</td><td>중단 가능한 할인 VM이면 가중치 + 옵티마이저 상태를 GCS에 정기 저장(<button class="qref" data-id="218">2세트 Q18</button>)</td></tr>
-    <tr><td>전이 학습</td><td>사전 학습 모델 + 마지막 층만 재학습(미세 조정)</td><td>라벨 데이터가 적을 때 가장 먼저 검토</td></tr>
+    <tr><td>전이 학습</td><td>사전 학습 모델 + 마지막 층만 재학습(미세 조정)</td><td>라벨 데이터가 적을 때 가장 먼저 검토(+ 데이터 증강, <button class="qref" data-id="219">2세트 Q19</button>)</td></tr>
   </tbody></table></div>
 </section>
 
@@ -525,7 +525,7 @@ var GUIDES = [
     <tr><td>교차 특징 / 버킷화</td><td>特徴クロス / バケット化(확인 필요)</td></tr>
     <tr><td>학습률 / 기울기 소실</td><td>学習率 / 勾配消失</td></tr>
     <tr><td>하이퍼파라미터 조정</td><td>ハイパーパラメータ調整(Agent Platform 문서 표기)</td></tr>
-    <tr><td>전이 학습 / 미세 조정</td><td>転移学習 / ファインチューニング(チューニング)</td></tr>
+    <tr><td>전이 학습 / 미세 조정</td><td>転移学習 / ファインチューニング(チューニング). 事前学習 = 사전 학습, ゼロから = 처음부터(<button class="qref" data-id="219">2세트 Q19</button>)</td></tr>
     <tr><td>양자화 / 지식 증류</td><td>量子化(<button class="qref" data-id="34">Q34</button>) / 知識蒸留(확인 필요)</td></tr>
     <tr><td>환각</td><td>ハルシネーション</td></tr>
   </tbody></table></div>
@@ -536,7 +536,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-05",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
