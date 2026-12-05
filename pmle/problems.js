@@ -3519,5 +3519,60 @@ var PROBLEMS = [
   ],
   oneLine: "놓침과 오탐의 비용이 다르면 혼동 행렬의 각 칸에 비용을 매겨 기대 비용이 최소인 임곗값을 고른다(놓침이 비싸면 재현율을 높이는 쪽).",
   tip: "임곗값 3연타: 2세트 Q1(임곗값별 TPR·FPR을 보는 함수 = ML.ROC_CURVE), Q11(불균형이면 정확도 대신 정밀도·재현율·PR-AUC), Q13(비용이 비대칭이면 기대 비용 최소 임곗값). 단일 지표 최대화 선택지(정확도 최대, 정밀도 최대, F1 최대)는 비용 비율이 주어진 문제에서는 대개 오답입니다. ML 기초 4장 참고."
+},
+{
+  id: 214,
+  title: "상품 이미지 수백만 건 리사이즈·정규화 → TFRecord 변환, 매일·실행 시간 짧게 → Dataflow 파이프라인으로 병렬 처리",
+  added: "2026-12-05",
+  tags: ["Dataflow", "Apache Beam", "이미지 전처리", "TFRecord", "병렬 처리", "전처리 도구 선택"],
+  mine: "D",
+  correct: "D",
+  section: "2.1",
+  freq: "high",
+  freqNote: "시험 가이드 2.1 “規模と複雑さに応じた、適切なデータ前処理ツールの選択（BigQuery [SQL]、Dataflow、Apache Spark、インメモリ Python…）”에 그대로 해당합니다. <b>“대량 비정형 파일의 독립 변환 = Dataflow”</b>는 Q8과 함께 전처리 도구 선택의 기본입니다.",
+  question: {
+    en: "ML チームが、数百万件の商品画像に対してリサイズと正規化を行い、TFRecord 形式に変換します。処理は日次で、実行時間は短く抑えたいです。前処理の実行基盤として最も適したものはどれですか。",
+    ko: "ML 팀이 수백만 건의 상품 이미지에 대해 리사이즈와 정규화를 하고, TFRecord 형식으로 변환합니다. 처리는 매일이며, 실행 시간은 짧게 억제하고 싶습니다. 전처리 실행 기반으로 가장 적합한 것은 무엇입니까?"
+  },
+  options: {
+    A: { en: "BigQuery の SQL クエリで画像を処理する", ko: "BigQuery의 SQL 쿼리로 이미지를 처리한다" },
+    B: { en: "ノートブックの単一プロセスでループ処理する", ko: "노트북의 단일 프로세스로 루프 처리한다" },
+    C: { en: "Cloud SQL に画像を格納してストアド プロシージャで処理する", ko: "Cloud SQL에 이미지를 저장하고 저장 프로시저로 처리한다" },
+    D: { en: "Dataflow のパイプラインで並列に画像を処理して書き出す", ko: "Dataflow 파이프라인으로 병렬로 이미지를 처리해 출력한다" }
+  },
+  explanation: {
+    A: { en: "BigQuery は構造化データの分析に最適化されており、画像のデコードやリサイズといった処理を行う基盤ではありません。", ko: "BigQuery는 구조화 데이터 분석에 최적화되어 있으며, 이미지 디코딩이나 리사이즈 같은 처리를 하는 기반이 아닙니다." },
+    B: { en: "単一マシンでの逐次処理となり、数百万件を短時間で処理するという要件を満たせません。", ko: "단일 머신에서의 순차 처리가 되어, 수백만 건을 짧은 시간에 처리한다는 요건을 충족할 수 없습니다." },
+    C: { en: "リレーショナル データベースは画像の一括変換処理に適した基盤ではなく、規模の面でも無理があります。", ko: "관계형 데이터베이스는 이미지 일괄 변환 처리에 적합한 기반이 아니며, 규모 면에서도 무리가 있습니다." },
+    D: { en: "正解です。多数のファイルに対する独立した変換処理は水平にスケールでき、Dataflow の自動スケーリングで実行時間を短縮できます。", ko: "정답입니다. 다수의 파일에 대한 독립적인 변환 처리는 수평으로 확장할 수 있고, Dataflow의 자동 스케일링으로 실행 시간을 단축할 수 있습니다." }
+  },
+  explanationAll: {
+    en: "多数の画像ファイルに対する独立した変換は典型的な並列処理であり、Dataflow のようにワーカーを自動でスケールさせる分散データ処理基盤が適します。読み込みから変換、TFRecord への書き出しまでを 1 つのパイプラインとして記述でき、日次実行のスケジュールにも組み込めます。BigQuery や Cloud SQL は画像処理の基盤ではなく、単一プロセスのループは規模に耐えません。",
+    ko: "다수의 이미지 파일에 대한 독립적인 변환은 전형적인 병렬 처리로, Dataflow처럼 워커를 자동으로 확장하는 분산 데이터 처리 기반이 적합합니다. 읽기부터 변환, TFRecord로의 출력까지를 하나의 파이프라인으로 작성할 수 있고, 일일 실행 스케줄에도 넣을 수 있습니다. BigQuery나 Cloud SQL은 이미지 처리 기반이 아니며, 단일 프로세스 루프는 규모를 견디지 못합니다."
+  },
+  refs: [],
+  keywords: [
+    ["数百万件の商品画像・リサイズと正規化", "대량 <mark>비정형</mark> 파일의 독립 변환", "A·C 제외"],
+    ["実行時間は短く抑えたい", "<mark>병렬·자동 스케일링</mark> 필요", "B 제외(단일 프로세스)"],
+    ["TFRecord 形式に変換", "Beam의 WriteToTFRecord로 한 파이프라인에", "D"],
+    ["Dataflow のパイプラインで並列に", "워커 자동 확장 분산 처리", "D가 정답"]
+  ],
+  keywordNote: "일본어 표기: TFRecord = 영어 그대로, リサイズ = resize, 正規化 = normalization(정규화), 並列 = 병렬, 水平にスケール = 수평 확장(scale out), 自動スケーリング = autoscaling, 逐次処理 = 순차 처리, ストアド プロシージャ = stored procedure, デコード = decode, 書き出す = 출력(write).",
+  whyWrong: "",
+  whyRight: "<p>조건: <mark>수백만 건 이미지</mark> + <mark>파일마다 독립적인 변환</mark>(리사이즈·정규화) + <mark>실행 시간 짧게</mark> → 워커를 자동으로 늘려 병렬 처리하는 <b>Dataflow(Apache Beam)</b>.</p>\n<pre><code>(p | beam.io.MatchFiles('gs://bucket/images/*.jpg')    # 파일 목록\n   | beam.io.ReadMatches()\n   | beam.Map(decode_resize_normalize)                  # 이미지마다 독립 변환 → 병렬\n   | beam.Map(to_tf_example)\n   | beam.io.WriteToTFRecord('gs://bucket/tfrecords/train', num_shards=256))</code></pre>\n<div class=\"tbl\"><table><thead><tr><th>전처리 도구(2.1)</th><th>맞는 데이터·작업</th></tr></thead><tbody>\n<tr><td>BigQuery SQL</td><td>정형 데이터의 집계·조인·특징 생성</td></tr>\n<tr><td><mark>Dataflow(Beam)</mark></td><td>대량 파일·비정형(이미지·텍스트) 병렬 변환, 배치·스트리밍 통합(Q8)</td></tr>\n<tr><td>Managed Service for Apache Spark</td><td>기존 Spark 코드·라이브러리 재사용</td></tr>\n<tr><td>인메모리 Python(pandas)</td><td>한 대 메모리에 들어가는 소규모·탐색</td></tr>\n</tbody></table></div>\n<p><b>TFRecord</b> = TensorFlow용 직렬화 레코드 파일. 작은 이미지 수백만 개를 그대로 읽는 것보다 큰 샤드 파일 수백 개로 묶어 두면 학습 시 <code>tf.data</code>가 순차·병렬로 빠르게 읽습니다(1세트 Q17 입력 파이프라인과 연결).</p>",
+  others: {
+    A: "BigQuery는 정형 데이터 분석용이라 이미지 디코딩·리사이즈를 하는 기반이 아닙니다.",
+    B: "노트북 단일 프로세스 루프는 한 대에서 순차 처리라 수백만 건을 짧은 시간에 못 끝냅니다(인메모리 Python은 소규모용).",
+    C: "Cloud SQL(관계형 DB)에 이미지를 넣고 저장 프로시저로 변환하는 건 용도도 규모도 맞지 않습니다."
+  },
+  rules: [
+    ["대량 이미지·텍스트 파일 병렬 변환", "Dataflow(Beam)"],
+    ["정형 데이터 집계·특징 생성", "BigQuery SQL"],
+    ["기존 Spark 코드 재사용(Q8)", "Managed Service for Apache Spark"],
+    ["메모리에 들어가는 소규모 탐색", "노트북 pandas"],
+    ["학습 입력용 대량 작은 파일", "TFRecord 샤드로 묶어 tf.data로 읽기(Q17)"]
+  ],
+  oneLine: "수백만 개 이미지처럼 파일마다 독립적인 대량 변환은 Dataflow 파이프라인으로 병렬 처리하고 TFRecord로 출력한다.",
+  tip: "전처리 도구 선택 축: <b>데이터 형태</b>(정형 → BigQuery, 비정형 파일 → Dataflow) × <b>규모</b>(소규모 → pandas, 대규모 → 분산) × <b>기존 코드</b>(Spark → Managed Spark, Beam → Dataflow). 같은 Beam 코드를 학습 전처리와 서빙 전처리에 공유하는 것이 TFX Transform(1세트 Q38)입니다."
 }
 ];
