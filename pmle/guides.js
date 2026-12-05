@@ -136,14 +136,14 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-12-05",
-  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214],
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>チーム内およびチーム間の連携によるデータとモデルの管理</b>(시험 내용의 약 16%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
-    <tr><td>2세트</td><td>7</td><td>0</td><td>2</td></tr>
+    <tr><td>2세트</td><td>8</td><td>0</td><td>2</td></tr>
   </tbody></table></div>
 </section>
 
@@ -171,7 +171,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>프레임워크에 맞는 개발·실험 환경 선택(Experiments, Agent Platform Pipelines, Kubeflow Pipelines)<br><small>開発とテストに適した Google Cloud 環境（Gemini Enterprise Agent Platform の Experiments、Gemini Enterprise Agent Platform Pipelines、Kubeflow Pipelines など）をフレームワークに応じて選択</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>예측 AI·생성 AI 평가(모델 평가 지표, LLM-as-a-Judge)<br><small>予測 AI ソリューションと生成 AI ソリューションの評価（モデル評価指標、LLM-as-a-Judge など）</small></td><td>자유 서술 생성 결과 + 참조 답변 부족 → <mark>LLM-as-a-judge</mark>(평가 기준을 프롬프트로, 평가용 모델이 채점, Gen AI evaluation service). RAG 근거 충실성은 질문·컨텍스트·답변으로 평가. 분류 지표(F1)·토큰 수·지연은 생성 품질 아님. 예측 AI(분류): 양성이 극히 적은데 정확도가 높음 → <mark>정확도는 부적절</mark>, 정밀도·재현율·<mark>PR-AUC</mark>로 평가(Agent Platform 모델 평가가 PR-AUC·ROC-AUC·임곗값별 지표·혼동 행렬 제공). MSE는 회귀 지표. 놓침·오탐 비용이 비대칭 → 혼동 행렬 셀마다 비용을 매겨 <mark>기대 비용 최소 임곗값</mark>(놓침이 비싸면 재현율↑ 방향). 정확도·정밀도 최대화, 0.5 고정은 오답</td><td><button class="qref" data-id="14">Q14</button> <button class="qref" data-id="211">2세트 Q11</button> △ <button class="qref" data-id="213">2세트 Q13</button> △</td></tr>
-    <tr><td>모델 아티팩트·버전·리니지 추적·비교(Experiments, ML Metadata)<br><small>モデルのアーティファクト、バージョン、リネージの追跡と比較（Agent Platform の Experiments、Gemini Enterprise Agent Platform ML Metadata など）</small></td><td>실행(run)별 파라미터·지표 기록·비교·재현 → <mark>Experiments</mark>(내부적으로 ML Metadata에 리니지 저장). Cloud Logging·수동 BigQuery는 비교·리니지 없음, <b>Model Registry는 최종 모델의 버전·배포 관리</b>. 모델 → 학습 실행 → 데이터셋 추적(감사) → <mark>ML Metadata 리니지</mark>(Pipelines가 자동 기록). Audit Logs = API 호출 이력, Asset Inventory = 리소스 구성 이력. <mark>재현성</mark> = 환경 고정(버전 고정 컨테이너 이미지를 Artifact Registry에 두고 <b>다이제스트</b>로 참조, 태그는 가변) + 무작위성 고정(난수 시드·결정적 데이터 분할). 최신 자동 갱신·머신 변경·로그 보존은 재현 수단 아님</td><td><button class="qref" data-id="12">Q12</button> <button class="qref" data-id="13">Q13</button> <button class="qref" data-id="210">2세트 Q10</button></td></tr>
+    <tr><td>모델 아티팩트·버전·리니지 추적·비교(Experiments, ML Metadata)<br><small>モデルのアーティファクト、バージョン、リネージの追跡と比較（Agent Platform の Experiments、Gemini Enterprise Agent Platform ML Metadata など）</small></td><td>실행(run)별 파라미터·지표 기록·비교·재현 → <mark>Experiments</mark>(내부적으로 ML Metadata에 리니지 저장). Cloud Logging·수동 BigQuery는 비교·리니지 없음, <b>Model Registry는 최종 모델의 버전·배포 관리</b>. 모델 → 학습 실행 → 데이터셋 추적(감사) → <mark>ML Metadata 리니지</mark>(Pipelines가 자동 기록). Audit Logs = API 호출 이력, Asset Inventory = 리소스 구성 이력. <mark>재현성</mark> = 환경 고정(버전 고정 컨테이너 이미지를 Artifact Registry에 두고 <b>다이제스트</b>로 참조, 태그는 가변) + 무작위성 고정(난수 시드·결정적 데이터 분할). 최신 자동 갱신·머신 변경·로그 보존은 재현 수단 아님. 공유 데이터가 몰래 갱신되는 사고 → <mark>데이터 버전 고정</mark>(GCS 객체 버전 관리, BigQuery 테이블 스냅샷) + <mark>실행별 참조 버전 기록</mark>(Experiments·ML Metadata). 채팅 연락·권한 축소·팀별 복사는 오답</td><td><button class="qref" data-id="12">Q12</button> <button class="qref" data-id="13">Q13</button> <button class="qref" data-id="210">2세트 Q10</button> <button class="qref" data-id="215">2세트 Q15</button></td></tr>
   </tbody></table></div>
 </section>
 `
@@ -532,7 +532,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-05",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -608,7 +608,7 @@ var GUIDES = [
     <tr><td class="strong">Agent Platform AutoML</td><td>Vertex AI AutoML</td><td>1.1, 3.1, 3.2</td></tr>
     <tr><td class="strong">Agent Platform Workbench</td><td>Vertex AI Workbench</td><td>2.2. Colab Enterprise는 이름 그대로. アイドル シャットダウン = 유휴 종료, 停止忘れ = 정지를 잊음, 無操作 = 무조작, 予算アラート = 예산 알림(<button class="qref" data-id="209">2세트 Q9</button>)</td></tr>
     <tr><td class="strong">Agent Platform Pipelines</td><td>Vertex AI Pipelines</td><td>2.3, 3.1, 5.1. Kubeflow Pipelines(KFP)·TFX 파이프라인을 서버리스로 실행(<button class="qref" data-id="36">Q36</button>). KFP SDK = 영어 그대로, オーケストレーター = 오케스트레이터, 可観測性 = 관측 가능성, 再実行性 = 재실행성. 実行キャッシュ = 실행 캐시(<button class="qref" data-id="41">Q41</button>), 試行錯誤 = 시행착오, 引数 = 인수, 環境変数 = 환경 변수</td></tr>
-    <tr><td class="strong">Experiments / ML Metadata</td><td>Vertex AI Experiments / Vertex ML Metadata</td><td>2.3. 문제집 표기는 “Experiments on Agent Platform（旧 Vertex AI Experiments）”(<button class="qref" data-id="12">Q12</button>). 再現性 = 재현성, 乱数シード = 난수 시드, ダイジェスト = 다이제스트(sha256), 非決定性 = 비결정성, ばらつき = 편차(<button class="qref" data-id="210">2세트 Q10</button>)</td></tr>
+    <tr><td class="strong">Experiments / ML Metadata</td><td>Vertex AI Experiments / Vertex ML Metadata</td><td>2.3. 문제집 표기는 “Experiments on Agent Platform（旧 Vertex AI Experiments）”(<button class="qref" data-id="12">Q12</button>). 再現性 = 재현성, 乱数シード = 난수 시드, ダイジェスト = 다이제스트(sha256), 非決定性 = 비결정성, ばらつき = 편차(<button class="qref" data-id="210">2세트 Q10</button>). テーブル スナップショット = 테이블 스냅샷, オブジェクトのバージョニング = 객체 버전 관리, 系譜 = 계보, 比較可能性 = 비교 가능성(<button class="qref" data-id="215">2세트 Q15</button>)</td></tr>
     <tr><td class="strong">Agent Platform Feature Store</td><td>Vertex AI Feature Store</td><td>2.1, 4.2. 새 구조는 BigQuery가 오프라인 스토어(PDE 노트 참고)</td></tr>
     <tr><td class="strong">Model Registry</td><td>Vertex AI Model Registry</td><td>4.1. 별칭 = エイリアス, バージョン管理(<button class="qref" data-id="32">Q32</button>)</td></tr>
     <tr><td class="strong">Model Monitoring</td><td>Vertex AI Model Monitoring</td><td>6.2. 문제집 “Model Monitoring on Agent Platform（旧 Vertex AI Model Monitoring）”(<button class="qref" data-id="45">Q45</button>). 乖離 = 괴리, スキュー検知 = 스큐 감지, 統計的な距離 = 통계적 거리, アラート ポリシー = 알림 정책</td></tr>
