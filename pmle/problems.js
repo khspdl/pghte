@@ -4070,5 +4070,60 @@ var PROBLEMS = [
   ],
   oneLine: "GPU 사용률이 낮고 데이터 읽기를 기다린다면 입력 병목이므로, 데이터를 여러 샤드로 나눠 병렬로 읽고 프리페치로 다음 배치를 GPU 계산과 겹쳐 준비한다.",
   tip: "먼저 <b>병목이 어디인가</b>: 사용률 낮음 → 입력(데이터 공급), 사용률 높음 → 계산. tf.data 3종 세트: <code>interleave</code>(여러 파일 병렬 읽기) + <code>map(num_parallel_calls)</code>(전처리 병렬) + <code>prefetch</code>(계산과 겹치기), 값은 <code>tf.data.AUTOTUNE</code>. 2세트 Q14에서 TFRecord를 샤드로 출력한 이유가 바로 이것입니다."
+},
+{
+  id: 224,
+  title: "기존 scikit-learn 학습 스크립트(Python 패키지)를 코드 변경 최소로 관리형 환경에서 확장 → Agent Platform 커스텀 트레이닝 + 사전 빌드 컨테이너",
+  added: "2026-12-05",
+  tags: ["커스텀 트레이닝", "사전 빌드 컨테이너", "scikit-learn", "Python 패키지", "관리형 학습"],
+  mine: "D",
+  correct: "D",
+  section: "3.2",
+  freq: "high",
+  freqNote: "시험 가이드 3.2 “さまざまな SDK を使用したモデルのトレーニング（Agent Platform カスタム トレーニング…）”에 해당하고, CLAUDE.md 기준 high(커스텀 트레이닝)입니다. <b>“기존 코드 + 변경 최소 + 관리형” = 커스텀 트레이닝 + 사전 빌드 컨테이너</b>.",
+  question: {
+    en: "ML チームが、既存の scikit-learn のトレーニング スクリプトを Google Cloud 上でスケールさせたいと考えています。スクリプトは Python パッケージとして整理済みで、コードの大幅な変更は避けたいです。マネージドなトレーニング環境で実行する方法として最も適したものはどれですか。",
+    ko: "ML 팀이 기존 scikit-learn 학습 스크립트를 Google Cloud에서 확장하고 싶어 합니다. 스크립트는 Python 패키지로 정리되어 있으며, 코드의 대폭적인 변경은 피하고 싶습니다. 관리형 학습 환경에서 실행하는 방법으로 가장 적합한 것은 무엇입니까?"
+  },
+  options: {
+    A: { en: "スクリプトを BigQuery ML の SQL に書き換えて実行する", ko: "스크립트를 BigQuery ML의 SQL로 다시 써서 실행한다" },
+    B: { en: "Cloud Run のサービスとしてコンテナをデプロイし、HTTP リクエストの受信を契機に学習を起動する", ko: "Cloud Run 서비스로 컨테이너를 배포하고, HTTP 요청 수신을 계기로 학습을 기동한다" },
+    C: { en: "Compute Engine の VM を手動で作成して環境を構築する", ko: "Compute Engine VM을 수동으로 만들어 환경을 구축한다" },
+    D: { en: "Agent Platform のカスタム トレーニング ジョブとして、事前ビルド コンテナで実行する", ko: "Agent Platform 커스텀 트레이닝 작업으로, 사전 빌드 컨테이너에서 실행한다" }
+  },
+  explanation: {
+    A: { en: "コードの大幅な書き換えが必要になり、scikit-learn 固有の処理を SQL で再現できるとも限りません。", ko: "코드를 대폭 다시 써야 하고, scikit-learn 고유의 처리를 SQL로 재현할 수 있다고도 할 수 없습니다." },
+    B: { en: "Cloud Run はリクエスト駆動のサービス実行に適した基盤で、長時間のトレーニング ジョブの実行環境としては一般的ではありません。", ko: "Cloud Run은 요청 기반 서비스 실행에 적합한 기반으로, 장시간 학습 작업의 실행 환경으로는 일반적이지 않습니다." },
+    C: { en: "実行は可能ですが、マシンの管理や環境構築、スケールの制御をすべて自前で行うことになります。", ko: "실행은 가능하지만, 머신 관리나 환경 구축, 확장 제어를 모두 직접 하게 됩니다." },
+    D: { en: "正解です。対応するフレームワークの事前ビルド コンテナに Python パッケージを渡して実行でき、コードの変更を最小限に抑えられます。", ko: "정답입니다. 대응하는 프레임워크의 사전 빌드 컨테이너에 Python 패키지를 넘겨 실행할 수 있어, 코드 변경을 최소한으로 억제할 수 있습니다." }
+  },
+  explanationAll: {
+    en: "既存の Python パッケージ形式のトレーニング コードをマネージド環境で実行するには、カスタム トレーニングのジョブとして投入するのが最短です。主要なフレームワーク向けの事前ビルド コンテナが用意されているため、依存関係が標準的であればコンテナを自作せずにパッケージを指定するだけで実行でき、マシンタイプやアクセラレータの指定でスケールも制御できます。",
+    ko: "기존 Python 패키지 형식의 학습 코드를 관리형 환경에서 실행하려면, 커스텀 트레이닝 작업으로 제출하는 것이 가장 빠릅니다. 주요 프레임워크용 사전 빌드 컨테이너가 준비되어 있으므로, 의존 관계가 표준적이라면 컨테이너를 직접 만들지 않고 패키지를 지정하기만 하면 실행할 수 있고, 머신 유형이나 가속기 지정으로 확장도 제어할 수 있습니다."
+  },
+  refs: [],
+  keywords: [
+    ["既存の scikit-learn スクリプト・コードの大幅な変更は避けたい", "다시 쓰기 금지", "A 제외(SQL 재작성)"],
+    ["マネージドなトレーニング環境", "VM 직접 관리 금지", "C 제외"],
+    ["長時間のトレーニング", "요청 기반 서비스 실행 기반은 부적합", "B 제외(Cloud Run 서비스)"],
+    ["カスタム トレーニング・事前ビルド コンテナ", "패키지만 넘겨 실행·머신으로 확장", "D가 정답"]
+  ],
+  keywordNote: "일본어 표기: カスタム トレーニング = custom training, 事前ビルド コンテナ = prebuilt container(가이드는 ビルド済みコンテナ), Python パッケージ = Python package, マネージド = managed(관리형), リクエスト駆動 = 요청 기반, 依存関係 = 의존 관계, 書き換え = 재작성, 自前で = 직접.",
+  whyWrong: "",
+  whyRight: "<p>조건: <mark>기존 scikit-learn 코드</mark> + <mark>Python 패키지로 정리됨</mark> + <mark>코드 변경 최소</mark> + <mark>관리형</mark> → Agent Platform <b>커스텀 트레이닝</b> + scikit-learn용 <b>사전 빌드 학습 컨테이너</b>.</p>\n<pre><code>job = aiplatform.CustomPythonPackageTrainingJob(\n    display_name=\"sklearn-train\",\n    python_package_gcs_uri=\"gs://bucket/trainer-0.1.tar.gz\",   # 기존 패키지 그대로\n    python_module_name=\"trainer.task\",\n    container_uri=\"(scikit-learn 사전 빌드 학습 컨테이너 URI)\")\njob.run(machine_type=\"n1-highmem-16\", replica_count=1)        # 머신 크기로 확장</code></pre>\n<div class=\"tbl\"><table><thead><tr><th>커스텀 트레이닝 방식</th><th>쓰는 경우</th></tr></thead><tbody>\n<tr><td><mark>사전 빌드 컨테이너 + Python 패키지</mark></td><td>TensorFlow·PyTorch·scikit-learn·XGBoost 표준 의존성(이 문제)</td></tr>\n<tr><td>커스텀 컨테이너</td><td>비표준 라이브러리·OS 패키지, 버전 고정 재현(2세트 Q10)</td></tr>\n</tbody></table></div>\n<p>서빙 쪽의 같은 원칙: 표준 프레임워크·전후처리 없음 → 사전 빌드 <b>서빙</b> 컨테이너(1세트 Q35). 학습·서빙 모두 “표준이면 사전 빌드, 아니면 커스텀”.</p>",
+  others: {
+    A: "BigQuery ML SQL로 다시 쓰면 코드를 대폭 바꿔야 하고, scikit-learn 고유 처리를 SQL로 재현할 수 있다는 보장도 없습니다.",
+    B: "Cloud Run 서비스는 HTTP 요청에 응답하는 용도라 장시간 학습 작업 실행 환경으로는 일반적이지 않습니다(요청 타임아웃·관리형 학습 기능 없음).",
+    C: "Compute Engine VM을 직접 만들면 실행은 되지만 머신 관리·환경 구축·확장을 모두 직접 해야 해 “관리형”에 반합니다."
+  },
+  rules: [
+    ["기존 표준 프레임워크 학습 코드 + 변경 최소 + 관리형", "커스텀 트레이닝 + 사전 빌드 학습 컨테이너"],
+    ["비표준 의존성·환경 고정", "커스텀 컨테이너"],
+    ["기존 Kubeflow·GKE 자산(Q22)", "GKE의 Kubeflow"],
+    ["기존 Ray 코드(Q25)", "Ray on Agent Platform"],
+    ["SQL 재작성 / Cloud Run 서비스 / VM 직접", "변경 큼·부적합·관리 부담(오답)"]
+  ],
+  oneLine: "기존 scikit-learn 학습 코드를 거의 바꾸지 않고 관리형으로 확장하려면 Python 패키지를 Agent Platform 커스텀 트레이닝의 사전 빌드 컨테이너로 실행한다.",
+  tip: "학습 실행 환경도 <b>기존 자산에 맞춘다</b>: Python 패키지(표준 프레임워크) → 커스텀 트레이닝 사전 빌드 / Kubeflow·GKE → GKE(Q22) / Ray → Ray on Agent Platform(Q25) / 비표준 → 커스텀 컨테이너. 학습·서빙 모두 “표준이면 사전 빌드, 아니면 커스텀”(서빙은 1세트 Q35·Q26)."
 }
 ];
