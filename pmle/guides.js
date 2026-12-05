@@ -135,14 +135,15 @@ var GUIDES = [
 {
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
-  updated: "2026-11-30",
-  related: [8, 9, 10, 11, 12, 13, 14, 15],
+  updated: "2026-12-05",
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>チーム内およびチーム間の連携によるデータとモデルの管理</b>(시험 내용의 약 16%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
+    <tr><td>2세트</td><td>1</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -151,7 +152,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>데이터 유형(표 형식·텍스트·이미지)별 정리·탐색<br><small>効率的なテスト、トレーニング、サービングのための、さまざまなデータタイプ（表形式、テキスト、画像など）の整理と探索</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>규모·복잡도에 맞는 전처리 도구 선택(BigQuery SQL, Dataflow, Apache Spark, 인메모리 Python)<br><small>規模と複雑さに応じた、適切なデータ前処理ツールの選択（BigQuery [SQL]、Dataflow、Apache Spark、インメモリ Python フレームワークなど）</small></td><td>배치·스트리밍 같은 로직 + 운영 최소 → <mark>Dataflow(Apache Beam)</mark>. 작은 데이터 = pandas, BigQuery 정형 배치 = SQL, 기존 Spark 코드 = Managed Service for Apache Spark(클러스터면 사이징·튜닝 운영이 남음)</td><td><button class="qref" data-id="8">Q8</button> △</td></tr>
-    <tr><td>Agent Platform Feature Store에서 특징 생성·통합<br><small>Gemini Enterprise Agent Platform Feature Store での特徴量の作成と統合</small></td><td><mark>Feature Store</mark>: 특징량 정의 일원 관리 + 학습(BigQuery 오프라인 원천)과 온라인 서빙을 같은 정의로 → 팀 간 불일치·학습-서빙 스큐 해소. BigQuery 직접 조회는 밀리초 응답 아님, Memorystore는 메타데이터·버전 관리 없음</td><td><button class="qref" data-id="9">Q9</button></td></tr>
+    <tr><td>Agent Platform Feature Store에서 특징 생성·통합<br><small>Gemini Enterprise Agent Platform Feature Store での特徴量の作成と統合</small></td><td><mark>Feature Store</mark>: 특징량 정의 일원 관리 + 학습(BigQuery 오프라인 원천)과 온라인 서빙을 같은 정의로 → 팀 간 불일치·학습-서빙 스큐 해소. BigQuery 직접 조회는 밀리초 응답 아님, Memorystore는 메타데이터·버전 관리 없음. 계속 갱신되는 특징으로 <b>학습 데이터</b> 생성 → 라벨 타임스탬프 시점의 값만 결합 = <mark>포인트 인 타임 조회</mark>(오프라인 서빙, BigQuery). 최신값 일률 결합·전체 기간 평균은 미래 정보 누수</td><td><button class="qref" data-id="9">Q9</button> <button class="qref" data-id="208">2세트 Q8</button></td></tr>
     <tr><td>데이터 프라이버시·기밀 정보(PII) 취급<br><small>データ プライバシーの確保と機密情報（個人を特定できる情報 [PII] など）の取り扱い</small></td><td>Sensitive Data Protection 비식별화. 숨기되 <b>같은 사람끼리 결합</b> 필요 → <mark>결정적 토큰화(가명화)</mark>·암호 해시(재식별도 필요하면 결정적 암호화·FPE + Cloud KMS). 마스킹·열 삭제는 결합 키까지 없앰</td><td><button class="qref" data-id="10">Q10</button> ✕</td></tr>
   </tbody></table></div>
 </section>
@@ -326,7 +327,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-05",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -369,7 +370,7 @@ var GUIDES = [
     <tr><td>k-겹 교차 검증</td><td>데이터를 k개로 나눠 돌아가며 검증</td><td>데이터가 적을 때 평가 안정화</td></tr>
     <tr><td><mark>데이터 누수</mark>(leakage)</td><td>예측 시점에 알 수 없는 정보가 특징에 들어감</td><td>“검증 정확도가 비정상적으로 높다 / 프로덕션에서 급락” → 누수 의심</td></tr>
   </tbody></table></div>
-  <p><b>누수 전형</b>: ① 정답에서 파생된 특징(“환불 여부”로 “사기 여부” 예측) ② 미래 정보(예측일 이후 데이터로 만든 집계) ③ 전체 데이터로 정규화·결측값 통계를 계산한 뒤 분할(통계는 <b>학습 데이터로만</b> 계산해 서빙에서도 그대로 사용, <button class="qref" data-id="38">Q38</button>).</p>
+  <p><b>누수 전형</b>: ① 정답에서 파생된 특징(“환불 여부”로 “사기 여부” 예측) ② 미래 정보(예측일 이후 데이터로 만든 집계) ③ 전체 데이터로 정규화·결측값 통계를 계산한 뒤 분할(통계는 <b>학습 데이터로만</b> 계산해 서빙에서도 그대로 사용, <button class="qref" data-id="38">Q38</button>) ④ 계속 갱신되는 특징의 <b>최신값</b>을 과거 라벨에 결합(라벨 시점 값을 붙이는 포인트 인 타임 조회로 방지, <button class="qref" data-id="208">2세트 Q8</button>).</p>
 </section>
 
 <section>
@@ -511,6 +512,7 @@ var GUIDES = [
     <tr><td>정규화(regularization)</td><td><mark>正則化</mark>(입력 정규화 normalization = 正規化와 구분)</td></tr>
     <tr><td>드롭아웃 / 조기 종료</td><td>ドロップアウト / 早期停止(확인 필요)</td></tr>
     <tr><td>데이터 누수</td><td>データ漏洩 / リーク(확인 필요, 문제집은 リーク·混入)</td></tr>
+    <tr><td>시점 조회 / 시점 정합</td><td>ポイントインタイム ルックアップ / 時点整合(<button class="qref" data-id="208">2세트 Q8</button>)</td></tr>
     <tr><td>시계열 분할 / 무작위 분할</td><td>時系列分割(Chronological split) / ランダム分割(<button class="qref" data-id="206">2세트 Q6</button>)</td></tr>
     <tr><td>교차 검증</td><td>交差検証</td></tr>
     <tr><td>불균형 데이터 / 클래스 가중치</td><td>不均衡データ / クラスの重み(확인 필요)</td></tr>
@@ -529,7 +531,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-05",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
