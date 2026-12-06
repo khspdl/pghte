@@ -226,14 +226,14 @@ var GUIDES = [
   id: "s4",
   title: "4. 모델 서빙·확장 (20%)",
   updated: "2026-12-06",
-  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 226, 227, 228],
+  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 226, 227, 228, 229],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>モデルのサービングとスケーリング</b>(시험 내용의 약 20%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>11</td><td>3</td><td>2</td></tr>
-    <tr><td>2세트</td><td>3</td><td>0</td><td>0</td></tr>
+    <tr><td>2세트</td><td>4</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -254,7 +254,7 @@ var GUIDES = [
     <tr><td>Feature Store로 특징 관리·서빙<br><small>Agent Platform Feature Store を使用した特徴の管理とサービング</small></td><td>온라인 추론에서 특징량을 저지연 조회 → Feature Store <mark>온라인 서빙</mark>(BigQuery 오프라인 원천에서 온라인 스토어로 동기화). 종류: Bigtable 온라인 서빙(대용량), 최적화된 온라인 서빙(초저지연·벡터 검색). 엄격한 응답 예산(예: 100ms) + 학습과 같은 정의 → 온라인 서빙. 요청마다 BigQuery 쿼리(지연 초과)·클라이언트 계산(스큐)·시작 시 전체 메모리 적재(규모·신선도)는 오답</td><td><button class="qref" data-id="9">Q9</button> <button class="qref" data-id="28">Q28</button></td></tr>
     <tr><td>공개·비공개 엔드포인트에 배포<br><small>パブリック エンドポイントとプライベート エンドポイントへのモデルのデプロイ</small></td><td>인터넷 노출 금지·VPC 안에서만 → <mark>Private Service Connect 프라이빗 엔드포인트</mark>(VPC 내부 IP로만 접근, 트래픽이 인터넷에 안 나감). 퍼블릭 + IAM(인가만)·VPC SC(반출 방지만)는 공개 도달성이 남아 보조 방어. VPC 피어링 방식은 이전 방식. 호출 권한 통제(IAM): 엔드포인트 호출만 허용 → <mark><code>aiplatform.endpoints.predict</code>만 담은 커스텀 역할</mark>(사전 정의 이용자 역할도 배포·삭제 포함). 편집자·관리자 + 운영 규칙·감사 로그, 키 발급만은 오답. 입력·예측(페이로드)을 앱 수정 없이 축적 → <mark>엔드포인트 요청 / 응답 로깅</mark>(샘플링 비율 지정 → BigQuery 테이블). Cloud Monitoring 지표(집계값)·Cloud Audit Logs(누가 언제 호출)는 페이로드 없음, 앱에서 쓰기는 앱 수정</td><td><button class="qref" data-id="29">Q29</button> <button class="qref" data-id="227">2세트 Q27</button> <button class="qref" data-id="228">2세트 Q28</button></td></tr>
     <tr><td>하드웨어 선택(CPU, GPU, TPU, 엣지)<br><small>適切なハードウェア（CPU、GPU、TPU、エッジなど）の選択</small></td><td>네트워크 불안정·오프라인·클라우드 왕복 불가 + 초저지연(예: 50ms) → <mark>엣지 디바이스에 배포해 로컬 추론</mark>(학습은 클라우드, 내보내서 장치에 배포). 클라우드 온라인 엔드포인트·GCS 업로드 + 이벤트 추론은 네트워크 의존이라 오답. 사용률 낮음·큐잉 없음인데 지연 높음 → 딥러닝 추론에 <mark>GPU</mark> 할당(레플리카 증가는 처리량 대책이라 무효)</td><td><button class="qref" data-id="31">Q31</button> ✕ <button class="qref" data-id="34">Q34</button> ✕</td></tr>
-    <tr><td>처리량 기반 서빙 백엔드 확장(Agent Platform Inference, 컨테이너 서빙)<br><small>スループットに基づいたサービング バックエンドのスケーリング（Gemini Enterprise Agent Platform Inference、コンテナ化されたサービングなど）</small></td><td>시간대별 변동 트래픽 + 피크 지연 + 유휴 비용 → <mark>최소 레플리카 작게·최대 크게 + 자동 스케일링</mark>(지표: CPU 사용률·GPU 듀티 사이클·요청 수). min = max 고정은 낭비 또는 피크 지연, 야간 삭제·재생성은 재배포 시간·장애 위험. 온라인 엔드포인트는 기본 최소 1노드 상시 과금</td><td><button class="qref" data-id="30">Q30</button></td></tr>
+    <tr><td>처리량 기반 서빙 백엔드 확장(Agent Platform Inference, 컨테이너 서빙)<br><small>スループットに基づいたサービング バックエンドのスケーリング（Gemini Enterprise Agent Platform Inference、コンテナ化されたサービングなど）</small></td><td>시간대별 변동 트래픽 + 피크 지연 + 유휴 비용 → <mark>최소 레플리카 작게·최대 크게 + 자동 스케일링</mark>(지표: CPU 사용률·GPU 듀티 사이클·요청 수). min = max 고정은 낭비 또는 피크 지연, 야간 삭제·재생성은 재배포 시간·장애 위험. 온라인 엔드포인트는 기본 최소 1노드 상시 과금. 저빈도 소형 모델 다수가 모델마다 최소 1레플리카로 유휴 비용 누적 → <mark>배포 리소스 풀로 같은 VM에 코호스트</mark>(VM 공유, 사전 빌드 컨테이너·같은 이미지 등 제약). 같은 엔드포인트에 여러 모델 = 트래픽 분할용(VM은 모델마다), 머신 고성능화·최대 레플리카↑는 오답</td><td><button class="qref" data-id="30">Q30</button> <button class="qref" data-id="229">2세트 Q29</button></td></tr>
     <tr><td>프로덕션 학습·서빙용 모델 튜닝<br><small>本番環境でのトレーニングとサービングのための ML モデルのチューニング</small></td><td>정확도 저하 최소로 추론 지연 단축 → <mark>양자화</mark>(float32 → float16·int8, 계산량·메모리 대역 감소). 같은 계열: 지식 증류, 가지치기. 해상도·레이어 수 증가는 계산량이 늘어 지연 악화</td><td><button class="qref" data-id="34">Q34</button> ✕</td></tr>
   </tbody></table></div>
 </section>
@@ -538,7 +538,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-06",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -571,6 +571,7 @@ var GUIDES = [
     <tr><td class="strong">batch inference / online endpoint / scheduled query</td><td><mark>バッチ推論</mark>(문서 표기 バッチ予測) / オンライン推論エンドポイント / <mark>スケジュール クエリ</mark></td><td>배포 전략(<button class="qref" data-id="24">Q24</button>). 常時稼働 = 상시 가동, 本番化 = 프로덕션화, アイドル時のコスト = 유휴 비용. Gemini 배치 추론 50% 할인(<button class="qref" data-id="204">2세트 Q4</button>): 割引レート = 할인 요율, 割り当て = 할당량(quota), 一括生成 = 일괄 생성. 입출력 BigQuery 지정(<button class="qref" data-id="226">2세트 Q26</button>): 入力元 = 입력원, 出力先 = 출력 대상, 中間ファイル = 중간 파일, 形式変換 = 형식 변환</td></tr>
     <tr><td class="strong">least privilege / custom role / predefined role</td><td><mark>最小権限の原則</mark> / <mark>カスタム ロール</mark> / 事前定義ロール</td><td>엔드포인트 호출 권한(<button class="qref" data-id="227">2세트 Q27</button>): 編集者ロール = Editor, 管理者ロール = Admin, サービス アカウント キー = 서비스 계정 키, 監査ログ = 감사 로그, 認証 / 認可 = 인증 / 인가. 이름이 바뀌어도 IAM 역할 ID는 <code>roles/aiplatform.*</code> 그대로</td></tr>
     <tr><td class="strong">request-response logging / sampling rate / Cloud Audit Logs</td><td><mark>リクエスト / レスポンス ロギング</mark> / サンプリング レート / Cloud Audit Logs(監査ログ)</td><td>페이로드 축적(<button class="qref" data-id="228">2세트 Q28</button>): ペイロード = 입력·예측 값 자체, 指標 = 지표(집계값), 改修 = 수정, 蓄積 = 축적. 감사 로그는 누가 언제 호출했는지만</td></tr>
+    <tr><td class="strong">deployment resource pool / co-hosting</td><td><mark>デプロイ リソース プール</mark> / コホスト(문제집 표기, 공식 문서 표기 확인 필요)</td><td>여러 모델이 같은 VM 공유(<button class="qref" data-id="229">2세트 Q29</button>): アイドル時のコスト = 유휴 비용, レプリカ = 레플리카, 段階的な入れ替え = 단계적 교체</td></tr>
     <tr><td class="strong">traffic split / canary / rollback</td><td><mark>トラフィック分割</mark> / <mark>カナリア デプロイ</mark> / <mark>切り戻し</mark></td><td>롤아웃 전략(4.1)(<button class="qref" data-id="27">Q27</button>). アンデプロイ = 배포 해제, 本番トラフィック = 프로덕션 트래픽</td></tr>
     <tr><td class="strong">industry-specific APIs</td><td><mark>業界固有の API</mark></td><td>Document AI API, Vision API, Translate API. Cloud Translation API(<button class="qref" data-id="203">2세트 Q3</button>): 定型的 = 정형적, 文体調整 = 문체 조정, 対訳データ = 대역 데이터, 系列変換モデル = 시퀀스 변환 모델, 汎用 = 범용</td></tr>
     <tr><td class="strong">Model as a Service (MaaS)</td><td>Model Garden の<mark>サービスとしてのモデル</mark></td><td>Model Garden에서 서버 관리 없이 API로 쓰는 모델. 문제집 표기는 マネージド API（Model as a Service）(<button class="qref" data-id="5">Q5</button>)</td></tr>
