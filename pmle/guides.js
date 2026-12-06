@@ -226,14 +226,14 @@ var GUIDES = [
   id: "s4",
   title: "4. 모델 서빙·확장 (20%)",
   updated: "2026-12-06",
-  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 226, 227, 228, 229, 230, 231, 232],
+  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 226, 227, 228, 229, 230, 231, 232, 233],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>モデルのサービングとスケーリング</b>(시험 내용의 약 20%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>11</td><td>3</td><td>2</td></tr>
-    <tr><td>2세트</td><td>7</td><td>2</td><td>0</td></tr>
+    <tr><td>2세트</td><td>8</td><td>2</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -254,7 +254,7 @@ var GUIDES = [
     <tr><td>Feature Store로 특징 관리·서빙<br><small>Agent Platform Feature Store を使用した特徴の管理とサービング</small></td><td>온라인 추론에서 특징량을 저지연 조회 → Feature Store <mark>온라인 서빙</mark>(BigQuery 오프라인 원천에서 온라인 스토어로 동기화). 종류: Bigtable 온라인 서빙(대용량), 최적화된 온라인 서빙(초저지연·벡터 검색). 엄격한 응답 예산(예: 100ms) + 학습과 같은 정의 → 온라인 서빙. 요청마다 BigQuery 쿼리(지연 초과)·클라이언트 계산(스큐)·시작 시 전체 메모리 적재(규모·신선도)는 오답</td><td><button class="qref" data-id="9">Q9</button> <button class="qref" data-id="28">Q28</button></td></tr>
     <tr><td>공개·비공개 엔드포인트에 배포<br><small>パブリック エンドポイントとプライベート エンドポイントへのモデルのデプロイ</small></td><td>인터넷 노출 금지·VPC 안에서만 → <mark>Private Service Connect 프라이빗 엔드포인트</mark>(VPC 내부 IP로만 접근, 트래픽이 인터넷에 안 나감). 퍼블릭 + IAM(인가만)·VPC SC(반출 방지만)는 공개 도달성이 남아 보조 방어. VPC 피어링 방식은 이전 방식. 호출 권한 통제(IAM): 엔드포인트 호출만 허용 → <mark><code>aiplatform.endpoints.predict</code>만 담은 커스텀 역할</mark>(사전 정의 이용자 역할도 배포·삭제 포함). 편집자·관리자 + 운영 규칙·감사 로그, 키 발급만은 오답. 입력·예측(페이로드)을 앱 수정 없이 축적 → <mark>엔드포인트 요청 / 응답 로깅</mark>(샘플링 비율 지정 → BigQuery 테이블). Cloud Monitoring 지표(집계값)·Cloud Audit Logs(누가 언제 호출)는 페이로드 없음, 앱에서 쓰기는 앱 수정</td><td><button class="qref" data-id="29">Q29</button> <button class="qref" data-id="227">2세트 Q27</button> <button class="qref" data-id="228">2세트 Q28</button></td></tr>
     <tr><td>하드웨어 선택(CPU, GPU, TPU, 엣지)<br><small>適切なハードウェア（CPU、GPU、TPU、エッジなど）の選択</small></td><td>네트워크 불안정·오프라인·클라우드 왕복 불가 + 초저지연(예: 50ms) → <mark>엣지 디바이스에 배포해 로컬 추론</mark>(학습은 클라우드, 내보내서 장치에 배포). 클라우드 온라인 엔드포인트·GCS 업로드 + 이벤트 추론은 네트워크 의존이라 오답. 사용률 낮음·큐잉 없음인데 지연 높음 → 딥러닝 추론에 <mark>GPU</mark> 할당(레플리카 증가는 처리량 대책이라 무효). <mark>먼 클라이언트만 느림 = 네트워크 왕복(거리)</mark> → 엔드포인트는 리전 리소스이므로 <mark>가까운 리전에도 배포 + 가까운 쪽 라우팅</mark>(머신 증강 무효, 타임아웃 연장 = 요건 포기, 입찰처럼 입력이 실행 시점에 정해지면 배치 사전 계산 불가)</td><td><button class="qref" data-id="31">Q31</button> ✕ <button class="qref" data-id="34">Q34</button> ✕ <button class="qref" data-id="230">2세트 Q30</button> ✕</td></tr>
-    <tr><td>처리량 기반 서빙 백엔드 확장(Agent Platform Inference, 컨테이너 서빙)<br><small>スループットに基づいたサービング バックエンドのスケーリング（Gemini Enterprise Agent Platform Inference、コンテナ化されたサービングなど）</small></td><td>시간대별 변동 트래픽 + 피크 지연 + 유휴 비용 → <mark>최소 레플리카 작게·최대 크게 + 자동 스케일링</mark>(지표: CPU 사용률·GPU 듀티 사이클·요청 수). min = max 고정은 낭비 또는 피크 지연, 야간 삭제·재생성은 재배포 시간·장애 위험. 온라인 엔드포인트는 기본 최소 1노드 상시 과금. 저빈도 소형 모델 다수가 모델마다 최소 1레플리카로 유휴 비용 누적 → <mark>배포 리소스 풀로 같은 VM에 코호스트</mark>(VM 공유, 사전 빌드 컨테이너·같은 이미지 등 제약). 같은 엔드포인트에 여러 모델 = 트래픽 분할용(VM은 모델마다), 머신 고성능화·최대 레플리카↑는 오답. 급증 시 <mark>스케일 아웃 후 처리 가능까지의 지연</mark>(기동·모델 로딩) → <mark>최소 레플리카를 급증 수준으로 미리 ↑</mark>(최대↑는 상한일 뿐, 타임아웃 단축·버전 추가 무관). 요구가 비용이면 최소↓, 기동 지연이면 최소↑</td><td><button class="qref" data-id="30">Q30</button> <button class="qref" data-id="229">2세트 Q29</button> <button class="qref" data-id="231">2세트 Q31</button></td></tr>
+    <tr><td>처리량 기반 서빙 백엔드 확장(Agent Platform Inference, 컨테이너 서빙)<br><small>スループットに基づいたサービング バックエンドのスケーリング（Gemini Enterprise Agent Platform Inference、コンテナ化されたサービングなど）</small></td><td>시간대별 변동 트래픽 + 피크 지연 + 유휴 비용 → <mark>최소 레플리카 작게·최대 크게 + 자동 스케일링</mark>(지표: CPU 사용률·GPU 듀티 사이클·요청 수). min = max 고정은 낭비 또는 피크 지연, 야간 삭제·재생성은 재배포 시간·장애 위험. 온라인 엔드포인트는 기본 최소 1노드 상시 과금. 저빈도 소형 모델 다수가 모델마다 최소 1레플리카로 유휴 비용 누적 → <mark>배포 리소스 풀로 같은 VM에 코호스트</mark>(VM 공유, 사전 빌드 컨테이너·같은 이미지 등 제약). 같은 엔드포인트에 여러 모델 = 트래픽 분할용(VM은 모델마다), 머신 고성능화·최대 레플리카↑는 오답. 급증 시 <mark>스케일 아웃 후 처리 가능까지의 지연</mark>(기동·모델 로딩) → <mark>최소 레플리카를 급증 수준으로 미리 ↑</mark>(최대↑는 상한일 뿐, 타임아웃 단축·버전 추가 무관). 요구가 비용이면 최소↓, 기동 지연이면 최소↑. 스케일링 지표는 <mark>실제 병목</mark>: GPU 추론 → <mark>가속기 듀티 사이클</mark>, CPU 추론 → CPU 사용률, 대기열 지배 → 레플리카당 요청 수(디스크·모델 크기·모델 수는 부하 아님)</td><td><button class="qref" data-id="30">Q30</button> <button class="qref" data-id="229">2세트 Q29</button> <button class="qref" data-id="231">2세트 Q31</button> <button class="qref" data-id="233">2세트 Q33</button> △</td></tr>
     <tr><td>프로덕션 학습·서빙용 모델 튜닝<br><small>本番環境でのトレーニングとサービングのための ML モデルのチューニング</small></td><td>정확도 저하 최소로 추론 지연 단축 → <mark>양자화</mark>(float32 → float16·int8, 계산량·메모리 대역 감소). 같은 계열: 지식 증류, 가지치기. 해상도·레이어 수 증가는 계산량이 늘어 지연 악화</td><td><button class="qref" data-id="34">Q34</button> ✕</td></tr>
   </tbody></table></div>
 </section>
@@ -538,7 +538,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-06",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -596,7 +596,7 @@ var GUIDES = [
     <tr><td class="strong">A/B testing / canary deployment</td><td>A/B テスト / <mark>カナリア デプロイ</mark></td><td>모델 롤아웃 전략(4.1)</td></tr>
     <tr><td class="strong">pre-processing / post-processing</td><td>推論の<mark>前処理</mark>と<mark>後処理</mark></td><td>4.1. Custom Prediction Routine = 문제집 カスタム推論ルーティン(공식 표기 확인 필요). トークン化 = 토큰화, ロジット = 로짓, 閾値処理 = 임곗값 처리, 集約 = 집약(<button class="qref" data-id="33">Q33</button>)</td></tr>
     <tr><td class="strong">public endpoint / private endpoint</td><td><mark>パブリック エンドポイント</mark> / <mark>プライベート エンドポイント</mark></td><td>4.2. Private Service Connect(영어 그대로)로 VPC 내부 IP에서만 접근(<button class="qref" data-id="29">Q29</button>). 到達可能 = 도달 가능, 認可 = 인가</td></tr>
-    <tr><td class="strong">min / max replica count / autoscaling</td><td><mark>最小レプリカ数</mark> / <mark>最大レプリカ数</mark> / <mark>自動スケーリング</mark></td><td>엔드포인트 확장(<button class="qref" data-id="30">Q30</button>). 閑散時 = 한산할 때, 縮退 = 축소, アイドル時 = 유휴 시, 可用性 = 가용성. 급증 대비(<button class="qref" data-id="231">2세트 Q31</button>): スケールアウト = 수평 확장, 立ち上がり遅延 = 기동 지연, 急増 = 급증, 平常時 = 평상시</td></tr>
+    <tr><td class="strong">min / max replica count / autoscaling</td><td><mark>最小レプリカ数</mark> / <mark>最大レプリカ数</mark> / <mark>自動スケーリング</mark></td><td>엔드포인트 확장(<button class="qref" data-id="30">Q30</button>). 閑散時 = 한산할 때, 縮退 = 축소, アイドル時 = 유휴 시, 可用性 = 가용성. 급증 대비(<button class="qref" data-id="231">2세트 Q31</button>): スケールアウト = 수평 확장, 立ち上がり遅延 = 기동 지연, 急増 = 급증, 平常時 = 평상시. 스케일링 지표(<button class="qref" data-id="233">2세트 Q33</button>): <mark>デューティ サイクル</mark> = duty cycle(가속기 가동 시간 비율), アクセラレータの使用率 = 가속기 사용률, 待ち行列 = 대기열, ボトルネック = 병목</td></tr>
     <tr><td class="strong">edge</td><td><mark>エッジ</mark> / <mark>エッジ デバイス</mark> / エッジ デプロイ</td><td>하드웨어 선택(4.2). 네트워크 불안정·초저지연 현장 추론(<button class="qref" data-id="31">Q31</button>). 往復 = 왕복, ネットワーク断 = 네트워크 단절, イベント駆動 = 이벤트 기반, ローカルで推論 = 로컬 추론</td></tr>
     <tr><td class="strong">data and model validation</td><td><mark>データとモデルの検証</mark></td><td>5.1. データ検証 = 데이터 검증, 参照スキーマ = 참조 스키마, 統計量 = 통계량, 逸脱 = 이탈, 未知の値 = 미지의 값, 目視 = 육안, 下流 = 하류(<button class="qref" data-id="42">Q42</button>)</td></tr>
     <tr><td class="strong">consistent preprocessing between training and serving</td><td>トレーニングとサービングの間で<mark>一貫したデータ前処理</mark></td><td>5.1. 어긋나면 학습-서빙 스큐</td></tr>
