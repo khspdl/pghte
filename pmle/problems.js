@@ -4180,5 +4180,59 @@ var PROBLEMS = [
   ],
   oneLine: "분산 학습은 기울기 집계 통신 때문에 디바이스 수에 비례해 빨라지지 않으므로, 스케일 효율을 실측해 고성능 1대 구성과 총비용·시간을 비교해 정한다.",
   tip: "분산 학습 3대 오해: ① 늘리면 항상 싸다 ② 정확도가 오른다 ③ 튜닝이 필요 없다 → 셋 다 틀림. 대수를 늘리면 실효 배치 = 디바이스당 배치 × 대수가 커지므로 학습률을 함께 올리는(선형 스케일링 등) 재조정이 필요합니다. 2세트 Q17(통신 병목 → Reduction Server)과 함께 보세요."
+},
+{
+  id: 226,
+  title: "1,000만 건 일일 스코어링, 입력·분석이 BigQuery → 배치 추론 작업의 입력·출력을 모두 BigQuery로 지정",
+  added: "2026-12-06",
+  tags: ["배치 추론", "BigQuery", "Agent Platform", "온라인 추론", "입출력 형식"],
+  mine: "B",
+  correct: "B",
+  section: "4.1",
+  freq: "high",
+  freqNote: "시험 가이드 4.1 “バッチ推論とオンライン推論用のモデルのデプロイ”에 해당하고, CLAUDE.md 기준 high(배치/온라인 배포)입니다. <b>대량·정기 → 배치, 입출력 BigQuery 직결</b>은 배치 추론의 기본 패턴입니다.",
+  question: {
+    en: "ML チームが、1,000 万件のユーザーに対して日次でスコアを算出するバッチ推論ジョブを構成します。入力データは BigQuery のテーブルにあり、結果も分析に使うため BigQuery に戻したいです。最も適した構成はどれですか。",
+    ko: "ML 팀이 1,000만 명의 사용자에 대해 매일 점수를 산출하는 배치 추론 작업을 구성합니다. 입력 데이터는 BigQuery 테이블에 있고, 결과도 분석에 쓰기 때문에 BigQuery로 되돌리고 싶습니다. 가장 적합한 구성은 무엇입니까?"
+  },
+  options: {
+    A: { en: "BigQuery から CSV をエクスポートし、オンライン推論エンドポイントへ 1 件ずつ送る", ko: "BigQuery에서 CSV를 내보내고, 온라인 추론 엔드포인트로 1건씩 보낸다" },
+    B: { en: "バッチ推論のジョブで BigQuery テーブルを入力に指定し、出力先も BigQuery を指定する", ko: "배치 추론 작업에서 BigQuery 테이블을 입력으로 지정하고, 출력 대상도 BigQuery로 지정한다" },
+    C: { en: "BigQuery のデータを Firestore に移してからバッチ推論を実行する", ko: "BigQuery의 데이터를 Firestore로 옮긴 뒤 배치 추론을 실행한다" },
+    D: { en: "推論結果を Cloud Storage にのみ書き出し、分析時に毎回読み込む", ko: "추론 결과를 Cloud Storage에만 내보내고, 분석할 때마다 매번 읽어 들인다" }
+  },
+  explanation: {
+    A: { en: "1,000 万件を逐次のオンライン推論で処理するのは時間とコストの両面で非効率です。", ko: "1,000만 건을 순차적인 온라인 추론으로 처리하는 것은 시간과 비용 양면에서 비효율적입니다." },
+    B: { en: "正解です。BigQuery のテーブルを入力元と出力先の両方に指定できるため、余計な変換や中間ファイルなしに完結します。", ko: "정답입니다. BigQuery 테이블을 입력원과 출력 대상 양쪽에 지정할 수 있으므로, 불필요한 변환이나 중간 파일 없이 완결됩니다." },
+    C: { en: "中間のデータ移動が増えるだけで利点がなく、Firestore はバッチ推論の入力形式としても一般的ではありません。", ko: "중간 데이터 이동이 늘어날 뿐 이점이 없고, Firestore는 배치 추론의 입력 형식으로도 일반적이지 않습니다." },
+    D: { en: "分析に BigQuery を使うなら結果も BigQuery に置くほうが素直で、都度の読み込みという手間も生じます。", ko: "분석에 BigQuery를 쓴다면 결과도 BigQuery에 두는 편이 자연스럽고, 매번 읽어 들이는 수고도 생깁니다." }
+  },
+  explanationAll: {
+    en: "バッチ推論のジョブは、入力元として BigQuery のテーブルや Cloud Storage のファイルを指定でき、出力先も同様に選べます。入力も分析先も BigQuery である本ケースでは、両方に BigQuery を指定することで中間ファイルや形式変換を挟まずに完結し、運用がもっとも単純になります。オンライン推論での逐次処理は大量データに対して非効率です。",
+    ko: "배치 추론 작업은 입력원으로 BigQuery 테이블이나 Cloud Storage 파일을 지정할 수 있고, 출력 대상도 마찬가지로 고를 수 있습니다. 입력도 분석처도 BigQuery인 이 경우에는 양쪽에 BigQuery를 지정함으로써 중간 파일이나 형식 변환을 끼우지 않고 완결되어, 운영이 가장 단순해집니다. 온라인 추론으로 순차 처리하는 것은 대량 데이터에 대해 비효율적입니다."
+  },
+  refs: [],
+  keywords: [
+    ["1,000 万件・日次でスコアを算出", "대량·정기·지연 무관 → <mark>배치 추론</mark>", "A 제외(1건씩 온라인)"],
+    ["入力データは BigQuery のテーブル", "배치 추론 입력원으로 BigQuery 직접 지정", "C 제외(Firestore 경유)"],
+    ["結果も分析に使うため BigQuery に戻したい", "출력 대상도 BigQuery", "D 제외(GCS만 → 매번 로드)"],
+    ["入力・出力とも BigQuery を指定", "중간 파일·변환 없음", "B가 정답"]
+  ],
+  keywordNote: "일본어 표기: バッチ推論 = batch inference(배치 추론, 문서 표기 バッチ予測), オンライン推論エンドポイント = 온라인 추론 엔드포인트, 入力元 = 입력원, 出力先 = 출력 대상, 中間ファイル = 중간 파일, 形式変換 = 형식 변환, 逐次 = 순차, 日次 = 매일.",
+  whyWrong: "",
+  whyRight: "<p>조건은 ① <b>1,000만 건·일 1회</b>(지연 요구 없음 → <mark>배치 추론</mark>) ② <b>입력이 BigQuery</b> ③ <b>결과도 BigQuery에서 분석</b>. Agent Platform 배치 추론(옛 Vertex AI batch prediction)은 입력원·출력 대상으로 <mark>BigQuery 테이블</mark>과 Cloud Storage 파일을 모두 지정할 수 있으므로, <b>BigQuery → BigQuery</b>로 지정하면 중간 파일·형식 변환 없이 끝납니다.</p>\n<pre><code>BigQuery 테이블(입력) ─▶ 배치 추론 작업(엔드포인트 배포 불필요) ─▶ BigQuery 테이블(출력)\n                                                          └▶ 그대로 SQL 분석</code></pre>\n<div class=\"tbl\"><table><thead><tr><th>요구</th><th>선택</th></tr></thead><tbody>\n<tr><td>대량·정기·지연 무관</td><td>배치 추론(엔드포인트 상시 비용 없음)</td></tr>\n<tr><td>요청마다 즉시 응답</td><td>온라인 추론 엔드포인트</td></tr>\n<tr><td>입출력이 BigQuery</td><td>배치 추론 입력·출력 모두 BigQuery 지정(BQML 모델이면 <code>ML.PREDICT</code>도 가능)</td></tr>\n</tbody></table></div>",
+  others: {
+    A: "1,000만 건을 온라인 엔드포인트에 1건씩 보내면 시간·비용 모두 비효율이고, 엔드포인트 상시 비용과 CSV 내보내기 수고까지 생깁니다.",
+    C: "Firestore로 옮기는 중간 이동은 이점이 없고, Firestore는 배치 추론 입력원이 아닙니다(입력은 BigQuery·Cloud Storage).",
+    D: "Cloud Storage 출력도 가능하지만 분석이 BigQuery라면 매번 읽어 들이는 수고가 생깁니다. 출력도 BigQuery로 두는 게 자연스럽습니다."
+  },
+  rules: [
+    ["대량·정기·즉시 응답 불필요", "배치 추론"],
+    ["요청마다 저지연 응답", "온라인 추론 엔드포인트"],
+    ["입력·분석이 BigQuery", "배치 추론 입력·출력 모두 BigQuery"],
+    ["중간 저장소(Firestore·CSV) 경유", "불필요한 이동(오답)"]
+  ],
+  oneLine: "대량·정기 스코어링은 배치 추론으로 하고, 입력과 분석이 BigQuery면 입력·출력을 모두 BigQuery로 지정해 중간 파일 없이 끝낸다.",
+  tip: "배치 추론 입출력: 입력 = BigQuery 테이블 또는 Cloud Storage(JSONL·CSV·TFRecord 등), 출력 = BigQuery 또는 Cloud Storage. 배치 추론은 엔드포인트 배포 없이 모델에서 바로 실행되어 상시 비용이 없습니다. 모델이 BigQuery ML이면 <code>ML.PREDICT</code>로 SQL 안에서 끝낼 수도 있습니다(1세트 Q24 배포 전략, 2세트 Q4 Gemini 배치 추론과 함께 보세요)."
 }
 ];

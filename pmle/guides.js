@@ -225,21 +225,22 @@ var GUIDES = [
 {
   id: "s4",
   title: "4. 모델 서빙·확장 (20%)",
-  updated: "2026-12-03",
-  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35],
+  updated: "2026-12-06",
+  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 226],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>モデルのサービングとスケーリング</b>(시험 내용의 약 20%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>11</td><td>3</td><td>2</td></tr>
+    <tr><td>2세트</td><td>1</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
 <section>
   <h2>4.1 モデルのサービング (모델 서빙)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>배치·온라인 추론용 배포(Agent Platform, Model Garden, Cloud Run, GKE)<br><small>適切なサービス（Agent Platform、Model Garden、Cloud Run、GKE など）を使用した、バッチ推論とオンライン推論用のモデルのデプロイ</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>배치·온라인 추론용 배포(Agent Platform, Model Garden, Cloud Run, GKE)<br><small>適切なサービス（Agent Platform、Model Garden、Cloud Run、GKE など）を使用した、バッチ推論とオンライン推論用のモデルのデプロイ</small></td><td>대량·정기·지연 무관 → <mark>배치 추론</mark>(엔드포인트 불필요), 요청마다 즉시 응답 → 온라인 엔드포인트. 배치 추론 입력·출력은 BigQuery 테이블·Cloud Storage 모두 가능 → <mark>입력·분석이 BigQuery면 입출력 모두 BigQuery</mark>(중간 파일·변환 없음). 1건씩 온라인 전송·Firestore 경유·GCS만 출력은 오답</td><td><button class="qref" data-id="226">2세트 Q26</button></td></tr>
     <tr><td>사전 빌드·커스텀 컨테이너로 패키징·서빙(PyTorch, XGBoost)<br><small>ビルド済みコンテナとカスタム コンテナを使用した、さまざまなフレームワーク（PyTorch、XGBoost など）のモデルのパッケージ化とサービング</small></td><td>지원 프레임워크 + 전후처리 없음 → 사전 빌드. 자체 전후처리·미지원 프레임워크 → <mark>커스텀 컨테이너</mark>: 지정 포트(AIP_HTTP_PORT)의 HTTP 서버 + 헬스(AIP_HEALTH_ROUTE)·예측(AIP_PREDICT_ROUTE) 경로 응답. 모델은 GCS·이미지 둘 다 가능, GPU 선택. <mark>표준 프레임워크·버전 + 전후처리 없음 + 작업 최소 → 사전 빌드 컨테이너</mark>(PyTorch = TorchServe <code>model.mar</code>, XGBoost = <code>model.bst</code>·<code>joblib</code>·<code>pkl</code>). 커스텀 Dockerfile·ONNX 변환·GKE 자체 구축은 과함</td><td><button class="qref" data-id="26">Q26</button> △ <button class="qref" data-id="35">Q35</button> △</td></tr>
     <tr><td>Model Registry에서 모델 정리·버전 관리<br><small>Gemini Enterprise Agent Platform Model Registry でのモデルの整理とバージョン管理</small></td><td>어느 버전이 프로덕션·평가 완료인지 관리 → <mark>Model Registry</mark>: 파생 버전을 한 모델 아래 버전으로 묶고 평가·배포 상태 추적, <mark>별칭(alias)</mark>으로 역할 표시(승격 = 별칭 이동, 참조는 <code>model@production</code>). Artifact Registry는 컨테이너·패키지용, GCS 폴더·Git은 상태 관리 불가</td><td><button class="qref" data-id="32">Q32</button></td></tr>
     <tr><td>모델 버전 비교용 롤아웃 전략(A/B 테스트, 카나리)<br><small>モデル バージョンを比較するためのモデル ロールアウト戦略（A/B テストやカナリア デプロイなど）の実装</small></td><td>프로덕션 트래픽으로 검증 + 즉시 롤백 → <mark>같은 엔드포인트에 신구 모델 + 트래픽 분할</mark>(카나리: 소량→확대, A/B: 고정 비율 비교, 롤백 = 비율만 되돌림). 배포 해제 후 배포·새 엔드포인트 전면 전환은 검증·롤백 불가</td><td><button class="qref" data-id="27">Q27</button></td></tr>
@@ -536,8 +537,8 @@ var GUIDES = [
 {
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
-  updated: "2026-12-05",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225],
+  updated: "2026-12-06",
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -567,7 +568,7 @@ var GUIDES = [
     <tr><td class="strong">Private Google Access / VPC Service Controls</td><td><mark>プライベート Google アクセス</mark>(옛 限定公開の Google アクセス, 문제집은 영어) / <mark>サービス境界</mark> / データの持ち出し</td><td>인터넷 금지 노트북(<button class="qref" data-id="11">Q11</button>). 外部 IP, 下り（外向き）通信 = egress, 多層防御 = 다층 방어</td></tr>
     <tr><td class="strong">mini-batch size / input pipeline / out of memory</td><td><mark>ミニバッチ サイズ</mark> / <mark>入力パイプライン</mark> / 逐次ストリーミング</td><td>학습 OOM 대책(<button class="qref" data-id="17">Q17</button>). 学習率 = 학습률, エポック数 = 에포크 수, ワーカー = 워커. シャード = 샤드, プリフェッチ = 프리페치, 読み込み待ち = 읽기 대기, 使用率 = 사용률(<button class="qref" data-id="223">2세트 Q23</button>)</td></tr>
     <tr><td class="strong">accelerator / matrix operations / worker pool</td><td><mark>アクセラレータ</mark> / <mark>行列演算</mark> / ワーカー プール</td><td>가속기 선택(<button class="qref" data-id="19">Q19</button>). 高精度な数値計算 = 고정밀 계산, カスタム演算 = 커스텀 연산, 頻繁な分岐 = 잦은 분기</td></tr>
-    <tr><td class="strong">batch inference / online endpoint / scheduled query</td><td><mark>バッチ推論</mark>(문서 표기 バッチ予測) / オンライン推論エンドポイント / <mark>スケジュール クエリ</mark></td><td>배포 전략(<button class="qref" data-id="24">Q24</button>). 常時稼働 = 상시 가동, 本番化 = 프로덕션화, アイドル時のコスト = 유휴 비용. Gemini 배치 추론 50% 할인(<button class="qref" data-id="204">2세트 Q4</button>): 割引レート = 할인 요율, 割り当て = 할당량(quota), 一括生成 = 일괄 생성</td></tr>
+    <tr><td class="strong">batch inference / online endpoint / scheduled query</td><td><mark>バッチ推論</mark>(문서 표기 バッチ予測) / オンライン推論エンドポイント / <mark>スケジュール クエリ</mark></td><td>배포 전략(<button class="qref" data-id="24">Q24</button>). 常時稼働 = 상시 가동, 本番化 = 프로덕션화, アイドル時のコスト = 유휴 비용. Gemini 배치 추론 50% 할인(<button class="qref" data-id="204">2세트 Q4</button>): 割引レート = 할인 요율, 割り当て = 할당량(quota), 一括生成 = 일괄 생성. 입출력 BigQuery 지정(<button class="qref" data-id="226">2세트 Q26</button>): 入力元 = 입력원, 出力先 = 출력 대상, 中間ファイル = 중간 파일, 形式変換 = 형식 변환</td></tr>
     <tr><td class="strong">traffic split / canary / rollback</td><td><mark>トラフィック分割</mark> / <mark>カナリア デプロイ</mark> / <mark>切り戻し</mark></td><td>롤아웃 전략(4.1)(<button class="qref" data-id="27">Q27</button>). アンデプロイ = 배포 해제, 本番トラフィック = 프로덕션 트래픽</td></tr>
     <tr><td class="strong">industry-specific APIs</td><td><mark>業界固有の API</mark></td><td>Document AI API, Vision API, Translate API. Cloud Translation API(<button class="qref" data-id="203">2세트 Q3</button>): 定型的 = 정형적, 文体調整 = 문체 조정, 対訳データ = 대역 데이터, 系列変換モデル = 시퀀스 변환 모델, 汎用 = 범용</td></tr>
     <tr><td class="strong">Model as a Service (MaaS)</td><td>Model Garden の<mark>サービスとしてのモデル</mark></td><td>Model Garden에서 서버 관리 없이 API로 쓰는 모델. 문제집 표기는 マネージド API（Model as a Service）(<button class="qref" data-id="5">Q5</button>)</td></tr>
