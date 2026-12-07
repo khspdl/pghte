@@ -264,21 +264,21 @@ var GUIDES = [
   id: "s5",
   title: "5. ML 파이프라인 자동화·오케스트레이션 (18%)",
   updated: "2026-12-07",
-  related: [25, 36, 37, 38, 39, 40, 41, 42, 43, 44, 236, 237, 238, 239],
+  related: [25, 36, 37, 38, 39, 40, 41, 42, 43, 44, 236, 237, 238, 239, 240],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>ML パイプラインの自動化とオーケストレーション</b>(시험 내용의 약 18%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>10</td><td>0</td><td>0</td></tr>
-    <tr><td>2세트</td><td>4</td><td>0</td><td>1</td></tr>
+    <tr><td>2세트</td><td>5</td><td>1</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section>
   <h2>5.1 エンドツーエンドの ML パイプラインの開発 (엔드투엔드 ML 파이프라인 개발)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>데이터·모델 검증<br><small>データとモデルの検証</small></td><td>학습 <b>전</b> 새 데이터의 스키마(타입·범주 허용 값)·통계(분포) 이탈 → <mark>파이프라인 데이터 검증 단계</mark>에서 참조 스키마·기준 통계와 비교해 실패(TFDV: StatisticsGen → SchemaGen → ExampleValidator). 학습 <b>후</b> 배포 전 = 모델 검증(기준 모델보다 나은가). 학습 후 평가로만 거르기·서빙 측 검증·수동 SQL은 오답. 열화 모델 절대 금지 + 자동 판단 → <mark>같은 테스트 데이터로 현행 모델과 비교해 웃돌 때만 배포하는 조건 분기</mark>(KFP <code>dsl.If</code>, 통과 시 Model Registry 등록 → Endpoints). 무조건 배포·배포 후 롤백·다음 날 육안 확인은 게이트 없음</td><td><button class="qref" data-id="42">Q42</button> <button class="qref" data-id="236">2세트 Q36</button></td></tr>
+    <tr><td>데이터·모델 검증<br><small>データとモデルの検証</small></td><td>학습 <b>전</b> 새 데이터의 스키마(타입·범주 허용 값)·통계(분포) 이탈 → <mark>파이프라인 데이터 검증 단계</mark>에서 참조 스키마·기준 통계와 비교해 실패(TFDV: StatisticsGen → SchemaGen → ExampleValidator). 학습 <b>후</b> 배포 전 = 모델 검증(기준 모델보다 나은가). 학습 후 평가로만 거르기·서빙 측 검증·수동 SQL은 오답. 열화 모델 절대 금지 + 자동 판단 → <mark>같은 테스트 데이터로 현행 모델과 비교해 웃돌 때만 배포하는 조건 분기</mark>(KFP <code>dsl.If</code>, 통과 시 Model Registry 등록 → Endpoints). 무조건 배포·배포 후 롤백·다음 날 육안 확인은 게이트 없음. TFX 컴포넌트: 데이터 통계·스키마 이탈 검출 = <mark>StatisticsGen + ExampleValidator</mark>(SchemaGen이 스키마 추론), 모델 품질 = Evaluator, 서빙 동작 = InfraValidator(이름에 Validator가 있어도 데이터 검증 아님). 순서: ExampleGen → StatisticsGen → SchemaGen → ExampleValidator → Transform → Trainer → Evaluator → InfraValidator → Pusher</td><td><button class="qref" data-id="42">Q42</button> <button class="qref" data-id="236">2세트 Q36</button> <button class="qref" data-id="240">2세트 Q40</button> ✕</td></tr>
     <tr><td>파이프라인 구축·오케스트레이션(Agent Platform Pipelines, Managed Service for Apache Airflow, Ray on Agent Platform)<br><small>マネージド サービスまたは非マネージド サービスを使用し、テンプレートまたはカスタム ソリューションから行うパイプラインの構築とオーケストレーション（Agent Platform Pipelines、Managed Service for Apache Airflow、Ray on Gemini Enterprise Agent Platform など）</small></td><td>Pipelines = ML 워크플로(KFP·TFX), Airflow = 일반 작업 스케줄링, <mark>Ray on Agent Platform</mark> = 관리형 Ray 클러스터(Python 분산 계산·강화 학습·분산 학습, 기존 Ray 코드 그대로). <mark>KFP SDK 정의 + 서버리스·클러스터 관리 회피 → Agent Platform Pipelines</mark>(단계별 아티팩트·캐시·ML Metadata 리니지). GKE에 Kubeflow 직접 설치는 기존 GKE 자산이 있을 때만(Q22), 단일 스크립트·VM cron은 오답. <mark>기존 Airflow DAG 자산 + ML 단계 추가 → Managed Service for Apache Airflow DAG에 ML 태스크</mark>(KFP로 전면 재작성·Scheduler 자작·Dataflow는 오답, Airflow에서 Pipelines 호출 조합 가능). 원칙: 기존 자산에 맞춘다. 입력·코드가 같은 단계가 매번 실행 → <mark>실행 캐시 활성화</mark>(기본 활성, 캐시 키 = 입력 + 컴포넌트 사양 + 파이프라인 이름, <code>enable_caching=False</code> 제거·태스크 단위 <code>set_caching_options</code>). 머신 증강·수동 실행·단일 컴포넌트 통합은 오답. 같은 절차를 여러 프로젝트에서 경로·하이퍼파라미터만 바꿔 재사용 → <mark>파이프라인 파라미터화 + 1회 컴파일</mark>(Artifact Registry에 템플릿 등록·버전 관리, 실행 시 <code>parameter_values</code>로 값만 교체). 프로젝트별 복사·하드코딩·데이터 통합은 오답. 컴포넌트 이미지를 가변 태그(<code>:latest</code>)로 참조해 결과가 갑자기 바뀜 → <mark>다이제스트(<code>@sha256</code>) 또는 덮어쓰지 않는 고정 버전 태그</mark>로 참조(2세트 Q10 재현성과 같은 원리). 매번 재빌드·최신 태그 통일·로그 보존 연장은 오답. 외부 API 일시 오류로 가끔 실패(재실행하면 성공) → <mark>해당 태스크에 재시도 횟수 + 백오프</mark>(KFP <code>set_retry</code>, Airflow <code>retries</code>), 항구 결함은 알림. 전체 재실행·수동화·시간대 이동은 오답</td><td><button class="qref" data-id="25">Q25</button> <button class="qref" data-id="36">Q36</button> <button class="qref" data-id="37">Q37</button> <button class="qref" data-id="41">Q41</button> <button class="qref" data-id="237">2세트 Q37</button> △ <button class="qref" data-id="238">2세트 Q38</button> <button class="qref" data-id="239">2세트 Q39</button></td></tr>
     <tr><td>학습·서빙 간 일관된 전처리<br><small>トレーニングとサービングの間で一貫したデータ前処理の保証</small></td><td>학습·서빙 전처리 불일치(예: 결측값 중앙값 vs 0) = 학습-서빙 스큐 → 재발 방지는 <mark>공통 전처리 컴포넌트·변환 정의 공유</mark>(학습에서 계산한 통계·변환을 아티팩트로 저장해 서빙에서 재사용, TFX Transform). 같은 계열: TRANSFORM(Q2), 서빙 측 집약(Q33), Feature Store(Q9·Q28). 값 수정·리뷰 강화·재학습·입력 거부는 구조가 그대로라 오답</td><td><button class="qref" data-id="38">Q38</button></td></tr>
   </tbody></table></div>
@@ -539,7 +539,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-07",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -603,7 +603,7 @@ var GUIDES = [
     <tr><td class="strong">data and model validation</td><td><mark>データとモデルの検証</mark></td><td>5.1. データ検証 = 데이터 검증, 参照スキーマ = 참조 스키마, 統計量 = 통계량, 逸脱 = 이탈, 未知の値 = 미지의 값, 目視 = 육안, 下流 = 하류(<button class="qref" data-id="42">Q42</button>)</td></tr>
     <tr><td class="strong">consistent preprocessing between training and serving</td><td>トレーニングとサービングの間で<mark>一貫したデータ前処理</mark></td><td>5.1. 어긋나면 학습-서빙 스큐</td></tr>
     <tr><td class="strong">retraining policy</td><td><mark>再トレーニング ポリシー</mark></td><td>5.2. 드리프트 감지 기반(<button class="qref" data-id="39">Q39</button>). ドリフト = 드리프트, 検知 = 감지, 追随 = 추종, 閾値 = 임곗값, 後手 = 뒷북, 季節性 = 계절성, イベント駆動 = 이벤트 기반. トリガー 2 系統(<button class="qref" data-id="43">Q43</button>): cron ジョブ, オブジェクト作成イベント(Eventarc), ハンドラ, 宛先 = 대상, ポーリング = 폴링</td></tr>
-    <tr><td class="strong">CI / CD / CT</td><td>継続的インテグレーション、継続的デリバリー、<mark>継続的トレーニング（CT）</mark></td><td>5.2. CI/CD 핵심 = Cloud Build(<button class="qref" data-id="40">Q40</button>), CT 효과 = 자동 재학습·배포(<button class="qref" data-id="44">Q44</button>). 成熟度 = 성숙도, 劣化の検知 = 열화 감지, 人手を介さず = 사람 손 없이. トリガー = 트리거, 構成ファイル = 구성 파일, ログベース指標 = 로그 기반 지표, 定時実行 = 정시 실행. 모델 검증 게이트(<button class="qref" data-id="236">2세트 Q36</button>): <mark>条件分岐</mark> = 조건 분기, モデル検証 = 모델 검증, 現行モデル = 현행 모델, 品質のゲート = 품질 게이트, 目視 = 육안</td></tr>
+    <tr><td class="strong">CI / CD / CT</td><td>継続的インテグレーション、継続的デリバリー、<mark>継続的トレーニング（CT）</mark></td><td>5.2. CI/CD 핵심 = Cloud Build(<button class="qref" data-id="40">Q40</button>), CT 효과 = 자동 재학습·배포(<button class="qref" data-id="44">Q44</button>). 成熟度 = 성숙도, 劣化の検知 = 열화 감지, 人手を介さず = 사람 손 없이. トリガー = 트리거, 構成ファイル = 구성 파일, ログベース指標 = 로그 기반 지표, 定時実行 = 정시 실행. 모델 검증 게이트(<button class="qref" data-id="236">2세트 Q36</button>): <mark>条件分岐</mark> = 조건 분기, モデル検証 = 모델 검증, 現行モデル = 현행 모델, 品質のゲート = 품질 게이트, 目視 = 육안. TFX 데이터 검증(<button class="qref" data-id="240">2세트 Q40</button>): 統計量 = 통계량, 逸脱 = 이탈, 異常 = 이상, 突き合わせ = 대조, 欠損 = 결측, 未知のカテゴリ値 = 미지의 범주 값(컴포넌트 이름은 영어 그대로)</td></tr>
     <tr><td class="strong">safety filter / regular expression</td><td><mark>安全フィルタ</mark> / <mark>正規表現</mark></td><td>6.1. Model Armor와 함께</td></tr>
     <tr><td class="strong">prompt injection / jailbreak / data leakage</td><td><mark>プロンプト インジェクション</mark> / <mark>ジェイルブレイク</mark> / 情報漏洩</td><td>Model Armor로 입출력 검사(<button class="qref" data-id="47">Q47</button>). ガードレール = 가드레일, スクリーニング = 걸러냄, データの引き出し = 데이터 빼내기(가이드 6.1), 決定的 = 결정적</td></tr>
     <tr><td class="strong">data exfiltration / malicious prompt</td><td><mark>データの引き出し</mark> / <mark>悪意のあるプロンプト</mark> / センシティブ データの共有</td><td>6.1</td></tr>

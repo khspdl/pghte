@@ -4940,5 +4940,59 @@ var PROBLEMS = [
   ],
   oneLine: "재실행하면 성공하는 일시적 오류는 해당 태스크에만 재시도 횟수와 백오프를 걸어 자동 회복시키고, 항구적 실패는 알림으로 알린다.",
   tip: "KFP: <code>task.set_retry(num_retries=…, backoff_duration=…, backoff_factor=…)</code>, Airflow: <code>retries</code>·<code>retry_delay</code>·<code>retry_exponential_backoff</code>. 전체 재실행보다 태스크 재시도가 낫고, 혹시 전체를 다시 돌려도 실행 캐시(1세트 Q41)가 켜져 있으면 성공한 단계는 건너뜁니다."
+},
+{
+  id: 240,
+  title: "TFX에서 수집 데이터의 통계를 내고 스키마 이탈·이상을 검출하는 표준 컴포넌트 → StatisticsGen + ExampleValidator",
+  added: "2026-12-07",
+  tags: ["TFX", "StatisticsGen", "ExampleValidator", "데이터 검증", "TFDV", "파이프라인 컴포넌트"],
+  mine: "D",
+  correct: "C",
+  section: "5.1",
+  freq: "mid",
+  freqNote: "시험 가이드 5.1 “データとモデルの検証”에 해당하고 TFX는 가이드에 이름이 나오는 도구입니다. 컴포넌트 이름 세부라 mid로 봤고, <b>TFX 컴포넌트 순서와 Validator 3종(데이터·모델·인프라)</b>만 가져가면 됩니다.",
+  question: {
+    en: "TFX を使って本番の ML パイプラインを構築します。取り込んだデータの統計量を算出し、想定するスキーマからの逸脱や異常を検出する役割を担う標準コンポーネントはどれですか。",
+    ko: "TFX를 사용해 프로덕션 ML 파이프라인을 구축합니다. 수집한 데이터의 통계량을 산출하고, 상정한 스키마로부터의 이탈이나 이상을 검출하는 역할을 맡는 표준 컴포넌트는 무엇입니까?"
+  },
+  options: {
+    A: { en: "Trainer と Pusher", ko: "Trainer와 Pusher" },
+    B: { en: "ExampleGen と Transform", ko: "ExampleGen과 Transform" },
+    C: { en: "StatisticsGen と ExampleValidator", ko: "StatisticsGen과 ExampleValidator" },
+    D: { en: "Evaluator と InfraValidator", ko: "Evaluator와 InfraValidator" }
+  },
+  explanation: {
+    A: { en: "Trainer はモデルの学習を、Pusher は検証を通過したモデルの配置を担当します。データの検証は行いません。", ko: "Trainer는 모델 학습을, Pusher는 검증을 통과한 모델의 배치를 담당합니다. 데이터 검증은 하지 않습니다." },
+    B: { en: "ExampleGen はデータの取り込み、Transform は特徴量エンジニアリングを担当します。異常検出の役割は持ちません。", ko: "ExampleGen은 데이터 수집, Transform은 특징량 엔지니어링을 담당합니다. 이상 검출 역할은 갖지 않습니다." },
+    C: { en: "正解です。StatisticsGen がデータの統計量を算出し、ExampleValidator がスキーマと突き合わせて異常を検出します。", ko: "정답입니다. StatisticsGen이 데이터의 통계량을 산출하고, ExampleValidator가 스키마와 대조해 이상을 검출합니다." },
+    D: { en: "Evaluator は学習済みモデルの評価、InfraValidator はサービング環境での動作確認を担当し、入力データの検証は行いません。", ko: "Evaluator는 학습된 모델의 평가, InfraValidator는 서빙 환경에서의 동작 확인을 담당하며, 입력 데이터 검증은 하지 않습니다." }
+  },
+  explanationAll: {
+    en: "TFX の標準コンポーネントでは、ExampleGen がデータを取り込み、StatisticsGen が統計量を算出し、SchemaGen がスキーマを推論し、ExampleValidator がその統計量とスキーマを突き合わせて欠損や未知のカテゴリ値、分布の異常を検出します。Transform が特徴量変換、Trainer が学習、Evaluator が評価、Pusher がデプロイを担当します。",
+    ko: "TFX의 표준 컴포넌트에서는, ExampleGen이 데이터를 수집하고, StatisticsGen이 통계량을 산출하고, SchemaGen이 스키마를 추론하고, ExampleValidator가 그 통계량과 스키마를 대조해 결측이나 미지의 범주 값, 분포 이상을 검출합니다. Transform이 특징량 변환, Trainer가 학습, Evaluator가 평가, Pusher가 배포를 담당합니다."
+  },
+  refs: [],
+  keywords: [
+    ["取り込んだデータの統計量を算出", "데이터 통계 → StatisticsGen", "—"],
+    ["スキーマからの逸脱や異常を検出", "데이터 검증 → <mark>ExampleValidator</mark>", "C가 정답"],
+    ["Evaluator / InfraValidator", "모델 품질 / 서빙 동작 검증(데이터 아님)", "D 제외"],
+    ["ExampleGen・Transform / Trainer・Pusher", "수집·변환 / 학습·배포", "A·B 제외"]
+  ],
+  keywordNote: "일본어 표기: 標準コンポーネント = 표준 컴포넌트, 統計量 = 통계량, スキーマ = schema, 逸脱 = 이탈, 異常 = 이상(anomaly), 突き合わせ = 대조, 欠損 = 결측, 未知のカテゴリ値 = 미지의 범주 값, 取り込み = 수집(ingest), 配置 = 배치·배포. TFX 컴포넌트 이름은 영어 그대로 나옵니다.",
+  whyWrong: "<p>D(Evaluator·InfraValidator)를 고른 것은 이름에 “Validator(검증)”가 들어 있어서일 것입니다. 하지만 TFX에는 검증 컴포넌트가 <b>무엇을 검증하느냐</b>에 따라 셋 있습니다.</p>\n<div class=\"tbl\"><table><thead><tr><th>컴포넌트</th><th>검증 대상</th><th>시점</th></tr></thead><tbody>\n<tr><td><b>ExampleValidator</b></td><td><mark>데이터</mark>(스키마·분포 이상)</td><td>학습 <b>전</b></td></tr>\n<tr><td>Evaluator</td><td>모델 품질(지표, 기준 모델 대비)</td><td>학습 후</td></tr>\n<tr><td>InfraValidator</td><td>모델이 서빙 환경에서 로드·응답되는가</td><td>배포 전</td></tr>\n</tbody></table></div>\n<p>질문의 “取り込んだデータの統計量”(수집한 데이터의 통계량)은 <b>데이터</b> 검증이므로 Example(=데이터 샘플)Validator입니다. 이름의 앞부분(Example / Infra)을 보면 대상이 보입니다.</p>",
+  whyRight: "<p>TFX 표준 컴포넌트는 파이프라인 순서대로 외우면 됩니다. 데이터 검증은 <mark>StatisticsGen(통계 산출) → SchemaGen(스키마 추론) → ExampleValidator(대조해 이상 검출)</mark>입니다.</p>\n<pre><code>ExampleGen ─▶ StatisticsGen ─▶ SchemaGen ─▶ ExampleValidator   ← 데이터 검증(이번 문제)\n  (수집)        (통계)           (스키마)      (결측·미지 범주·분포 이상)\n     └─▶ Transform ─▶ Trainer ─▶ Evaluator ─▶ InfraValidator ─▶ Pusher\n         (특징 변환)   (학습)    (모델 평가)    (서빙 동작 확인)    (배포)</code></pre>\n<p>내부적으로 StatisticsGen·SchemaGen·ExampleValidator는 TFDV(TensorFlow Data Validation) 라이브러리를 씁니다(1세트 Q42).</p>",
+  others: {
+    A: "Trainer는 모델 학습, Pusher는 검증을 통과한 모델 배포 담당이라 데이터 검증을 하지 않습니다.",
+    B: "ExampleGen은 데이터 수집, Transform은 특징량 변환 담당입니다. 이상 검출 역할은 없습니다.",
+    D: "Evaluator는 학습된 모델 품질 평가, InfraValidator는 모델이 서빙 환경에서 동작하는지 확인합니다. 입력 데이터는 검증하지 않습니다."
+  },
+  rules: [
+    ["데이터 통계·스키마 이탈 검출", "StatisticsGen + (SchemaGen) + ExampleValidator"],
+    ["학습된 모델 품질·기준 모델 비교", "Evaluator"],
+    ["모델이 서빙 환경에서 동작하나", "InfraValidator"],
+    ["검증 통과 모델 배포", "Pusher"]
+  ],
+  oneLine: "TFX에서 데이터 통계 산출은 StatisticsGen, 스키마와 대조한 이상 검출은 ExampleValidator가 맡고, Evaluator(모델 품질)·InfraValidator(서빙 동작)는 데이터가 아니라 모델을 검증한다.",
+  tip: "Validator 3종은 이름 앞부분이 대상입니다: <b>Example</b>Validator = 데이터 샘플, <b>Infra</b>Validator = 서빙 인프라, Evaluator = 모델 지표. 순서: ExampleGen → StatisticsGen → SchemaGen → ExampleValidator → Transform → Trainer → Evaluator → InfraValidator → Pusher. 1세트 Q42(데이터 검증 단계)·2세트 Q36(모델 검증 게이트 = Evaluator 역할)과 함께 보세요."
 }
 ];
