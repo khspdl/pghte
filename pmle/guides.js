@@ -297,21 +297,21 @@ var GUIDES = [
   id: "s6",
   title: "6. AI 솔루션 모니터링 (13%)",
   updated: "2026-12-07",
-  related: [45, 46, 47, 48, 49, 50, 228, 245, 246, 247],
+  related: [45, 46, 47, 48, 49, 50, 228, 245, 246, 247, 248],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>AI ソリューションのモニタリング</b>(시험 내용의 약 13%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>6</td><td>1</td><td>1</td></tr>
-    <tr><td>2세트</td><td>3</td><td>1</td><td>0</td></tr>
+    <tr><td>2세트</td><td>4</td><td>1</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
 <section>
   <h2>6.1 AI ソリューションに対するリスクの特定 (AI 솔루션 위험 식별)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>보안 도구(정규식, 안전 필터, Model Armor)로 데이터 유출·악성 프롬프트·민감 데이터 공유 방지<br><small>適切なセキュリティ ツール（正規表現、安全フィルタ、Model Armor など）を使用し、データやモデルの意図しない悪用や漏洩（データの引き出し、悪意のあるプロンプト、LLM とのセンシティブ データの共有など）を防ぐ、安全な AI システムの構築</small></td><td>프롬프트 인젝션·탈옥(시스템 프롬프트 무시)·기밀 데이터 유출 → <mark>Model Armor</mark>를 입출력 경로에(프롬프트·응답 실시간 검사: 인젝션·탈옥, Sensitive Data Protection 연동 민감 데이터, 악성 URL, 책임 있는 AI 필터, 모델 독립적). temperature 0·자동 스케일링·로그 저장은 방어 아님. 유해 출력 차단 + 정당한 답변 과잉 차단 회피 → <mark>유해 카테고리별 안전 필터 임곗값 + 실데이터로 오검지·놓침 평가·조정</mark>(전부 최엄격·비활성화 후 사후 대응·문자 수 제한은 오답)</td><td><button class="qref" data-id="47">Q47</button> <button class="qref" data-id="247">2세트 Q47</button></td></tr>
+    <tr><td>보안 도구(정규식, 안전 필터, Model Armor)로 데이터 유출·악성 프롬프트·민감 데이터 공유 방지<br><small>適切なセキュリティ ツール（正規表現、安全フィルタ、Model Armor など）を使用し、データやモデルの意図しない悪用や漏洩（データの引き出し、悪意のあるプロンプト、LLM とのセンシティブ データの共有など）を防ぐ、安全な AI システムの構築</small></td><td>프롬프트 인젝션·탈옥(시스템 프롬프트 무시)·기밀 데이터 유출 → <mark>Model Armor</mark>를 입출력 경로에(프롬프트·응답 실시간 검사: 인젝션·탈옥, Sensitive Data Protection 연동 민감 데이터, 악성 URL, 책임 있는 AI 필터, 모델 독립적). temperature 0·자동 스케일링·로그 저장은 방어 아님. 유해 출력 차단 + 정당한 답변 과잉 차단 회피 → <mark>유해 카테고리별 안전 필터 임곗값 + 실데이터로 오검지·놓침 평가·조정</mark>(전부 최엄격·비활성화 후 사후 대응·문자 수 제한은 오답). 직원이 개인정보를 프롬프트에 붙여넣는 위험 → <mark>모델에 보내기 전 프롬프트 검사 → 차단·비식별화</mark>(Model Armor·Sensitive Data Protection). 약관·주지(비기술), 출력만 마스킹(이미 송신), 로그 월간 감사(사후)는 오답</td><td><button class="qref" data-id="47">Q47</button> <button class="qref" data-id="247">2세트 Q47</button> <button class="qref" data-id="248">2세트 Q48</button></td></tr>
     <tr><td>책임 있는 AI 준수(편향 모니터링)<br><small>責任ある AI への取り組みへの準拠（バイアスのモニタリングなど）</small></td><td>사람의 기회에 영향(채용·대출 등) → 운영 후에도 <mark>성별·연령 등 속성 그룹 간 예측 결과·오류율 불균형</mark> 감시(합격률·오탐률·미탐률 차이, 슬라이스별 평가). 민감 속성을 빼도 대리 변수로 편향이 남음. 지연·비용·모델 크기는 운영 지표라 오답</td><td><button class="qref" data-id="48">Q48</button> △</td></tr>
     <tr><td>모델 설명 가능성<br><small>Agent Platform におけるモデルの説明可能性（Agent Platform Inference など）</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
@@ -541,7 +541,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-07",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -606,7 +606,7 @@ var GUIDES = [
     <tr><td class="strong">consistent preprocessing between training and serving</td><td>トレーニングとサービングの間で<mark>一貫したデータ前処理</mark></td><td>5.1. 어긋나면 학습-서빙 스큐</td></tr>
     <tr><td class="strong">retraining policy</td><td><mark>再トレーニング ポリシー</mark></td><td>5.2. 드리프트 감지 기반(<button class="qref" data-id="39">Q39</button>). ドリフト = 드리프트, 検知 = 감지, 追随 = 추종, 閾値 = 임곗값, 後手 = 뒷북, 季節性 = 계절성, イベント駆動 = 이벤트 기반. トリガー 2 系統(<button class="qref" data-id="43">Q43</button>): cron ジョブ, オブジェクト作成イベント(Eventarc), ハンドラ, 宛先 = 대상, ポーリング = 폴링. 데이터 기간(<button class="qref" data-id="241">2세트 Q41</button>): <mark>データ ウィンドウ</mark> = 학습 데이터 기간, <mark>スライディング ウィンドウ</mark> = sliding window, 直近 = 최근, 周期 = 주기, 乖離 = 괴리, 需要予測 = 수요 예측</td></tr>
     <tr><td class="strong">CI / CD / CT</td><td>継続的インテグレーション、継続的デリバリー、<mark>継続的トレーニング（CT）</mark></td><td>5.2. CI/CD 핵심 = Cloud Build(<button class="qref" data-id="40">Q40</button>), CT 효과 = 자동 재학습·배포(<button class="qref" data-id="44">Q44</button>). 成熟度 = 성숙도, 劣化の検知 = 열화 감지, 人手を介さず = 사람 손 없이. トリガー = 트리거, 構成ファイル = 구성 파일, ログベース指標 = 로그 기반 지표, 定時実行 = 정시 실행. 모델 검증 게이트(<button class="qref" data-id="236">2세트 Q36</button>): <mark>条件分岐</mark> = 조건 분기, モデル検証 = 모델 검증, 現行モデル = 현행 모델, 品質のゲート = 품질 게이트, 目視 = 육안. TFX 데이터 검증(<button class="qref" data-id="240">2세트 Q40</button>): 統計量 = 통계량, 逸脱 = 이탈, 異常 = 이상, 突き合わせ = 대조, 欠損 = 결측, 未知のカテゴリ値 = 미지의 범주 값(컴포넌트 이름은 영어 그대로). 성숙도 레벨 0(<button class="qref" data-id="244">2세트 Q44</button>): 手作業 = 수작업, 受け渡し = 인계, 属人性 = 속인성(특정 사람 의존), 再実行可能 = 재실행 가능</td></tr>
-    <tr><td class="strong">safety filter / regular expression</td><td><mark>安全フィルタ</mark> / <mark>正規表現</mark></td><td>6.1. Model Armor와 함께. 카테고리별 임곗값 조정(<button class="qref" data-id="247">2세트 Q47</button>): 有害カテゴリ = 유해 카테고리, しきい値 = 임곗값, 過剰ブロック = 과잉 차단, 見逃し = 놓침, 誤検知 = 오검지, 一律 = 일률</td></tr>
+    <tr><td class="strong">safety filter / regular expression</td><td><mark>安全フィルタ</mark> / <mark>正規表現</mark></td><td>6.1. Model Armor와 함께. 카테고리별 임곗값 조정(<button class="qref" data-id="247">2세트 Q47</button>): 有害カテゴリ = 유해 카테고리, しきい値 = 임곗값, 過剰ブロック = 과잉 차단, 見逃し = 놓침, 誤検知 = 오검지, 一律 = 일률. 입력 검사(<button class="qref" data-id="248">2세트 Q48</button>): 技術的な統制 = 기술적 통제, <mark>秘匿化</mark> = 비식별화·마스킹, 伏せ字 = 가림 문자, 前段 = 앞단, 補完策 = 보완책, データの引き出し = 데이터 반출</td></tr>
     <tr><td class="strong">prompt injection / jailbreak / data leakage</td><td><mark>プロンプト インジェクション</mark> / <mark>ジェイルブレイク</mark> / 情報漏洩</td><td>Model Armor로 입출력 검사(<button class="qref" data-id="47">Q47</button>). ガードレール = 가드레일, スクリーニング = 걸러냄, データの引き出し = 데이터 빼내기(가이드 6.1), 決定的 = 결정적</td></tr>
     <tr><td class="strong">data exfiltration / malicious prompt</td><td><mark>データの引き出し</mark> / <mark>悪意のあるプロンプト</mark> / センシティブ データの共有</td><td>6.1</td></tr>
     <tr><td class="strong">responsible AI / bias</td><td><mark>責任ある AI</mark> / <mark>バイアス</mark>のモニタリング</td><td>6.1. 公平性 = 공정성, 属性グループ = 속성 그룹, 誤り率 = 오류율, 不均衡 = 불균형, 誤検知率 = 오탐률, 見逃し率 = 미탐률, センシティブな属性 = 민감 속성(<button class="qref" data-id="48">Q48</button>)</td></tr>
