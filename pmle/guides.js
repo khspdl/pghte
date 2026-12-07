@@ -264,14 +264,14 @@ var GUIDES = [
   id: "s5",
   title: "5. ML 파이프라인 자동화·오케스트레이션 (18%)",
   updated: "2026-12-07",
-  related: [25, 36, 37, 38, 39, 40, 41, 42, 43, 44, 236, 237, 238, 239, 240, 241, 242, 243],
+  related: [25, 36, 37, 38, 39, 40, 41, 42, 43, 44, 236, 237, 238, 239, 240, 241, 242, 243, 244],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
   <p><b>ML パイプラインの自動化とオーケストレーション</b>(시험 내용의 약 18%). 문제를 반영할 때마다 아래 표의 “핵심 개념·판단 기준”을 채우고 노트 문제를 링크합니다.</p>
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>10</td><td>0</td><td>0</td></tr>
-    <tr><td>2세트</td><td>8</td><td>1</td><td>2</td></tr>
+    <tr><td>2세트</td><td>9</td><td>1</td><td>2</td></tr>
   </tbody></table></div>
 </section>
 
@@ -288,7 +288,7 @@ var GUIDES = [
   <h2>5.2 モデル再トレーニングの自動化 (모델 재학습 자동화)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>재학습 정책 결정<br><small>適切な再トレーニング ポリシーの決定</small></td><td>정기 재학습(예: 매주) → Pipelines 스케줄 기능 또는 Cloud Scheduler로 파이프라인 실행(Q36). ETL 뒤에 이어서 재학습 → 기존 Airflow DAG에 태스크 추가(Q37). 분포 변화가 불규칙(계절성·신상품) + 신속 추종 + 비용 최소 → <mark>Model Monitoring 드리프트 감지를 재학습 트리거</mark>(임곗값 초과 → 알림 → Pipelines 실행). 고정 고빈도는 낭비, 불만 후 수동은 뒷북, 갱신 안 함은 열화 방치. 스큐는 재학습으로 안 고쳐짐(Q38). 정기 + 파일 도착 두 계통 → <mark>Cloud Scheduler cron + Eventarc</mark>(GCS 객체 생성 → Cloud Run functions → 파이프라인 실행). 컴포넌트 내 폴링·예약 쿼리·자동 스케일링은 트리거 아님. 학습 데이터 기간: 분포가 시간에 따라 변함 + 주기 → <mark>최근 일정 기간(슬라이딩 윈도우), 길이는 후보별 실험</mark>(짧으면 계절성 손실, 길면 옛 경향 혼입, BigQuery 날짜 파티션으로 후보 전환). 전체 기간 동일 가중치·1주·5년 전만은 오답</td><td><button class="qref" data-id="36">Q36</button> <button class="qref" data-id="37">Q37</button> <button class="qref" data-id="39">Q39</button> <button class="qref" data-id="43">Q43</button> <button class="qref" data-id="241">2세트 Q41</button></td></tr>
-    <tr><td>CI/CD/CT 파이프라인(Cloud Build)으로 모델 배포<br><small>継続的インテグレーション、継続的デリバリー、継続的トレーニング（CI / CD / CT）パイプライン（Cloud Build など）を使用したモデルのデプロイ</small></td><td>코드 푸시 → 자동 테스트·빌드·파이프라인 실행 → <mark>Cloud Build 트리거</mark>(cloudbuild.yaml 단계: 테스트 → 컨테이너 빌드 → Artifact Registry → Pipelines 실행). CI = 코드 변경(Cloud Build), CD = 배포, CT = 데이터·일정 재학습(Pipelines). Scheduler 정시 실행·Pipelines 스케줄·로그 지표는 CI가 아님. <mark>CT 효과 = 새 데이터·열화 감지 기점으로 재학습·검증·배포 자동화</mark>(CI 효과·지연 개선·라벨 데이터 감소와 구분). MLOps 성숙도: 레벨 0 수동 → 1 파이프라인 + CT → 2 파이프라인의 CI/CD</td><td><button class="qref" data-id="40">Q40</button> <button class="qref" data-id="44">Q44</button></td></tr>
+    <tr><td>CI/CD/CT 파이프라인(Cloud Build)으로 모델 배포<br><small>継続的インテグレーション、継続的デリバリー、継続的トレーニング（CI / CD / CT）パイプライン（Cloud Build など）を使用したモデルのデプロイ</small></td><td>코드 푸시 → 자동 테스트·빌드·파이프라인 실행 → <mark>Cloud Build 트리거</mark>(cloudbuild.yaml 단계: 테스트 → 컨테이너 빌드 → Artifact Registry → Pipelines 실행). CI = 코드 변경(Cloud Build), CD = 배포, CT = 데이터·일정 재학습(Pipelines). Scheduler 정시 실행·Pipelines 스케줄·로그 지표는 CI가 아님. <mark>CT 효과 = 새 데이터·열화 감지 기점으로 재학습·검증·배포 자동화</mark>(CI 효과·지연 개선·라벨 데이터 감소와 구분). MLOps 성숙도: 레벨 0 수동 → 1 파이프라인 + CT → 2 파이프라인의 CI/CD. <mark>레벨 0(노트북 수작업·GCS로 모델 인계)의 다음 = 학습·평가·Model Registry 등록을 자동 파이프라인으로</mark>(GPU·프레임워크·인원 증강은 성숙도와 무관)</td><td><button class="qref" data-id="40">Q40</button> <button class="qref" data-id="44">Q44</button> <button class="qref" data-id="244">2세트 Q44</button></td></tr>
   </tbody></table></div>
 </section>
 `
@@ -539,7 +539,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-07",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -603,7 +603,7 @@ var GUIDES = [
     <tr><td class="strong">data and model validation</td><td><mark>データとモデルの検証</mark></td><td>5.1. データ検証 = 데이터 검증, 参照スキーマ = 참조 스키마, 統計量 = 통계량, 逸脱 = 이탈, 未知の値 = 미지의 값, 目視 = 육안, 下流 = 하류(<button class="qref" data-id="42">Q42</button>)</td></tr>
     <tr><td class="strong">consistent preprocessing between training and serving</td><td>トレーニングとサービングの間で<mark>一貫したデータ前処理</mark></td><td>5.1. 어긋나면 학습-서빙 스큐</td></tr>
     <tr><td class="strong">retraining policy</td><td><mark>再トレーニング ポリシー</mark></td><td>5.2. 드리프트 감지 기반(<button class="qref" data-id="39">Q39</button>). ドリフト = 드리프트, 検知 = 감지, 追随 = 추종, 閾値 = 임곗값, 後手 = 뒷북, 季節性 = 계절성, イベント駆動 = 이벤트 기반. トリガー 2 系統(<button class="qref" data-id="43">Q43</button>): cron ジョブ, オブジェクト作成イベント(Eventarc), ハンドラ, 宛先 = 대상, ポーリング = 폴링. 데이터 기간(<button class="qref" data-id="241">2세트 Q41</button>): <mark>データ ウィンドウ</mark> = 학습 데이터 기간, <mark>スライディング ウィンドウ</mark> = sliding window, 直近 = 최근, 周期 = 주기, 乖離 = 괴리, 需要予測 = 수요 예측</td></tr>
-    <tr><td class="strong">CI / CD / CT</td><td>継続的インテグレーション、継続的デリバリー、<mark>継続的トレーニング（CT）</mark></td><td>5.2. CI/CD 핵심 = Cloud Build(<button class="qref" data-id="40">Q40</button>), CT 효과 = 자동 재학습·배포(<button class="qref" data-id="44">Q44</button>). 成熟度 = 성숙도, 劣化の検知 = 열화 감지, 人手を介さず = 사람 손 없이. トリガー = 트리거, 構成ファイル = 구성 파일, ログベース指標 = 로그 기반 지표, 定時実行 = 정시 실행. 모델 검증 게이트(<button class="qref" data-id="236">2세트 Q36</button>): <mark>条件分岐</mark> = 조건 분기, モデル検証 = 모델 검증, 現行モデル = 현행 모델, 品質のゲート = 품질 게이트, 目視 = 육안. TFX 데이터 검증(<button class="qref" data-id="240">2세트 Q40</button>): 統計量 = 통계량, 逸脱 = 이탈, 異常 = 이상, 突き合わせ = 대조, 欠損 = 결측, 未知のカテゴリ値 = 미지의 범주 값(컴포넌트 이름은 영어 그대로)</td></tr>
+    <tr><td class="strong">CI / CD / CT</td><td>継続的インテグレーション、継続的デリバリー、<mark>継続的トレーニング（CT）</mark></td><td>5.2. CI/CD 핵심 = Cloud Build(<button class="qref" data-id="40">Q40</button>), CT 효과 = 자동 재학습·배포(<button class="qref" data-id="44">Q44</button>). 成熟度 = 성숙도, 劣化の検知 = 열화 감지, 人手を介さず = 사람 손 없이. トリガー = 트리거, 構成ファイル = 구성 파일, ログベース指標 = 로그 기반 지표, 定時実行 = 정시 실행. 모델 검증 게이트(<button class="qref" data-id="236">2세트 Q36</button>): <mark>条件分岐</mark> = 조건 분기, モデル検証 = 모델 검증, 現行モデル = 현행 모델, 品質のゲート = 품질 게이트, 目視 = 육안. TFX 데이터 검증(<button class="qref" data-id="240">2세트 Q40</button>): 統計量 = 통계량, 逸脱 = 이탈, 異常 = 이상, 突き合わせ = 대조, 欠損 = 결측, 未知のカテゴリ値 = 미지의 범주 값(컴포넌트 이름은 영어 그대로). 성숙도 레벨 0(<button class="qref" data-id="244">2세트 Q44</button>): 手作業 = 수작업, 受け渡し = 인계, 属人性 = 속인성(특정 사람 의존), 再実行可能 = 재실행 가능</td></tr>
     <tr><td class="strong">safety filter / regular expression</td><td><mark>安全フィルタ</mark> / <mark>正規表現</mark></td><td>6.1. Model Armor와 함께</td></tr>
     <tr><td class="strong">prompt injection / jailbreak / data leakage</td><td><mark>プロンプト インジェクション</mark> / <mark>ジェイルブレイク</mark> / 情報漏洩</td><td>Model Armor로 입출력 검사(<button class="qref" data-id="47">Q47</button>). ガードレール = 가드레일, スクリーニング = 걸러냄, データの引き出し = 데이터 빼내기(가이드 6.1), 決定的 = 결정적</td></tr>
     <tr><td class="strong">data exfiltration / malicious prompt</td><td><mark>データの引き出し</mark> / <mark>悪意のあるプロンプト</mark> / センシティブ データの共有</td><td>6.1</td></tr>
