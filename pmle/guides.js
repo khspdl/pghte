@@ -182,7 +182,7 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-08",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319],
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -190,7 +190,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>2세트</td><td>10</td><td>2</td><td>4</td></tr>
-    <tr><td>3세트</td><td>4</td><td>1</td><td>1</td></tr>
+    <tr><td>3세트</td><td>5</td><td>1</td><td>2</td></tr>
   </tbody></table></div>
 </section>
 
@@ -207,7 +207,7 @@ var GUIDES = [
 <section>
   <h2>3.2 モデルのトレーニング (모델 학습)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>Google Cloud(Cloud Storage, BigQuery)의 학습 데이터(표·텍스트·음성·이미지·동영상) 정리<br><small>Google Cloud（Cloud Storage、BigQuery など）上のトレーニング データ（表形式、テキスト、音声、画像、動画など）の整理</small></td><td>대규모 정형 학습 데이터 → <mark>BigQuery</mark>(SQL 결합·전처리, 학습에서 직접 읽기·내보내기), 파일(이미지·동영상·TFRecord) → Cloud Storage. Cloud SQL(OLTP)·Memorystore(캐시)·Firestore(문서)는 부적합</td><td><button class="qref" data-id="23">Q23</button></td></tr>
+    <tr><td>Google Cloud(Cloud Storage, BigQuery)의 학습 데이터(표·텍스트·음성·이미지·동영상) 정리<br><small>Google Cloud（Cloud Storage、BigQuery など）上のトレーニング データ（表形式、テキスト、音声、画像、動画など）の整理</small></td><td>대규모 정형 학습 데이터 → <mark>BigQuery</mark>(SQL 결합·전처리, 학습에서 직접 읽기·내보내기), 파일(이미지·동영상·TFRecord) → Cloud Storage. Cloud SQL(OLTP)·Memorystore(캐시)·Firestore(문서)는 부적합. 데이터가 적어(800장) 평가가 분할 방식에 좌우 → <mark>k-겹 교차 검증</mark>(k번 학습·평가 평균, 불균형이면 층화, 같은 환자는 그룹 분할). 1회 홀드아웃·테스트 1%·같은 테스트 반복은 오답</td><td><button class="qref" data-id="23">Q23</button> <button class="qref" data-id="320">3세트 Q20</button> △</td></tr>
     <tr><td>여러 소스의 정형·비정형 데이터를 학습 파이프라인에 수집<br><small>さまざまなソースからの構造化データと非構造化データのトレーニング パイプラインへの取り込み</small></td><td>Cloud SQL·CSV·외부 API를 BigQuery로 모아 결합(Cloud SQL은 연합 쿼리·Datastream, CSV는 로드·외부 테이블). 일일 갱신은 예약 쿼리·Dataform·Airflow로 자동화</td><td><button class="qref" data-id="23">Q23</button></td></tr>
     <tr><td>여러 SDK로 학습(커스텀 트레이닝, GKE의 Kubeflow, AutoML, 표 형식 워크플로)<br><small>さまざまなソフトウェア開発キット（SDK）を使用したモデルのトレーニング（Agent Platform カスタム トレーニング、GKE 上の Kubeflow、Agent Platform AutoML、表形式ワークフローなど）と、Google Cloud でのトレーニングの整理</small></td><td>기존 Kubeflow·GKE 자산 유지 + GPU를 다른 워크로드와 공유 → <mark>GKE의 Kubeflow</mark>. 클러스터 관리 없이 학습만·운영 부담 최소 → Agent Platform 커스텀 트레이닝·Pipelines(KFP 그대로). Cloud Run·단일 VM·SQL 전면 이전은 오답. 기존 코드가 <b>Ray</b> + 관리형 → <mark>Ray on Agent Platform</mark>(Beam·Spark로 재작성 X). 기존 scikit-learn 등 표준 프레임워크 Python 패키지 + 변경 최소 + 관리형 → <mark>커스텀 트레이닝 + 사전 빌드 학습 컨테이너</mark>(비표준이면 커스텀 컨테이너). SQL 재작성·Cloud Run 서비스·VM 직접은 오답</td><td><button class="qref" data-id="22">Q22</button> <button class="qref" data-id="25">Q25</button> <button class="qref" data-id="224">2세트 Q24</button></td></tr>
     <tr><td>학습 실패 문제 해결<br><small>ML モデルのトレーニング失敗のトラブルシューティング</small></td><td>첫 단계 OOM → <mark>배치 크기 축소 + 스트리밍 입력(tf.data)</mark>, 그다음 머신 메모리 증설. 학습률·에포크는 메모리와 무관(NaN 손실이면 학습률). 입력 병목이면 prefetch·병렬 읽기. 학습 손실↓·검증 손실↑ → <mark>과적합</mark>: 정규화(L1·L2)·드롭아웃·조기 종료·데이터 증강(모델 키우기·학습률 증가·검증 데이터 혼입은 오답). 둘 다 높으면 과소적합, 진동·NaN이면 학습률. GPU 사용률 낮음 + 읽기 대기(입력 병목) → <mark>샤드 병렬 읽기 + prefetch</mark>(tf.data interleave·병렬 map·AUTOTUNE). GPU 교체·배치 1·에포크 증가는 오답. 학습 <b>초기에만</b> 손실 발산 + 후반 안정 + 빠른 수렴 → <mark>학습률 워밍업 + 감쇠 스케줄</mark>(작게 시작해 올리고 점점 낮춤). 최대 학습률 고정·배치 1·에포크 증가는 오답</td><td><button class="qref" data-id="17">Q17</button> △ <button class="qref" data-id="216">2세트 Q16</button> △ <button class="qref" data-id="223">2세트 Q23</button> △ <button class="qref" data-id="317">3세트 Q17</button> △</td></tr>
@@ -334,7 +334,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-08",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -374,7 +374,7 @@ var GUIDES = [
     <tr><td>학습 / 검증 / 테스트</td><td>학습 = 가중치 학습, 검증 = 하이퍼파라미터·조기 종료 판단, 테스트 = 최종 1회 평가</td><td>테스트 세트로 튜닝하면 성능을 과대평가</td></tr>
     <tr><td><mark>시계열 분할</mark></td><td>과거로 학습, 미래로 검증(무작위 분할 금지)</td><td>무작위로 섞으면 미래 정보가 학습에 섞임. AutoML 표 형식은 기본이 무작위 → 시계열 분할 지정(<button class="qref" data-id="206">2세트 Q6</button> ✕)</td></tr>
     <tr><td>그룹 분할</td><td>같은 사용자·환자의 데이터는 한쪽에만</td><td>같은 사람이 양쪽에 있으면 암기만으로 높은 점수. <b>중복 행</b>도 같은 원리 → 분할 <b>전에</b> 중복 제거(<button class="qref" data-id="315">3세트 Q15</button> △)</td></tr>
-    <tr><td>k-겹 교차 검증</td><td>데이터를 k개로 나눠 돌아가며 검증</td><td>데이터가 적을 때 평가 안정화</td></tr>
+    <tr><td>k-겹 교차 검증</td><td>데이터를 k개로 나눠 돌아가며 검증</td><td>데이터가 적어 평가가 분할 방식에 좌우될 때 평가 안정화(평균 ± 표준편차). 불균형이면 <mark>층화 k-겹</mark>. 1회 홀드아웃·테스트 극소·같은 테스트 반복은 무효(<button class="qref" data-id="320">3세트 Q20</button> △)</td></tr>
     <tr><td><mark>데이터 누수</mark>(leakage)</td><td>예측 시점에 알 수 없는 정보가 특징에 들어감</td><td>“검증 정확도가 비정상적으로 높다 / 프로덕션에서 급락” → 누수 의심. 특징 중요도가 열 하나에 몰리면 그 열부터 점검(<button class="qref" data-id="305">3세트 Q5</button> △)</td></tr>
   </tbody></table></div>
   <p><b>누수 전형</b>: ① 정답에서 파생된 특징(“환불 여부”로 “사기 여부” 예측, “해지 절차 완료일”로 “해지” 예측 = <mark>타깃 누수</mark>, <button class="qref" data-id="305">3세트 Q5</button>) ② 미래 정보(예측일 이후 데이터로 만든 집계) ③ 전체 데이터로 정규화·결측값 통계를 계산한 뒤 분할(통계는 <b>학습 데이터로만</b> 계산해 서빙에서도 그대로 사용, <button class="qref" data-id="38">Q38</button>) ④ 계속 갱신되는 특징의 <b>최신값</b>을 과거 라벨에 결합(라벨 시점 값을 붙이는 포인트 인 타임 조회로 방지, <button class="qref" data-id="208">2세트 Q8</button>) ⑤ 중복 행이 학습·평가 양쪽에 들어감(분할 전 중복 제거, <button class="qref" data-id="315">3세트 Q15</button>).</p>
@@ -530,6 +530,7 @@ var GUIDES = [
     <tr><td>정규화(regularization)</td><td><mark>正則化</mark>(입력 정규화 normalization = 正規化와 구분)</td></tr>
     <tr><td>드롭아웃 / 조기 종료</td><td>ドロップアウト / 早期終了(문제집 표기, <button class="qref" data-id="216">2세트 Q16</button>. 문서에 따라 早期停止)</td></tr>
     <tr><td>탐색적 데이터 분석 / 결측 / 이상치 / 상관</td><td><mark>探索的データ分析（EDA）</mark> / 欠損 / 外れ値 / 相関(<button class="qref" data-id="309">3세트 Q9</button>. 素性 = 성질, 手戻り = 재작업) / 重複 = 중복, 汎化性能 = 일반화 성능, 過大評価 = 과대평가(<button class="qref" data-id="315">3세트 Q15</button>)</td></tr>
+    <tr><td>k-겹 교차 검증 / 홀드아웃 / 층화</td><td>k 分割交差検証 / ホールドアウト / 層化(<button class="qref" data-id="320">3세트 Q20</button>)</td></tr>
     <tr><td>데이터 누수</td><td>データ漏洩 / リーク(확인 필요, 문제집은 リーク·混入. 타깃 누수 = ターゲット リーク, 목적 변수 = 目的変数, <button class="qref" data-id="305">3세트 Q5</button>)</td></tr>
     <tr><td>시점 조회 / 시점 정합</td><td>ポイントインタイム ルックアップ / 時点整合(<button class="qref" data-id="208">2세트 Q8</button>)</td></tr>
     <tr><td>시계열 분할 / 무작위 분할</td><td>時系列分割(Chronological split) / ランダム分割(<button class="qref" data-id="206">2세트 Q6</button>)</td></tr>
@@ -551,7 +552,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -566,6 +567,7 @@ var GUIDES = [
     <tr><td class="strong">foundation model</td><td><mark>基盤モデル</mark></td><td>Gemini, Imagen, Veo 등. Model Garden에서 고름. Imagen = 정지 이미지(静止画), Veo = 동영상(短尺動画 = 숏폼), 背景を差し替え = 배경 교체(<button class="qref" data-id="207">2세트 Q7</button>). <mark>マルチモーダル</mark> = 멀티모달, 동영상 이해·요약(<button class="qref" data-id="306">3세트 Q6</button>): 章立て = 장 구성, 要約 = 요약, 文字起こし = 문자 변환(전사), 発話 = 발화, 箇条書き = 글머리 기호</td></tr>
     <tr><td class="strong">fine-tuning / tuning</td><td><mark>ファインチューニング</mark> / チューニング</td><td>“BigQuery を使用した Gemini モデルのファインチューニング”(1.1), 튜닝 시점(3.2). 문제집: <mark>教師ありファインチューニング</mark> = SFT, 入出力ペア, 書式の一貫性 / <mark>検索拡張生成（RAG）</mark>(<button class="qref" data-id="21">Q21</button>)</td></tr>
     <tr><td class="strong">transfer learning / data augmentation</td><td><mark>転移学習</mark> / <mark>データ拡張</mark></td><td>소량 이미지 데이터 대책(<button class="qref" data-id="219">2세트 Q19</button> <button class="qref" data-id="319">3세트 Q19</button>). 頑健性 = 견고성, 回転 = 회전, 反転 = 반전, 明度 = 밝기, 切り抜き = 잘라 내기, 撮影角度 = 촬영 각도, 照明条件 = 조명 조건, 単純に複製 = 단순 복제</td></tr>
+    <tr><td class="strong">k-fold cross-validation / holdout / stratification</td><td><mark>k 分割交差検証</mark> / ホールドアウト / 層化</td><td>소량 데이터 평가 안정화(<button class="qref" data-id="320">3세트 Q20</button>). 標本 = 표본, 推定値 = 추정치, 分割の仕方に左右 = 분할 방식에 좌우, 信頼性 = 신뢰성</td></tr>
     <tr><td class="strong">grounding / Grounding with Google Search</td><td><mark>グラウンディング</mark> / <mark>Google 検索によるグラウンディング</mark></td><td>검색 결과·자체 데이터를 근거로 답변 생성(<button class="qref" data-id="302">3세트 Q2</button>). 문제집: 最新性 = 최신성, 市場動向 = 시장 동향, ドキュメント基盤 = 문서 기반, 根拠へのリンク = 출처 링크, 再現性 = 재현성</td></tr>
     <tr><td class="strong">feature engineering / feature selection</td><td><mark>特徴量エンジニアリング</mark> / <mark>特徴量選択</mark></td><td>BigQuery ML로 수행(1.1). Feature Store 쪽은 “特徴量の作成と統合”(2.1), “特徴の管理とサービング”(4.2). 해석 가능성 유지하며 줄이기(<button class="qref" data-id="316">3세트 Q16</button>): <mark>次元削減</mark> = 차원 축소, <mark>主成分分析</mark> = 주성분 분석(PCA), 合成変数 = 합성 변수, 累積寄与率 = 누적 기여율, 線形結合 = 선형 결합, 解釈可能性 = 해석 가능성</td></tr>
     <tr><td class="strong">classification / regression / forecasting / clustering</td><td><mark>分類</mark> / <mark>回帰</mark> / <mark>予測</mark> / <mark>クラスタリング</mark></td><td>주의: 가이드는 시계열 예측(forecasting)과 예측 생성(prediction) 모두 “予測”로 씀 → 문맥으로 구분</td></tr>
