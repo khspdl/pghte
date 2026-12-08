@@ -137,7 +137,7 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-12-08",
-  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311, 312, 313],
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311, 312, 313, 314],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -145,7 +145,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
     <tr><td>2세트</td><td>8</td><td>0</td><td>2</td></tr>
-    <tr><td>3세트</td><td>6</td><td>0</td><td>0</td></tr>
+    <tr><td>3세트</td><td>7</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -162,7 +162,7 @@ var GUIDES = [
 <section>
   <h2>2.2 ノートブック（Gemini Enterprise Agent Platform Workbench、Colab Enterprise など）を使用したモデルのプロトタイピング (노트북으로 모델 프로토타이핑)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>노트북 환경 구축·실행 시 협업·보안 모범 사례<br><small>ノートブック環境の構築と実行時におけるコラボレーションとセキュリティのベスト プラクティスの適用</small></td><td>인터넷 금지 → <mark>외부 IP 없음 + Private Google Access</mark>(Google API만 내부 경로) + <mark>VPC Service Controls</mark>(반출 방지). Cloud NAT는 인터넷으로 <b>내보내는</b> 장치라 오답. 인증은 연결된 서비스 계정(키 JSON 배포 금지). <mark>Colab Enterprise</mark> = 노트북·런타임이 <b>프로젝트 리소스</b> → IAM·조직 정책, 런타임 템플릿으로 머신·네트워크 표준화(개인 Colab과 차이). 정지 잊음으로 GPU 비용 증가 + 수고 최소 → <mark>유휴 종료</mark>(무조작 시 자동 정지, 기본 활성·180분, 정지해도 디스크 보존·디스크 요금은 계속). 삭제·재생성 규칙·예산 알림·GPU 금지는 오답. 개발·프로덕션 환경 분리(프로덕션은 일부만) → <mark>프로젝트 분리 + 프로젝트 단위 IAM</mark>(프로젝트 = IAM·과금·할당량 경계). 이름 접두사·전원 편집자 + 신청제·SA 키 배포는 기술적 통제 아님</td><td><button class="qref" data-id="11">Q11</button> ✕ <button class="qref" data-id="15">Q15</button> <button class="qref" data-id="209">2세트 Q9</button> <button class="qref" data-id="310">3세트 Q10</button></td></tr>
+    <tr><td>노트북 환경 구축·실행 시 협업·보안 모범 사례<br><small>ノートブック環境の構築と実行時におけるコラボレーションとセキュリティのベスト プラクティスの適用</small></td><td>인터넷 금지 → <mark>외부 IP 없음 + Private Google Access</mark>(Google API만 내부 경로) + <mark>VPC Service Controls</mark>(반출 방지). Cloud NAT는 인터넷으로 <b>내보내는</b> 장치라 오답. 인증은 연결된 서비스 계정(키 JSON 배포 금지). <mark>Colab Enterprise</mark> = 노트북·런타임이 <b>프로젝트 리소스</b> → IAM·조직 정책, 런타임 템플릿으로 머신·네트워크 표준화(개인 Colab과 차이). 정지 잊음으로 GPU 비용 증가 + 수고 최소 → <mark>유휴 종료</mark>(무조작 시 자동 정지, 기본 활성·180분, 정지해도 디스크 보존·디스크 요금은 계속). 삭제·재생성 규칙·예산 알림·GPU 금지는 오답. 개발·프로덕션 환경 분리(프로덕션은 일부만) → <mark>프로젝트 분리 + 프로젝트 단위 IAM</mark>(프로젝트 = IAM·과금·할당량 경계). 이름 접두사·전원 편집자 + 신청제·SA 키 배포는 기술적 통제 아님. 노트북 코드 공유 + 이력 + 리뷰 + 여러 명 통합 → <mark>Git 리포지토리 + 풀 리퀘스트</mark>(Workbench JupyterLab Git 확장). .ipynb diff가 읽기 어려우므로 출력 제거 후 커밋·로직은 Python 모듈로 분리. 날짜별 사본·공유 드라이브 직접 편집·채팅은 오답</td><td><button class="qref" data-id="11">Q11</button> ✕ <button class="qref" data-id="15">Q15</button> <button class="qref" data-id="209">2세트 Q9</button> <button class="qref" data-id="310">3세트 Q10</button> <button class="qref" data-id="314">3세트 Q14</button></td></tr>
     <tr><td>Workbench·Colab Enterprise에서 PyTorch·sklearn·JAX로 모델 개발<br><small>Agent Platform Workbench または Colab Enterprise ノートブックでの一般的なフレームワーク（PyTorch、sklearn、JAX など）を使用したモデル開発</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>노트북에서 Model Garden의 기반 모델·오픈소스 모델로 프로토타입<br><small>ノートブック環境における、Model Garden のさまざまな基盤モデルとオープンソースモデルを使用したプロトタイプモデルの作成</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
@@ -546,7 +546,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -591,7 +591,7 @@ var GUIDES = [
     <tr><td class="strong">Model as a Service (MaaS)</td><td>Model Garden の<mark>サービスとしてのモデル</mark></td><td>Model Garden에서 서버 관리 없이 API로 쓰는 모델. 문제집 표기는 マネージド API（Model as a Service）(<button class="qref" data-id="5">Q5</button>)</td></tr>
     <tr><td class="strong">personally identifiable information (PII)</td><td><mark>個人を特定できる情報 [PII]</mark> / 機密情報</td><td>데이터 프라이버시(2.1). 비식별화는 Sensitive Data Protection. PII 위치 찾기(<button class="qref" data-id="312">3세트 Q12</button>): <mark>検査</mark> = 검사(inspection), 検出器 = 검출기(infoType), 走査 = 스캔, 所在 = 소재(위치), 秘匿化 = 비식별화(문제집 표기), 目視 = 육안, 網羅性 = 망라성, 見落とし = 누락</td></tr>
     <tr><td class="strong">in-memory Python framework</td><td>インメモリ Python フレームワーク</td><td>pandas 등. 작은 데이터 전처리(2.1)</td></tr>
-    <tr><td class="strong">notebook / prototyping</td><td><mark>ノートブック</mark> / <mark>プロトタイピング</mark></td><td>Agent Platform Workbench, Colab Enterprise(2.2). Colab Enterprise 문제집 표기: <mark>ランタイム テンプレート</mark>, 組織のポリシー(<button class="qref" data-id="15">Q15</button>)</td></tr>
+    <tr><td class="strong">notebook / prototyping</td><td><mark>ノートブック</mark> / <mark>プロトタイピング</mark></td><td>Agent Platform Workbench, Colab Enterprise(2.2). Colab Enterprise 문제집 표기: <mark>ランタイム テンプレート</mark>, 組織のポリシー(<button class="qref" data-id="15">Q15</button>). 공동 개발(<button class="qref" data-id="314">3세트 Q14</button>): Git リポジトリ, <mark>プル リクエスト</mark> = 풀 리퀘스트, バージョン管理システム = 버전 관리 시스템, 変更履歴 = 변경 이력, 差分 = 차이(diff), 統合 = 통합(병합), 上書き = 덮어쓰기, 試行錯誤 = 시행착오, 出力を除去 = 출력 제거, 切り出す = 잘라 내다</td></tr>
     <tr><td class="strong">ML experiments (tracking)</td><td><mark>ML テスト</mark>のトラッキングと実行</td><td>가이드 2.3 표기. 여기서 “テスト”는 소프트웨어 테스트가 아니라 <b>실험(experiment)</b>. 문제집은 実験 / 実行(run) / 横並びで比較(<button class="qref" data-id="12">Q12</button>)</td></tr>
     <tr><td class="strong">LLM-as-a-Judge</td><td>LLM-as-a-Judge(영어 그대로)</td><td>LLM이 다른 모델 출력을 채점하는 생성 AI 평가(2.3). 문제집: 評価用のモデル, 採点, 参照回答 = 참조 답변, <mark>根拠への忠実性</mark> = 근거 충실성(groundedness)(<button class="qref" data-id="14">Q14</button>). 6.2 지속 평가: 生成 AI 評価サービス, 評価用データセット, 評価観点, 両輪 = 두 바퀴, 的外れ = 엉뚱함, 妥当性 = 타당성(<button class="qref" data-id="50">Q50</button>)</td></tr>
     <tr><td class="strong">artifact / version / lineage</td><td>アーティファクト / バージョン / <mark>リネージ</mark></td><td>Experiments, ML Metadata로 추적(2.3). 문제집은 データ系譜 = 데이터 계보, 依存関係 = 의존 관계(<button class="qref" data-id="13">Q13</button>)</td></tr>
