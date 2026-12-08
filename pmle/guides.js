@@ -181,8 +181,8 @@ var GUIDES = [
 {
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
-  updated: "2026-12-05",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225],
+  updated: "2026-12-08",
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -190,6 +190,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>2세트</td><td>10</td><td>2</td><td>4</td></tr>
+    <tr><td>3세트</td><td>1</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -199,7 +200,7 @@ var GUIDES = [
     <tr><td>모델 유형 선택(ARIMA, DNN, LLM)<br><small>モデルタイプの選択（ARIMA、DNN、LLM など）</small></td><td>라벨 데이터가 적고(클래스당 수백 장) 처음부터 학습하면 과적합 → <mark>전이 학습</mark>(사전 학습 모델의 하위 층 재사용 + 상위 층만 재학습) + 데이터 증강. 모델 확대·학습률 증가·검증 데이터 축소는 오답. 고정 클래스 + 라벨 충분 + 대량·저지연·저비용 → LLM이 아니라 <mark>경량 전용 분류 모델</mark>(LLM 프롬프트는 라벨 없을 때 Q7, 미세 조정해도 추론 비용 큼)</td><td><button class="qref" data-id="219">2세트 Q19</button> <button class="qref" data-id="222">2세트 Q22</button> △</td></tr>
     <tr><td>제품 선택(AutoML, BigQuery ML, Agent Platform Pipelines)<br><small>プロダクトの選択（Agent Platform AutoML、BigQuery ML、Agent Platform Pipelines など）</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>배포 전략 선택<br><small>デプロイ戦略の選択</small></td><td>정시 1회·실시간 불필요 → <mark>배치 추론</mark>(예약 실행, 결과는 테이블). 데이터가 BigQuery면 <mark>BigQuery ML + ML.PREDICT 예약 쿼리</mark>. 즉시 응답 → 온라인 엔드포인트. 엣지는 현장 오프라인·초저지연일 때만(매장 수가 많다는 이유로 엣지 X)</td><td><button class="qref" data-id="24">Q24</button> ✕</td></tr>
-    <tr><td>해석 가능성 요건이 있는 모델 기법<br><small>解釈可能性要件のあるモデル手法</small></td><td>표 데이터 + 개별 예측 설명 필수(규제) → <mark>트리 계열(GBDT) + 특징량 기여도</mark>(로컬 설명). Agent Platform은 Explainable AI, BigQuery ML은 ML.EXPLAIN_PREDICT. “정확도 최대화”만인 DNN·앙상블은 함정, 클러스터링은 스코어링 아님</td><td><button class="qref" data-id="16">Q16</button></td></tr>
+    <tr><td>해석 가능성 요건이 있는 모델 기법<br><small>解釈可能性要件のあるモデル手法</small></td><td>표 데이터 + 개별 예측 설명 필수(규제) → <mark>트리 계열(GBDT) + 특징량 기여도</mark>(로컬 설명). Agent Platform은 Explainable AI, BigQuery ML은 ML.EXPLAIN_PREDICT. “정확도 최대화”만인 DNN·앙상블은 함정, 클러스터링은 스코어링 아님. 특징 수천 개(학습 시간·과적합) + 해석 가능성 유지하며 줄이기 → <mark>특징 선택</mark>(중요도·상관·L1 정규화, 원래 열 유지). 주성분 분석(PCA)은 합성 변수라 해석 어려움, 무작위 선택·층 추가는 오답</td><td><button class="qref" data-id="16">Q16</button> <button class="qref" data-id="316">3세트 Q16</button></td></tr>
   </tbody></table></div>
 </section>
 
@@ -333,7 +334,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-08",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -391,6 +392,7 @@ var GUIDES = [
     <tr><td>두 특징의 조합이 의미(위도 × 경도)</td><td>교차 특징(feature cross)</td><td>선형 모델에 비선형성 추가. BigQuery ML <code>ML.FEATURE_CROSS</code></td></tr>
     <tr><td>결측값</td><td>중앙값·최빈값 대체 + “결측 여부” 표시 특징</td><td>대체 통계는 학습 데이터 기준(<button class="qref" data-id="38">Q38</button>)</td></tr>
     <tr><td>텍스트</td><td>토큰화 → 임베딩(Embeddings API)</td><td>전처리는 학습·서빙 공통(<button class="qref" data-id="33">Q33</button>)</td></tr>
+    <tr><td>특징이 너무 많음(수천 개, 학습 시간·과적합)</td><td><mark>특징 선택</mark>(중요도·상관·L1) / 차원 축소(PCA)</td><td>해석 가능성 필요 → 특징 선택(원래 열 유지). PCA는 원래 특징의 선형 결합이라 성분 의미 설명이 어려움(<button class="qref" data-id="316">3세트 Q16</button>). 선택 기준은 학습 데이터로만 계산</td></tr>
   </tbody></table></div>
   <p>학습과 서빙에서 같은 변환을 쓰는 방법: BigQuery ML <code>TRANSFORM</code>(<button class="qref" data-id="2">Q2</button>), 모델에 전처리 레이어 포함, 파이프라인 공통 컴포넌트(<button class="qref" data-id="38">Q38</button>), Feature Store(<button class="qref" data-id="28">Q28</button>).</p>
 </section>
@@ -546,7 +548,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -561,7 +563,7 @@ var GUIDES = [
     <tr><td class="strong">foundation model</td><td><mark>基盤モデル</mark></td><td>Gemini, Imagen, Veo 등. Model Garden에서 고름. Imagen = 정지 이미지(静止画), Veo = 동영상(短尺動画 = 숏폼), 背景を差し替え = 배경 교체(<button class="qref" data-id="207">2세트 Q7</button>). <mark>マルチモーダル</mark> = 멀티모달, 동영상 이해·요약(<button class="qref" data-id="306">3세트 Q6</button>): 章立て = 장 구성, 要約 = 요약, 文字起こし = 문자 변환(전사), 発話 = 발화, 箇条書き = 글머리 기호</td></tr>
     <tr><td class="strong">fine-tuning / tuning</td><td><mark>ファインチューニング</mark> / チューニング</td><td>“BigQuery を使用した Gemini モデルのファインチューニング”(1.1), 튜닝 시점(3.2). 문제집: <mark>教師ありファインチューニング</mark> = SFT, 入出力ペア, 書式の一貫性 / <mark>検索拡張生成（RAG）</mark>(<button class="qref" data-id="21">Q21</button>)</td></tr>
     <tr><td class="strong">grounding / Grounding with Google Search</td><td><mark>グラウンディング</mark> / <mark>Google 検索によるグラウンディング</mark></td><td>검색 결과·자체 데이터를 근거로 답변 생성(<button class="qref" data-id="302">3세트 Q2</button>). 문제집: 最新性 = 최신성, 市場動向 = 시장 동향, ドキュメント基盤 = 문서 기반, 根拠へのリンク = 출처 링크, 再現性 = 재현성</td></tr>
-    <tr><td class="strong">feature engineering / feature selection</td><td><mark>特徴量エンジニアリング</mark> / <mark>特徴量選択</mark></td><td>BigQuery ML로 수행(1.1). Feature Store 쪽은 “特徴量の作成と統合”(2.1), “特徴の管理とサービング”(4.2)</td></tr>
+    <tr><td class="strong">feature engineering / feature selection</td><td><mark>特徴量エンジニアリング</mark> / <mark>特徴量選択</mark></td><td>BigQuery ML로 수행(1.1). Feature Store 쪽은 “特徴量の作成と統合”(2.1), “特徴の管理とサービング”(4.2). 해석 가능성 유지하며 줄이기(<button class="qref" data-id="316">3세트 Q16</button>): <mark>次元削減</mark> = 차원 축소, <mark>主成分分析</mark> = 주성분 분석(PCA), 合成変数 = 합성 변수, 累積寄与率 = 누적 기여율, 線形結合 = 선형 결합, 解釈可能性 = 해석 가능성</td></tr>
     <tr><td class="strong">classification / regression / forecasting / clustering</td><td><mark>分類</mark> / <mark>回帰</mark> / <mark>予測</mark> / <mark>クラスタリング</mark></td><td>주의: 가이드는 시계열 예측(forecasting)과 예측 생성(prediction) 모두 “予測”로 씀 → 문맥으로 구분</td></tr>
     <tr><td class="strong">time series forecasting (ARIMA_PLUS)</td><td><mark>時系列予測</mark> / <mark>祝日効果</mark> / <mark>季節性</mark></td><td>BigQuery ML ARIMA_PLUS·ML.FORECAST·holiday_region은 영어 그대로(<button class="qref" data-id="1">Q1</button>). 外れ値 = 이상값, 自己相関 = 자기 상관</td></tr>
     <tr><td class="strong">TRANSFORM clause / binning / feature cross</td><td><mark>TRANSFORM 句</mark> / <mark>ビン分割</mark>(ビニング) / <mark>特徴量クロス</mark></td><td>BigQuery ML 전처리를 모델에 저장(<button class="qref" data-id="2">Q2</button>). 標準化 = 표준화, ワンホット エンコーディング = 원-핫 인코딩</td></tr>
