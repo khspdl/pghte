@@ -137,7 +137,7 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-12-08",
-  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309],
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -145,7 +145,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
     <tr><td>2세트</td><td>8</td><td>0</td><td>2</td></tr>
-    <tr><td>3세트</td><td>2</td><td>0</td><td>0</td></tr>
+    <tr><td>3세트</td><td>3</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -162,7 +162,7 @@ var GUIDES = [
 <section>
   <h2>2.2 ノートブック（Gemini Enterprise Agent Platform Workbench、Colab Enterprise など）を使用したモデルのプロトタイピング (노트북으로 모델 프로토타이핑)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>노트북 환경 구축·실행 시 협업·보안 모범 사례<br><small>ノートブック環境の構築と実行時におけるコラボレーションとセキュリティのベスト プラクティスの適用</small></td><td>인터넷 금지 → <mark>외부 IP 없음 + Private Google Access</mark>(Google API만 내부 경로) + <mark>VPC Service Controls</mark>(반출 방지). Cloud NAT는 인터넷으로 <b>내보내는</b> 장치라 오답. 인증은 연결된 서비스 계정(키 JSON 배포 금지). <mark>Colab Enterprise</mark> = 노트북·런타임이 <b>프로젝트 리소스</b> → IAM·조직 정책, 런타임 템플릿으로 머신·네트워크 표준화(개인 Colab과 차이). 정지 잊음으로 GPU 비용 증가 + 수고 최소 → <mark>유휴 종료</mark>(무조작 시 자동 정지, 기본 활성·180분, 정지해도 디스크 보존·디스크 요금은 계속). 삭제·재생성 규칙·예산 알림·GPU 금지는 오답</td><td><button class="qref" data-id="11">Q11</button> ✕ <button class="qref" data-id="15">Q15</button> <button class="qref" data-id="209">2세트 Q9</button></td></tr>
+    <tr><td>노트북 환경 구축·실행 시 협업·보안 모범 사례<br><small>ノートブック環境の構築と実行時におけるコラボレーションとセキュリティのベスト プラクティスの適用</small></td><td>인터넷 금지 → <mark>외부 IP 없음 + Private Google Access</mark>(Google API만 내부 경로) + <mark>VPC Service Controls</mark>(반출 방지). Cloud NAT는 인터넷으로 <b>내보내는</b> 장치라 오답. 인증은 연결된 서비스 계정(키 JSON 배포 금지). <mark>Colab Enterprise</mark> = 노트북·런타임이 <b>프로젝트 리소스</b> → IAM·조직 정책, 런타임 템플릿으로 머신·네트워크 표준화(개인 Colab과 차이). 정지 잊음으로 GPU 비용 증가 + 수고 최소 → <mark>유휴 종료</mark>(무조작 시 자동 정지, 기본 활성·180분, 정지해도 디스크 보존·디스크 요금은 계속). 삭제·재생성 규칙·예산 알림·GPU 금지는 오답. 개발·프로덕션 환경 분리(프로덕션은 일부만) → <mark>프로젝트 분리 + 프로젝트 단위 IAM</mark>(프로젝트 = IAM·과금·할당량 경계). 이름 접두사·전원 편집자 + 신청제·SA 키 배포는 기술적 통제 아님</td><td><button class="qref" data-id="11">Q11</button> ✕ <button class="qref" data-id="15">Q15</button> <button class="qref" data-id="209">2세트 Q9</button> <button class="qref" data-id="310">3세트 Q10</button></td></tr>
     <tr><td>Workbench·Colab Enterprise에서 PyTorch·sklearn·JAX로 모델 개발<br><small>Agent Platform Workbench または Colab Enterprise ノートブックでの一般的なフレームワーク（PyTorch、sklearn、JAX など）を使用したモデル開発</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>노트북에서 Model Garden의 기반 모델·오픈소스 모델로 프로토타입<br><small>ノートブック環境における、Model Garden のさまざまな基盤モデルとオープンソースモデルを使用したプロトタイプモデルの作成</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
@@ -546,7 +546,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -579,7 +579,7 @@ var GUIDES = [
     <tr><td class="strong">mini-batch size / input pipeline / out of memory</td><td><mark>ミニバッチ サイズ</mark> / <mark>入力パイプライン</mark> / 逐次ストリーミング</td><td>학습 OOM 대책(<button class="qref" data-id="17">Q17</button>). 学習率 = 학습률, エポック数 = 에포크 수, ワーカー = 워커. シャード = 샤드, プリフェッチ = 프리페치, 読み込み待ち = 읽기 대기, 使用率 = 사용률(<button class="qref" data-id="223">2세트 Q23</button>)</td></tr>
     <tr><td class="strong">accelerator / matrix operations / worker pool</td><td><mark>アクセラレータ</mark> / <mark>行列演算</mark> / ワーカー プール</td><td>가속기 선택(<button class="qref" data-id="19">Q19</button>). 高精度な数値計算 = 고정밀 계산, カスタム演算 = 커스텀 연산, 頻繁な分岐 = 잦은 분기</td></tr>
     <tr><td class="strong">batch inference / online endpoint / scheduled query</td><td><mark>バッチ推論</mark>(문서 표기 バッチ予測) / オンライン推論エンドポイント / <mark>スケジュール クエリ</mark></td><td>배포 전략(<button class="qref" data-id="24">Q24</button>). 常時稼働 = 상시 가동, 本番化 = 프로덕션화, アイドル時のコスト = 유휴 비용. Gemini 배치 추론 50% 할인(<button class="qref" data-id="204">2세트 Q4</button>): 割引レート = 할인 요율, 割り当て = 할당량(quota), 一括生成 = 일괄 생성. 입출력 BigQuery 지정(<button class="qref" data-id="226">2세트 Q26</button>): 入力元 = 입력원, 出力先 = 출력 대상, 中間ファイル = 중간 파일, 形式変換 = 형식 변환. BigQuery ML 모델 내보내기 → 엔드포인트(<button class="qref" data-id="304">3세트 Q4</button>): エクスポート = 내보내기, モデル レジストリに登録 = Model Registry 등록, 都度クエリ = 매번 쿼리, マテリアライズド ビュー = 구체화된 뷰(결과 캐시), 対応状況 = 지원 상황</td></tr>
-    <tr><td class="strong">least privilege / custom role / predefined role</td><td><mark>最小権限の原則</mark> / <mark>カスタム ロール</mark> / 事前定義ロール</td><td>엔드포인트 호출 권한(<button class="qref" data-id="227">2세트 Q27</button>): 編集者ロール = Editor, 管理者ロール = Admin, サービス アカウント キー = 서비스 계정 키, 監査ログ = 감사 로그, 認証 / 認可 = 인증 / 인가. 이름이 바뀌어도 IAM 역할 ID는 <code>roles/aiplatform.*</code> 그대로. 파이프라인 SA(<button class="qref" data-id="242">2세트 Q42</button>): 既定の Compute Engine サービス アカウント = 기본 SA, オーナー ロール = 소유자 역할, 責任分界 = 책임 분계, 影響範囲 = 영향 범위, スコープを絞る = 범위를 좁히다</td></tr>
+    <tr><td class="strong">least privilege / custom role / predefined role</td><td><mark>最小権限の原則</mark> / <mark>カスタム ロール</mark> / 事前定義ロール</td><td>엔드포인트 호출 권한(<button class="qref" data-id="227">2세트 Q27</button>): 編集者ロール = Editor, 管理者ロール = Admin, サービス アカウント キー = 서비스 계정 키, 監査ログ = 감사 로그, 認証 / 認可 = 인증 / 인가. 이름이 바뀌어도 IAM 역할 ID는 <code>roles/aiplatform.*</code> 그대로. 파이프라인 SA(<button class="qref" data-id="242">2세트 Q42</button>): 既定の Compute Engine サービス アカウント = 기본 SA, オーナー ロール = 소유자 역할, 責任分界 = 책임 분계, 影響範囲 = 영향 범위, スコープを絞る = 범위를 좁히다. 환경 분리(<button class="qref" data-id="310">3세트 Q10</button>): 開発環境 / 本番環境 = 개발 / 프로덕션, IAM、課金、割り当ての境界 = 프로젝트 경계, 接頭辞 = 접두사, 命名規則 = 명명 규칙, 申請制 = 신청제, 技術的な統制 = 기술적 통제, 漏洩 = 유출</td></tr>
     <tr><td class="strong">request-response logging / sampling rate / Cloud Audit Logs</td><td><mark>リクエスト / レスポンス ロギング</mark> / サンプリング レート / Cloud Audit Logs(監査ログ)</td><td>페이로드 축적(<button class="qref" data-id="228">2세트 Q28</button>): ペイロード = 입력·예측 값 자체, 指標 = 지표(집계값), 改修 = 수정, 蓄積 = 축적. 감사 로그는 누가 언제 호출했는지만</td></tr>
     <tr><td class="strong">deployment resource pool / co-hosting</td><td><mark>デプロイ リソース プール</mark> / コホスト(문제집 표기, 공식 문서 표기 확인 필요)</td><td>여러 모델이 같은 VM 공유(<button class="qref" data-id="229">2세트 Q29</button>): アイドル時のコスト = 유휴 비용, レプリカ = 레플리카, 段階的な入れ替え = 단계적 교체</td></tr>
     <tr><td class="strong">p99 latency / round-trip time / region</td><td><mark>99 パーセンタイル</mark> / <mark>ネットワーク往復時間</mark> / リージョン</td><td>멀티 리전 서빙(<button class="qref" data-id="230">2세트 Q30</button>): 遠隔地 = 원격지, 振り分ける = 분배, ロード バランシング = 부하 분산, リアルタイム入札 = 실시간 입찰, 事前計算 = 사전 계산</td></tr>
