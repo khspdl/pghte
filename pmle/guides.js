@@ -182,7 +182,7 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-08",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317],
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -190,7 +190,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>2세트</td><td>10</td><td>2</td><td>4</td></tr>
-    <tr><td>3세트</td><td>2</td><td>0</td><td>1</td></tr>
+    <tr><td>3세트</td><td>3</td><td>1</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -219,7 +219,7 @@ var GUIDES = [
 <section>
   <h2>3.3 トレーニングに適したハードウェアの選択 (학습용 하드웨어 선택)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>컴퓨팅·가속기 옵션 평가(CPU, GPU, TPU)<br><small>コンピューティング オプションとアクセラレータ オプションの評価（CPU、GPU、TPU など）</small></td><td>행렬 연산 중심 + 커스텀 연산 없음 + 큰 배치 → <mark>TPU</mark>. TPU 미지원 연산·일부 CPU 실행 → GPU. 커스텀 C++ 연산 다수·빠른 프로토타입 → CPU. 고정밀·잦은 분기는 TPU 부적합. 로컬 SSD는 I/O만. 비용 절감으로 <mark>Spot VM</mark>(언제든 중단) → <mark>체크포인트</mark>(가중치 + 옵티마이저 상태)를 Cloud Storage에 정기 저장·재개 시 복원(AIP_CHECKPOINT_DIR). 로그 통지·에포크 감소·타임아웃 단축은 오답</td><td><button class="qref" data-id="19">Q19</button> △ <button class="qref" data-id="218">2세트 Q18</button></td></tr>
+    <tr><td>컴퓨팅·가속기 옵션 평가(CPU, GPU, TPU)<br><small>コンピューティング オプションとアクセラレータ オプションの評価（CPU、GPU、TPU など）</small></td><td>행렬 연산 중심 + 커스텀 연산 없음 + 큰 배치 → <mark>TPU</mark>. TPU 미지원 연산·일부 CPU 실행 → GPU. 커스텀 C++ 연산 다수·빠른 프로토타입 → CPU. 고정밀·잦은 분기는 TPU 부적합. 로컬 SSD는 I/O만. 비용 절감으로 <mark>Spot VM</mark>(언제든 중단) → <mark>체크포인트</mark>(가중치 + 옵티마이저 상태)를 Cloud Storage에 정기 저장·재개 시 복원(AIP_CHECKPOINT_DIR). 로그 통지·에포크 감소·타임아웃 단축은 오답. GPU 메모리 부족으로 배치가 작음 + 정확도 유지 + 처리량 개선 → <mark>혼합 정밀도 학습</mark>(16비트 float16·bfloat16 계산 + 32비트 마스터 가중치, 메모리 약 ½·Tensor Core·TPU 고속, float16은 손실 스케일링). 배정밀도·층 추가는 메모리↑, 데이터 증가는 무관</td><td><button class="qref" data-id="19">Q19</button> △ <button class="qref" data-id="218">2세트 Q18</button> <button class="qref" data-id="318">3세트 Q18</button> ✕</td></tr>
     <tr><td>데이터 병렬·모델 병렬 분산 학습(GPU·TPU)<br><small>データ並列処理戦略とモデル並列処理戦略を用いた、GPU と TPU の分散トレーニングにおけるオプションの把握</small></td><td>모델이 디바이스 하나에 <b>안 들어감</b> → <mark>모델 병렬</mark>(층 분할·텐서 분할). 들어가면 데이터 병렬(전체 복사본, 처리량↑). 변형: 샤딩 데이터 병렬(FSDP·ZeRO). 실전은 둘을 조합. 데이터 병렬에서 노드를 늘려도 처리량 정체 + <b>기울기 집계 통신</b>이 병목 → <mark>Reduction Server</mark>(집계 전담 리듀서 노드 = CPU VM, 링 all-reduce 대비 통신 약 절반, GPU 다중 노드·NCCL 대상). 배치 1·1노드·모델 병렬 전환은 오답. 전제: 분산은 통신 부하로 <mark>디바이스 n배 ≠ 속도 n배</mark>(스케일 효율 &lt; 100%) → 실측해 고성능 1대와 총비용 비교, 실효 배치↑로 학습률 재조정. “항상 싸다·정확도↑·튜닝 불필요”는 오답</td><td><button class="qref" data-id="18">Q18</button> △ <button class="qref" data-id="217">2세트 Q17</button> △ <button class="qref" data-id="225">2세트 Q25</button></td></tr>
   </tbody></table></div>
 </section>
@@ -334,7 +334,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-08",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -459,7 +459,7 @@ var GUIDES = [
     <tr><td>손실이 <b>진동·발산</b>, NaN</td><td>학습률이 너무 큼, 기울기 폭주, 입력 미정규화</td><td>학습률 낮추기, 기울기 클리핑, 입력 표준화</td></tr>
     <tr><td>학습 <b>초기에만</b> 발산(이후엔 큰 학습률로 빠르게, 마지막엔 안정시키고 싶음)</td><td>무작위 초기 가중치에서 큰 갱신</td><td><mark>학습률 워밍업 + 감쇠 스케줄</mark>(작게 시작 → 정점 → 코사인·단계 감쇠, <button class="qref" data-id="317">3세트 Q17</button> △). 최대 고정·배치 1·에포크 증가는 무효</td></tr>
     <tr><td>손실이 <b>거의 안 줄어듦</b></td><td>학습률이 너무 작음, 기울기 소실(깊은 망·sigmoid)</td><td>학습률 올리기, ReLU 계열 활성화, 배치 정규화, 잔차 연결</td></tr>
-    <tr><td><b>메모리 부족(OOM)</b></td><td>배치가 큼, 데이터를 한 번에 메모리로 읽음</td><td>배치 축소, <code>tf.data</code> 스트리밍(<button class="qref" data-id="17">Q17</button>), 더 큰 메모리 가속기, 모델 병렬(<button class="qref" data-id="18">Q18</button>)</td></tr>
+    <tr><td><b>메모리 부족(OOM)</b></td><td>배치가 큼, 데이터를 한 번에 메모리로 읽음</td><td>배치 축소, <code>tf.data</code> 스트리밍(<button class="qref" data-id="17">Q17</button>), <mark>혼합 정밀도</mark>(<button class="qref" data-id="318">3세트 Q18</button> ✕), 더 큰 메모리 가속기, 모델 병렬(<button class="qref" data-id="18">Q18</button>)</td></tr>
     <tr><td>GPU 사용률이 낮음</td><td>입력 파이프라인 병목(I/O)</td><td><code>tf.data</code>의 prefetch·병렬 읽기(샤드 interleave), TFRecord, 데이터를 가까운 리전에. GPU 교체는 무효(<button class="qref" data-id="223">2세트 Q23</button>)</td></tr>
   </tbody></table></div>
   <p>배치 크기: 크면 빠르고 안정적이지만 메모리↑·일반화가 약간 나빠질 수 있음(배치를 키우면 학습률도 함께 키우는 것이 일반적).</p>
@@ -471,6 +471,7 @@ var GUIDES = [
     <tr><td>하이퍼파라미터 탐색</td><td>그리드 / 랜덤 / <mark>베이즈 최적화</mark></td><td>1회 학습이 비싸고 시도를 줄여야 함 → 베이즈(<button class="qref" data-id="20">Q20</button>). 파라미터가 많으면 그리드는 폭발, 랜덤이 그리드보다 효율적. 같은 시도 수에서 병렬도↑ → 베이즈의 탐색 질↓(<button class="qref" data-id="220">2세트 Q20</button> ✕)</td></tr>
     <tr><td>분산 학습</td><td><mark>데이터 병렬</mark> / <mark>모델 병렬</mark></td><td>모델은 칩 하나에 들어감 + 데이터가 많음 → 데이터 병렬. 모델 자체가 안 들어감 → 모델 병렬(<button class="qref" data-id="18">Q18</button>). 데이터 병렬에서 노드 간 기울기 집계 통신이 병목 → Reduction Server(<button class="qref" data-id="217">2세트 Q17</button>). n대 ≠ n배 속도(스케일 효율 실측, 학습률 재조정, <button class="qref" data-id="225">2세트 Q25</button>)</td></tr>
     <tr><td>가속기</td><td>CPU / GPU / TPU</td><td>행렬 연산 중심·큰 배치·커스텀 연산 없음 → TPU(<button class="qref" data-id="19">Q19</button>)</td></tr>
+    <tr><td>학습 메모리·속도</td><td><mark>혼합 정밀도</mark>(float16·bfloat16 + float32)</td><td>GPU 메모리 부족·배치 제한 + 정확도 유지 + 처리량↑ → 혼합 정밀도(메모리 약 ½, Tensor Core·TPU 고속, float16은 손실 스케일링). 배정밀도·층 추가는 메모리↑(<button class="qref" data-id="318">3세트 Q18</button> ✕)</td></tr>
     <tr><td>추론 경량화</td><td><mark>양자화</mark> / 지식 증류 / 가지치기</td><td>정확도 손실 최소로 지연 단축 → 양자화(<button class="qref" data-id="34">Q34</button>). 증류 = 큰 모델을 흉내 내는 작은 모델, 가지치기 = 작은 가중치 제거</td></tr>
     <tr><td>Spot VM 학습</td><td>체크포인트 저장·재개</td><td>중단 가능한 할인 VM이면 가중치 + 옵티마이저 상태를 GCS에 정기 저장(<button class="qref" data-id="218">2세트 Q18</button>)</td></tr>
     <tr><td>전이 학습</td><td>사전 학습 모델 + 마지막 층만 재학습(미세 조정)</td><td>라벨 데이터가 적을 때 가장 먼저 검토(+ 데이터 증강, <button class="qref" data-id="219">2세트 Q19</button>)</td></tr>
@@ -549,7 +550,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -579,7 +580,7 @@ var GUIDES = [
     <tr><td class="strong">online serving / centralized management</td><td><mark>オンライン サービング</mark> / <mark>一元管理</mark> / オンライン推論</td><td>Feature Store(<button class="qref" data-id="9">Q9</button> <button class="qref" data-id="28">Q28</button>). マテリアライズド ビュー = 구체화된 뷰, 低レイテンシ = 저지연, オフライン取得 = 학습용 오프라인 조회, 応答予算 = 응답 시간 예산, 鮮度 = 신선도</td></tr>
     <tr><td class="strong">deterministic tokenization / pseudonymization / masking</td><td><mark>暗号ベースのトークン化</mark> / <mark>決定的な仮名化</mark> / <mark>マスキング</mark></td><td>문제집 표기(<button class="qref" data-id="10">Q10</button>). 識別子 = 식별자, 参照整合性 = 참조 무결성, 不可逆 = 비가역</td></tr>
     <tr><td class="strong">Private Google Access / VPC Service Controls</td><td><mark>プライベート Google アクセス</mark>(옛 限定公開の Google アクセス, 문제집은 영어) / <mark>サービス境界</mark> / データの持ち出し</td><td>인터넷 금지 노트북(<button class="qref" data-id="11">Q11</button>). 外部 IP, 下り（外向き）通信 = egress, 多層防御 = 다층 방어</td></tr>
-    <tr><td class="strong">mini-batch size / input pipeline / out of memory</td><td><mark>ミニバッチ サイズ</mark> / <mark>入力パイプライン</mark> / 逐次ストリーミング</td><td>학습 OOM 대책(<button class="qref" data-id="17">Q17</button>). 学習率 = 학습률, エポック数 = 에포크 수, ワーカー = 워커. シャード = 샤드, プリフェッチ = 프리페치, 読み込み待ち = 읽기 대기, 使用率 = 사용률(<button class="qref" data-id="223">2세트 Q23</button>). 학습률 스케줄(<button class="qref" data-id="317">3세트 Q17</button>): <mark>ウォームアップ</mark> = 워밍업, <mark>減衰</mark> = 감쇠, 発散 = 발산, 収束 = 수렴, 局所解 = 국소해, 勾配の分散 = 기울기 분산</td></tr>
+    <tr><td class="strong">mini-batch size / input pipeline / out of memory</td><td><mark>ミニバッチ サイズ</mark> / <mark>入力パイプライン</mark> / 逐次ストリーミング</td><td>학습 OOM 대책(<button class="qref" data-id="17">Q17</button>). 学習率 = 학습률, エポック数 = 에포크 수, ワーカー = 워커. シャード = 샤드, プリフェッチ = 프리페치, 読み込み待ち = 읽기 대기, 使用率 = 사용률(<button class="qref" data-id="223">2세트 Q23</button>). 학습률 스케줄(<button class="qref" data-id="317">3세트 Q17</button>): <mark>ウォームアップ</mark> = 워밍업, <mark>減衰</mark> = 감쇠, 発散 = 발산, 収束 = 수렴, 局所解 = 국소해, 勾配の分散 = 기울기 분산. GPU 메모리 부족(<button class="qref" data-id="318">3세트 Q18</button>): <mark>混合精度トレーニング</mark> = 혼합 정밀도 학습, 浮動小数点 = 부동소수점, 倍精度 = 배정밀도(64비트), 低精度 = 저정밀도(16비트), 活性化 = 활성화, ワーカー プール = 워커 풀, 表現力 = 표현력</td></tr>
     <tr><td class="strong">accelerator / matrix operations / worker pool</td><td><mark>アクセラレータ</mark> / <mark>行列演算</mark> / ワーカー プール</td><td>가속기 선택(<button class="qref" data-id="19">Q19</button>). 高精度な数値計算 = 고정밀 계산, カスタム演算 = 커스텀 연산, 頻繁な分岐 = 잦은 분기</td></tr>
     <tr><td class="strong">batch inference / online endpoint / scheduled query</td><td><mark>バッチ推論</mark>(문서 표기 バッチ予測) / オンライン推論エンドポイント / <mark>スケジュール クエリ</mark></td><td>배포 전략(<button class="qref" data-id="24">Q24</button>). 常時稼働 = 상시 가동, 本番化 = 프로덕션화, アイドル時のコスト = 유휴 비용. Gemini 배치 추론 50% 할인(<button class="qref" data-id="204">2세트 Q4</button>): 割引レート = 할인 요율, 割り当て = 할당량(quota), 一括生成 = 일괄 생성. 입출력 BigQuery 지정(<button class="qref" data-id="226">2세트 Q26</button>): 入力元 = 입력원, 出力先 = 출력 대상, 中間ファイル = 중간 파일, 形式変換 = 형식 변환. BigQuery ML 모델 내보내기 → 엔드포인트(<button class="qref" data-id="304">3세트 Q4</button>): エクスポート = 내보내기, モデル レジストリに登録 = Model Registry 등록, 都度クエリ = 매번 쿼리, マテリアライズド ビュー = 구체화된 뷰(결과 캐시), 対応状況 = 지원 상황</td></tr>
     <tr><td class="strong">least privilege / custom role / predefined role</td><td><mark>最小権限の原則</mark> / <mark>カスタム ロール</mark> / 事前定義ロール</td><td>엔드포인트 호출 권한(<button class="qref" data-id="227">2세트 Q27</button>): 編集者ロール = Editor, 管理者ロール = Admin, サービス アカウント キー = 서비스 계정 키, 監査ログ = 감사 로그, 認証 / 認可 = 인증 / 인가. 이름이 바뀌어도 IAM 역할 ID는 <code>roles/aiplatform.*</code> 그대로. 파이프라인 SA(<button class="qref" data-id="242">2세트 Q42</button>): 既定の Compute Engine サービス アカウント = 기본 SA, オーナー ロール = 소유자 역할, 責任分界 = 책임 분계, 影響範囲 = 영향 범위, スコープを絞る = 범위를 좁히다. 환경 분리(<button class="qref" data-id="310">3세트 Q10</button>): 開発環境 / 本番環境 = 개발 / 프로덕션, IAM、課金、割り当ての境界 = 프로젝트 경계, 接頭辞 = 접두사, 命名規則 = 명명 규칙, 申請制 = 신청제, 技術的な統制 = 기술적 통제, 漏洩 = 유출</td></tr>
