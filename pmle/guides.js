@@ -99,7 +99,7 @@ var GUIDES = [
   id: "s1",
   title: "1. 로우코드 AI 솔루션 구축 (13%)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305, 306],
+  related: [1, 2, 3, 4, 5, 6, 7, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305, 306, 307],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -107,7 +107,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>7</td><td>2</td><td>2</td></tr>
     <tr><td>2세트</td><td>7</td><td>1</td><td>1</td></tr>
-    <tr><td>3세트</td><td>6</td><td>1</td><td>1</td></tr>
+    <tr><td>3세트</td><td>7</td><td>1</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -126,7 +126,7 @@ var GUIDES = [
   <h2>1.2 Google Cloud AI API または基盤モデルを使用した AI ソリューションの構築 (Google Cloud AI API·기반 모델로 AI 솔루션 구축)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>Model Garden에서 작업에 맞는 모델 평가·선택<br><small>Gemini Enterprise Agent Platform の Model Garden から、特定のタスクに応じたモデルの評価と選択</small></td><td>자체 VPC 호스팅(외부 API 불가) → <mark>오픈 웨이트(셀프 배포)</mark> + <mark>라이선스</mark>(상용·자체 호스팅 허용) 확인. Google 호스팅 API면 MaaS. 언어 수·파라미터 수 자체는 기준 아님(작업별 성능·가속기 비용)</td><td><button class="qref" data-id="5">Q5</button> △</td></tr>
-    <tr><td>업계 특화 API(Document AI API, Vision API, Translate API 등)로 앱 구축<br><small>業界固有の API（Document AI API、Vision API、Translate API など）を使用したアプリケーションの構築</small></td><td>문서에서 항목(키-값·엔티티) 추출, 학습 없이 → <mark>Document AI 폼 파서·특화형 프로세서</mark>(손글씨·여러 레이아웃 OK). Vision API <code>DOCUMENT_TEXT_DETECTION</code>은 글자+좌표만(항목 의미 없음). Vision API 라벨 감지는 <b>범용 라벨</b>만 → 자사 고유 클래스(외관 불량 등)는 AutoML. 반대로 이미지 부적절 콘텐츠(성인·폭력 등 <b>범용 기준</b>) + 공수 최소 → <mark>Vision API 세이프서치 감지</mark>(카테고리별 가능성 반환, 임곗값만 정함). 정형 텍스트 대량·저비용 번역 + 일반 품질 + 문체 조정 불필요 → <mark>Cloud Translation API</mark>(고유 용어는 용어집, 문체·문맥 조정은 Gemini). 원칙: 사전 학습 API → 커스텀 → 기반 모델 → 자체 학습 순</td><td><button class="qref" data-id="3">Q3</button> △ <button class="qref" data-id="6">Q6</button> ✕ <button class="qref" data-id="203">2세트 Q3</button> <button class="qref" data-id="303">3세트 Q3</button></td></tr>
+    <tr><td>업계 특화 API(Document AI API, Vision API, Translate API 등)로 앱 구축<br><small>業界固有の API（Document AI API、Vision API、Translate API など）を使用したアプリケーションの構築</small></td><td>문서에서 항목(키-값·엔티티) 추출, 학습 없이 → <mark>Document AI 폼 파서·특화형 프로세서</mark>(손글씨·여러 레이아웃 OK). Vision API <code>DOCUMENT_TEXT_DETECTION</code>은 글자+좌표만(항목 의미 없음). Vision API 라벨 감지는 <b>범용 라벨</b>만 → 자사 고유 클래스(외관 불량 등)는 AutoML. 반대로 이미지 부적절 콘텐츠(성인·폭력 등 <b>범용 기준</b>) + 공수 최소 → <mark>Vision API 세이프서치 감지</mark>(카테고리별 가능성 반환, 임곗값만 정함). 정형 텍스트 대량·저비용 번역 + 일반 품질 + 문체 조정 불필요 → <mark>Cloud Translation API</mark>(고유 용어는 용어집, 문체·문맥 조정은 Gemini). 음성 → 글(통화 녹음 전사) → <mark>Speech-to-Text</mark>(화자 분리·자동 구두점), 텍스트 언어 판별 → <mark>Translation API 언어 감지</mark>. Text-to-Speech는 반대 방향(글 → 음성). 원칙: 사전 학습 API → 커스텀 → 기반 모델 → 자체 학습 순</td><td><button class="qref" data-id="3">Q3</button> △ <button class="qref" data-id="6">Q6</button> ✕ <button class="qref" data-id="203">2세트 Q3</button> <button class="qref" data-id="303">3세트 Q3</button> <button class="qref" data-id="307">3세트 Q7</button></td></tr>
     <tr><td>사용 사례별 솔루션 구축·모델 튜닝(Gemini, Imagen, Veo, Model Garden의 서비스형 모델)<br><small>特定のユースケース向けのソリューションの構築とモデルのチューニング（Gemini、Imagen、Veo、Model Garden のサービスとしてのモデルなど）</small></td><td>출력 형태로 고름: 정지 이미지 생성·편집(배경 교체 등) → <mark>Imagen</mark>, 동영상 → <mark>Veo</mark>, 텍스트·멀티모달 이해 → Gemini. 음성 + 슬라이드 양쪽에 정보가 있는 강의 동영상의 장 구성·요약 → <mark>동영상을 멀티모달 Gemini에 직접 입력</mark>(긴 강의는 장 단위 분할). 음성 문자 변환만·썸네일만은 정보 누락 이미지 생성은 Gemini 이미지 생성 모델로 이행 중(최신 목록 확인). 최신 공개 정보(제품 발표·시장 동향)에 낡은·틀린 답 + 문서 기반 없음 → <mark>Google 검색 그라운딩</mark>(검색 결과를 근거로 답, 출처 링크). 사내 문서면 RAG·자체 데이터 그라운딩. 미세 조정·temperature 0·“사실만” 지시는 모르는 지식을 못 채움</td><td><button class="qref" data-id="207">2세트 Q7</button> <button class="qref" data-id="302">3세트 Q2</button> <button class="qref" data-id="306">3세트 Q6</button></td></tr>
     <tr><td>비용·지연 시간·가용성을 고려한 Gemini 앱 최적화<br><small>費用、レイテンシ、可用性を考慮した Gemini ベースのアプリケーションの最適化</small></td><td>같은 긴 입력을 반복 전송 → <mark>컨텍스트 캐시</mark>(명시적 캐시는 TTL 스토리지 요금 있음 → 재사용 많을수록 이득). temperature·maxOutputTokens는 출력 쪽이라 입력 비용 무관. 그 밖에 작은 모델(Flash-Lite). 실시간 불필요한 대량 생성 + 비용 최소 → <mark>배치 추론</mark>(옛 배치 예측, 실시간 대비 50% 할인, 입력·출력은 GCS JSONL·BigQuery). 온라인 API 병렬 호출·Cloud Run functions 경유는 단가 그대로, 미세 조정은 비용 절감 아님</td><td><button class="qref" data-id="4">Q4</button> <button class="qref" data-id="204">2세트 Q4</button></td></tr>
   </tbody></table></div>
@@ -543,7 +543,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -582,7 +582,7 @@ var GUIDES = [
     <tr><td class="strong">self-host / inference server / service mesh</td><td><mark>セルフホスト</mark> / <mark>推論サーバー</mark> / サービス メッシュ</td><td>GKE 서빙(<button class="qref" data-id="232">2세트 Q32</button>): モデル成果物 = 모델 아티팩트, コンテナ化 = 컨테이너화, ワークロード = 워크로드, マネージド サービング = 관리형 서빙, 責任範囲 = 책임 범위</td></tr>
     <tr><td class="strong">pipeline parameter / template</td><td><mark>パイプライン パラメータ</mark> / パラメータ化 / テンプレート</td><td>파이프라인 재사용(<button class="qref" data-id="237">2세트 Q37</button>): コンパイル = 컴파일, 引数 = 인수, 使い回す = 재사용, 外出し = 밖으로 빼기, 反映漏れ = 반영 누락, 保守性 = 유지보수성. 태스크 재시도(<button class="qref" data-id="239">2세트 Q39</button>): <mark>リトライ</mark> = 재시도, <mark>バックオフ</mark> = 재시도 간격 증가, 一過性 = 일과성(transient), 恒久的な不具合 = 항구적 결함</td></tr>
     <tr><td class="strong">traffic split / canary / rollback</td><td><mark>トラフィック分割</mark> / <mark>カナリア デプロイ</mark> / <mark>切り戻し</mark></td><td>롤아웃 전략(4.1)(<button class="qref" data-id="27">Q27</button>). アンデプロイ = 배포 해제, 本番トラフィック = 프로덕션 트래픽. 긴급 롤백(<button class="qref" data-id="235">2세트 Q35</button>): <mark>トラフィック配分</mark> = 트래픽 배분, ダウンタイム = 다운타임, 不具合 = 결함, デプロイ済み = 배포 완료</td></tr>
-    <tr><td class="strong">industry-specific APIs</td><td><mark>業界固有の API</mark></td><td>Document AI API, Vision API, Translate API. Cloud Translation API(<button class="qref" data-id="203">2세트 Q3</button>): 定型的 = 정형적, 文体調整 = 문체 조정, 対訳データ = 대역 데이터, 系列変換モデル = 시퀀스 변환 모델, 汎用 = 범용</td></tr>
+    <tr><td class="strong">industry-specific APIs</td><td><mark>業界固有の API</mark></td><td>Document AI API, Vision API, Translate API. Cloud Translation API(<button class="qref" data-id="203">2세트 Q3</button>): 定型的 = 정형적, 文体調整 = 문체 조정, 対訳データ = 대역 데이터, 系列変換モデル = 시퀀스 변환 모델, 汎用 = 범용. 통화 녹음(<button class="qref" data-id="307">3세트 Q7</button>): Speech-to-Text = 음성 → 글(テキスト化·文字起こし), Text-to-Speech = 音声を合成(반대 방향), <mark>言語検出</mark> = 언어 감지, 話者分離 = 화자 분리(문제집 표기), 句読点の自動付与 = 자동 구두점, 応対 = 응대</td></tr>
     <tr><td class="strong">Model as a Service (MaaS)</td><td>Model Garden の<mark>サービスとしてのモデル</mark></td><td>Model Garden에서 서버 관리 없이 API로 쓰는 모델. 문제집 표기는 マネージド API（Model as a Service）(<button class="qref" data-id="5">Q5</button>)</td></tr>
     <tr><td class="strong">personally identifiable information (PII)</td><td><mark>個人を特定できる情報 [PII]</mark> / 機密情報</td><td>데이터 프라이버시(2.1). 비식별화는 Sensitive Data Protection</td></tr>
     <tr><td class="strong">in-memory Python framework</td><td>インメモリ Python フレームワーク</td><td>pandas 등. 작은 데이터 전처리(2.1)</td></tr>
