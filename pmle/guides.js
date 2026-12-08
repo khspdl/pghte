@@ -182,7 +182,7 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-08",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322, 323, 324],
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -190,7 +190,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>2세트</td><td>10</td><td>2</td><td>4</td></tr>
-    <tr><td>3세트</td><td>9</td><td>2</td><td>3</td></tr>
+    <tr><td>3세트</td><td>10</td><td>2</td><td>4</td></tr>
   </tbody></table></div>
 </section>
 
@@ -198,7 +198,7 @@ var GUIDES = [
   <h2>3.1 費用、複雑さ、レイテンシ、スケーラビリティを考慮し、タスクに応じたモデルの構築 (비용·복잡도·지연·확장성을 고려한 모델 구축)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>모델 유형 선택(ARIMA, DNN, LLM)<br><small>モデルタイプの選択（ARIMA、DNN、LLM など）</small></td><td>라벨 데이터가 적고(클래스당 수백 장) 처음부터 학습하면 과적합 → <mark>전이 학습</mark>(사전 학습 모델의 하위 층 재사용 + 상위 층만 재학습) + 데이터 증강. 모델 확대·학습률 증가·검증 데이터 축소는 오답. 데이터 적음 + 촬영 각도·조명 변화에 약함 + 추가 수집 불가 → <mark>데이터 증강</mark>(회전·반전·밝기·대비, 학습 데이터에만). 단순 복제는 과적합↑, 테스트 데이터 혼입은 누수, 해상도↓는 무관. 고정밀 대형 모델(Model Garden)을 리소스 제한 환경용으로 정확도 유지하며 작게 → <mark>지식 증류</mark>(교사 출력 확률 분포로 학생 학습, 양자화·가지치기와 조합). 처음부터 작은 모델·층 무작위 삭제·요청 솎아 내기는 오답. 고정 클래스 + 라벨 충분 + 대량·저지연·저비용 → LLM이 아니라 <mark>경량 전용 분류 모델</mark>(LLM 프롬프트는 라벨 없을 때 Q7, 미세 조정해도 추론 비용 큼)</td><td><button class="qref" data-id="219">2세트 Q19</button> <button class="qref" data-id="222">2세트 Q22</button> △ <button class="qref" data-id="319">3세트 Q19</button> <button class="qref" data-id="321">3세트 Q21</button></td></tr>
-    <tr><td>제품 선택(AutoML, BigQuery ML, Agent Platform Pipelines)<br><small>プロダクトの選択（Agent Platform AutoML、BigQuery ML、Agent Platform Pipelines など）</small></td><td>—</td><td>미출제</td></tr>
+    <tr><td>제품 선택(AutoML, BigQuery ML, Agent Platform Pipelines)<br><small>プロダクトの選択（Agent Platform AutoML、BigQuery ML、Agent Platform Pipelines など）</small></td><td>수천만 임베딩에서 요청마다 상위 k를 수십 ms(추천 후보 생성·RAG 검색) → <mark>Vector Search 인덱스 + 근사 최근접 이웃(ANN)</mark>(ScaNN 기반 관리형, BigQuery 임베딩 → GCS → 인덱스 → 인덱스 엔드포인트). BigQuery 안의 분석·배치 검색은 VECTOR_SEARCH. 전수 내적·RDB ORDER BY는 지연 초과, 매일 밤 캐시는 실행 시 맥락 반영 불가</td><td><button class="qref" data-id="325">3세트 Q25</button> △</td></tr>
     <tr><td>배포 전략 선택<br><small>デプロイ戦略の選択</small></td><td>정시 1회·실시간 불필요 → <mark>배치 추론</mark>(예약 실행, 결과는 테이블). 데이터가 BigQuery면 <mark>BigQuery ML + ML.PREDICT 예약 쿼리</mark>. 즉시 응답 → 온라인 엔드포인트. 엣지는 현장 오프라인·초저지연일 때만(매장 수가 많다는 이유로 엣지 X)</td><td><button class="qref" data-id="24">Q24</button> ✕</td></tr>
     <tr><td>해석 가능성 요건이 있는 모델 기법<br><small>解釈可能性要件のあるモデル手法</small></td><td>표 데이터 + 개별 예측 설명 필수(규제) → <mark>트리 계열(GBDT) + 특징량 기여도</mark>(로컬 설명). Agent Platform은 Explainable AI, BigQuery ML은 ML.EXPLAIN_PREDICT. “정확도 최대화”만인 DNN·앙상블은 함정, 클러스터링은 스코어링 아님. 특징 수천 개(학습 시간·과적합) + 해석 가능성 유지하며 줄이기 → <mark>특징 선택</mark>(중요도·상관·L1 정규화, 원래 열 유지). 주성분 분석(PCA)은 합성 변수라 해석 어려움, 무작위 선택·층 추가는 오답</td><td><button class="qref" data-id="16">Q16</button> <button class="qref" data-id="316">3세트 Q16</button></td></tr>
   </tbody></table></div>
@@ -554,7 +554,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -653,7 +653,7 @@ var GUIDES = [
     <tr><td class="strong">Ray on Gemini Enterprise Agent Platform</td><td>Ray on Vertex AI</td><td>5.1. 문제집 표기는 “Ray on Agent Platform（旧 Ray on Vertex AI）”. 強化学習 = 강화 학습, 分散協調 = 분산 협조(<button class="qref" data-id="25">Q25</button>)</td></tr>
     <tr><td class="strong">Managed Service for Apache Airflow</td><td>Cloud Composer</td><td>5.1. 일본어 문서 “Cloud Composer は Managed Service for Apache Airflow に進化します”. 문제집 “Managed Service for Apache Airflow（旧 Cloud Composer）”(<button class="qref" data-id="37">Q37</button>). オペレーター = 오퍼레이터, 運用ノウハウ = 운영 노하우, 移行コスト = 이전 비용</td></tr>
     <tr><td class="strong">Managed Service for Apache Spark</td><td>Dataproc</td><td>가이드 2.1은 “Apache Spark”로만 표기. 문제집은 “Managed Service for Apache Spark（旧 Dataproc）”(<button class="qref" data-id="8">Q8</button>)</td></tr>
-    <tr><td class="strong">Embeddings API / Vector Search / RAG Engine</td><td>Vertex AI Embeddings / Vertex AI Vector Search / Vertex AI RAG Engine</td><td>가이드에 직접 이름은 없음. 생성 AI 앱 문제에 나올 수 있음</td></tr>
+    <tr><td class="strong">Embeddings API / Vector Search / RAG Engine</td><td>Vertex AI Embeddings / Vertex AI Vector Search / Vertex AI RAG Engine</td><td>가이드에 직접 이름은 없음. 생성 AI 앱 문제에 나올 수 있음. Vector Search = 문제집 표기 ベクトル検索, ScaNN 기반, 추천 후보 생성(<button class="qref" data-id="325">3세트 Q25</button>): <mark>近似最近傍探索</mark> = ANN, 内積 = 내적, 候補生成 = 후보 생성, 厳密解 = 엄밀해, 探索空間 = 탐색 공간, 推薦システム = 추천 시스템</td></tr>
     <tr><td class="strong">Agent Search</td><td>Vertex AI Search</td><td>관리형 수집~검색(RAG 검색 단계). 일본어 가이드(PAA) 표기 エージェント検索(<button class="qref" data-id="221">2세트 Q21</button>). チャンク設計 = 청크 설계, 文書の分割 = 문서 분할, 重なり = 겹침, 検索段階 / 生成段階 = 검색 / 생성 단계</td></tr>
     <tr><td class="strong">AI.GENERATE_EMBEDDING</td><td>ML.GENERATE_EMBEDDING</td><td>BigQuery ML 임베딩 함수(새 쿼리는 AI.GENERATE_EMBEDDING 권장, 문제집은 옛 이름). VECTOR_SEARCH, ベクトル インデックス, 近似最近傍, 総当たり(공식 ブルート フォース), 埋め込み(공식 エンベディング), セマンティック検索(<button class="qref" data-id="202">2세트 Q2</button>)</td></tr>
     <tr><td class="strong">authorized view / policy tag</td><td><mark>承認済みビュー</mark> / ポリシータグ</td><td>BigQuery 열·범위 제한(<button class="qref" data-id="212">2세트 Q12</button>). 機密列 = 기밀 열, 複製 = 복제, 閲覧者ロール = 뷰어 역할, 周知 = 공지, 二重管理 = 이중 관리</td></tr>
