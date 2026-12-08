@@ -182,7 +182,7 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-08",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320],
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -190,14 +190,14 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>2세트</td><td>10</td><td>2</td><td>4</td></tr>
-    <tr><td>3세트</td><td>5</td><td>1</td><td>2</td></tr>
+    <tr><td>3세트</td><td>6</td><td>1</td><td>2</td></tr>
   </tbody></table></div>
 </section>
 
 <section>
   <h2>3.1 費用、複雑さ、レイテンシ、スケーラビリティを考慮し、タスクに応じたモデルの構築 (비용·복잡도·지연·확장성을 고려한 모델 구축)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>모델 유형 선택(ARIMA, DNN, LLM)<br><small>モデルタイプの選択（ARIMA、DNN、LLM など）</small></td><td>라벨 데이터가 적고(클래스당 수백 장) 처음부터 학습하면 과적합 → <mark>전이 학습</mark>(사전 학습 모델의 하위 층 재사용 + 상위 층만 재학습) + 데이터 증강. 모델 확대·학습률 증가·검증 데이터 축소는 오답. 데이터 적음 + 촬영 각도·조명 변화에 약함 + 추가 수집 불가 → <mark>데이터 증강</mark>(회전·반전·밝기·대비, 학습 데이터에만). 단순 복제는 과적합↑, 테스트 데이터 혼입은 누수, 해상도↓는 무관. 고정 클래스 + 라벨 충분 + 대량·저지연·저비용 → LLM이 아니라 <mark>경량 전용 분류 모델</mark>(LLM 프롬프트는 라벨 없을 때 Q7, 미세 조정해도 추론 비용 큼)</td><td><button class="qref" data-id="219">2세트 Q19</button> <button class="qref" data-id="222">2세트 Q22</button> △ <button class="qref" data-id="319">3세트 Q19</button></td></tr>
+    <tr><td>모델 유형 선택(ARIMA, DNN, LLM)<br><small>モデルタイプの選択（ARIMA、DNN、LLM など）</small></td><td>라벨 데이터가 적고(클래스당 수백 장) 처음부터 학습하면 과적합 → <mark>전이 학습</mark>(사전 학습 모델의 하위 층 재사용 + 상위 층만 재학습) + 데이터 증강. 모델 확대·학습률 증가·검증 데이터 축소는 오답. 데이터 적음 + 촬영 각도·조명 변화에 약함 + 추가 수집 불가 → <mark>데이터 증강</mark>(회전·반전·밝기·대비, 학습 데이터에만). 단순 복제는 과적합↑, 테스트 데이터 혼입은 누수, 해상도↓는 무관. 고정밀 대형 모델(Model Garden)을 리소스 제한 환경용으로 정확도 유지하며 작게 → <mark>지식 증류</mark>(교사 출력 확률 분포로 학생 학습, 양자화·가지치기와 조합). 처음부터 작은 모델·층 무작위 삭제·요청 솎아 내기는 오답. 고정 클래스 + 라벨 충분 + 대량·저지연·저비용 → LLM이 아니라 <mark>경량 전용 분류 모델</mark>(LLM 프롬프트는 라벨 없을 때 Q7, 미세 조정해도 추론 비용 큼)</td><td><button class="qref" data-id="219">2세트 Q19</button> <button class="qref" data-id="222">2세트 Q22</button> △ <button class="qref" data-id="319">3세트 Q19</button> <button class="qref" data-id="321">3세트 Q21</button></td></tr>
     <tr><td>제품 선택(AutoML, BigQuery ML, Agent Platform Pipelines)<br><small>プロダクトの選択（Agent Platform AutoML、BigQuery ML、Agent Platform Pipelines など）</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>배포 전략 선택<br><small>デプロイ戦略の選択</small></td><td>정시 1회·실시간 불필요 → <mark>배치 추론</mark>(예약 실행, 결과는 테이블). 데이터가 BigQuery면 <mark>BigQuery ML + ML.PREDICT 예약 쿼리</mark>. 즉시 응답 → 온라인 엔드포인트. 엣지는 현장 오프라인·초저지연일 때만(매장 수가 많다는 이유로 엣지 X)</td><td><button class="qref" data-id="24">Q24</button> ✕</td></tr>
     <tr><td>해석 가능성 요건이 있는 모델 기법<br><small>解釈可能性要件のあるモデル手法</small></td><td>표 데이터 + 개별 예측 설명 필수(규제) → <mark>트리 계열(GBDT) + 특징량 기여도</mark>(로컬 설명). Agent Platform은 Explainable AI, BigQuery ML은 ML.EXPLAIN_PREDICT. “정확도 최대화”만인 DNN·앙상블은 함정, 클러스터링은 스코어링 아님. 특징 수천 개(학습 시간·과적합) + 해석 가능성 유지하며 줄이기 → <mark>특징 선택</mark>(중요도·상관·L1 정규화, 원래 열 유지). 주성분 분석(PCA)은 합성 변수라 해석 어려움, 무작위 선택·층 추가는 오답</td><td><button class="qref" data-id="16">Q16</button> <button class="qref" data-id="316">3세트 Q16</button></td></tr>
@@ -334,7 +334,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-08",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -472,7 +472,7 @@ var GUIDES = [
     <tr><td>분산 학습</td><td><mark>데이터 병렬</mark> / <mark>모델 병렬</mark></td><td>모델은 칩 하나에 들어감 + 데이터가 많음 → 데이터 병렬. 모델 자체가 안 들어감 → 모델 병렬(<button class="qref" data-id="18">Q18</button>). 데이터 병렬에서 노드 간 기울기 집계 통신이 병목 → Reduction Server(<button class="qref" data-id="217">2세트 Q17</button>). n대 ≠ n배 속도(스케일 효율 실측, 학습률 재조정, <button class="qref" data-id="225">2세트 Q25</button>)</td></tr>
     <tr><td>가속기</td><td>CPU / GPU / TPU</td><td>행렬 연산 중심·큰 배치·커스텀 연산 없음 → TPU(<button class="qref" data-id="19">Q19</button>)</td></tr>
     <tr><td>학습 메모리·속도</td><td><mark>혼합 정밀도</mark>(float16·bfloat16 + float32)</td><td>GPU 메모리 부족·배치 제한 + 정확도 유지 + 처리량↑ → 혼합 정밀도(메모리 약 ½, Tensor Core·TPU 고속, float16은 손실 스케일링). 배정밀도·층 추가는 메모리↑(<button class="qref" data-id="318">3세트 Q18</button> ✕)</td></tr>
-    <tr><td>추론 경량화</td><td><mark>양자화</mark> / 지식 증류 / 가지치기</td><td>정확도 손실 최소로 지연 단축 → 양자화(<button class="qref" data-id="34">Q34</button>). 증류 = 큰 모델을 흉내 내는 작은 모델, 가지치기 = 작은 가중치 제거</td></tr>
+    <tr><td>추론 경량화</td><td><mark>양자화</mark> / 지식 증류 / 가지치기</td><td>정확도 손실 최소로 지연 단축 → 양자화(<button class="qref" data-id="34">Q34</button>). 증류 = 큰 모델의 출력(확률 분포)을 교사로 작은 모델 학습 → 고정밀 대형 모델을 정확도 유지하며 작게(<button class="qref" data-id="321">3세트 Q21</button>, 처음부터 작은 모델보다 정확), 가지치기 = 작은 가중치 제거. 실무는 증류 → 양자화 순으로 겹침</td></tr>
     <tr><td>Spot VM 학습</td><td>체크포인트 저장·재개</td><td>중단 가능한 할인 VM이면 가중치 + 옵티마이저 상태를 GCS에 정기 저장(<button class="qref" data-id="218">2세트 Q18</button>)</td></tr>
     <tr><td>전이 학습</td><td>사전 학습 모델 + 마지막 층만 재학습(미세 조정)</td><td>라벨 데이터가 적을 때 가장 먼저 검토(+ 데이터 증강, <button class="qref" data-id="219">2세트 Q19</button>)</td></tr>
     <tr><td>데이터 증강</td><td>회전·반전·잘라 내기·밝기·대비 변경</td><td>추가 수집 없이 각도·조명 변화에 대한 견고성↑. 약점과 같은 종류의 변환을 학습 데이터에만 적용, 뜻이 바뀌는 변환(6↔9 회전)은 피함. 단순 복제는 새 정보 없음 → 과적합↑(<button class="qref" data-id="319">3세트 Q19</button>)</td></tr>
@@ -552,7 +552,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -611,7 +611,7 @@ var GUIDES = [
     <tr><td class="strong">data parallelism / model parallelism</td><td><mark>データ並列処理</mark> / <mark>モデル並列処理</mark></td><td>분산 학습 전략(3.3). 모델이 안 들어가면 モデル並列(<button class="qref" data-id="18">Q18</button>). 문제집: 層分割 = 층 분할, テンソル分割 = 텐서 분할, ゼロから = 처음부터. Reduction Server(영어 그대로): 勾配の集約 = 기울기 집계, リデューサー ノード = 리듀서 노드, ノード間通信 = 노드 간 통신, 帯域効率 = 대역폭 효율(<button class="qref" data-id="217">2세트 Q17</button>). スケール効率 = 확장 효율, 実効バッチ サイズ = 실효 배치 크기, 実測 = 실측(<button class="qref" data-id="225">2세트 Q25</button>)</td></tr>
     <tr><td class="strong">accelerator (GPU, TPU)</td><td><mark>アクセラレータ</mark></td><td>3.3, 4.2</td></tr>
     <tr><td class="strong">Spot VM / checkpoint</td><td>Spot VM / <mark>チェックポイント</mark> / 永続ストレージ</td><td>중단 가능한 할인 VM에서 학습 재개(<button class="qref" data-id="218">2세트 Q18</button>). 中断 = 중단, 再開 = 재개, 復元 = 복원, 最適化器の状態 = 옵티마이저 상태</td></tr>
-    <tr><td class="strong">quantization / utilization / queuing</td><td><mark>量子化</mark> / <mark>使用率</mark> / キューイング・待ち行列</td><td>추론 지연 대책(<button class="qref" data-id="34">Q34</button>). 計算精度 = 계산 정밀도, 軽量化 = 경량화, メモリ帯域 = 메모리 대역폭, 解像度 = 해상도, 表現力 = 표현력</td></tr>
+    <tr><td class="strong">quantization / utilization / queuing</td><td><mark>量子化</mark> / <mark>使用率</mark> / キューイング・待ち行列</td><td>추론 지연 대책(<button class="qref" data-id="34">Q34</button>). 計算精度 = 계산 정밀도, 軽量化 = 경량화, メモリ帯域 = 메모리 대역폭, 解像度 = 해상도, 表現力 = 표현력. 경량화(<button class="qref" data-id="321">3세트 Q21</button>): <mark>知識蒸留</mark> = 지식 증류, 教師モデル / 生徒モデル = 교사 / 학생 모델, 教師信号 = 교사 신호, <mark>枝刈り</mark> = 가지치기, 確率分布 = 확률 분포, 間引く = 솎아 내다</td></tr>
     <tr><td class="strong">batch inference / online inference</td><td><mark>バッチ推論</mark> / <mark>オンライン推論</mark></td><td>4.1</td></tr>
     <tr><td class="strong">prebuilt container / custom container</td><td><mark>ビルド済みコンテナ</mark> / <mark>カスタム コンテナ</mark></td><td>4.1. 문제집은 事前ビルド コンテナ. 後処理 = 후처리, ヘルスチェック = 헬스 체크(<button class="qref" data-id="26">Q26</button> <button class="qref" data-id="35">Q35</button>). 依存関係 = 의존 관계, 保守 = 유지보수, 自前で構築 = 직접 구축. 학습에도 사전 빌드 컨테이너(<button class="qref" data-id="224">2세트 Q24</button>): カスタム トレーニング, リクエスト駆動 = 요청 기반</td></tr>
     <tr><td class="strong">A/B testing / canary deployment</td><td>A/B テスト / <mark>カナリア デプロイ</mark></td><td>모델 롤아웃 전략(4.1)</td></tr>
