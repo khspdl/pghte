@@ -6,7 +6,8 @@
 /* 모의고사 세트 목록. 새 세트를 시작하면 여기에 추가 */
 var SETS = [
   { id: 1, name: "1세트" },
-  { id: 2, name: "2세트" }
+  { id: 2, name: "2세트" },
+  { id: 3, name: "3세트" }
 ];
 
 var PROBLEMS = [
@@ -5535,5 +5536,60 @@ var PROBLEMS = [
   ],
   oneLine: "전체 평균 지표는 일부 조건에서만 생긴 열화를 숨기므로, 촬영 시간대 같은 의미 있는 세그먼트별로 지표를 나눠 각각 감시한다.",
   tip: "“전체로는 못 알아챘다”가 나오면 세그먼트(슬라이스)별 평가가 답입니다. 이미지·텍스트 모델은 Model Monitoring(표 형식) 대상이 아니므로 요청/응답 로깅(2세트 Q28) → BigQuery 집계 → Cloud Monitoring(알림 라우팅은 2세트 Q49)으로 직접 구성합니다. 1세트 Q48(공정성 슬라이스)과 같은 원리입니다."
+},
+{
+  id: 301,
+  title: "애널리스트가 ML 엔지니어의 추론 엔드포인트를 SQL에서 Python 없이 사용 → BigQuery 리모트 모델 + ML.PREDICT",
+  added: "2026-12-08",
+  tags: ["BigQuery ML", "리모트 모델", "ML.PREDICT", "Agent Platform 엔드포인트", "SQL 추론"],
+  mine: "D",
+  correct: "D",
+  section: "1.1",
+  freq: "high",
+  freqNote: "시험 가이드 1.1 “BigQuery ML を使用した予測の生成”에 해당하고 CLAUDE.md 기준 high(BigQuery ML)입니다. <b>기존 엔드포인트를 SQL에서 쓰려면 리모트 모델 + ML.PREDICT</b>를 가져가면 됩니다.",
+  question: {
+    en: "アナリスト チームが、ML エンジニアの作成した推論エンドポイントを SQL から利用したいと考えています。分析対象のデータは BigQuery にあり、Python を書かずに予測結果を得たいです。最も適した方法はどれですか。",
+    ko: "애널리스트 팀이 ML 엔지니어가 만든 추론 엔드포인트를 SQL에서 이용하고 싶어 합니다. 분석 대상 데이터는 BigQuery에 있으며, Python을 작성하지 않고 예측 결과를 얻고 싶습니다. 가장 적합한 방법은 무엇입니까?"
+  },
+  options: {
+    A: { en: "BigQuery のデータをエクスポートし、アナリストが Python スクリプトで推論を実行する", ko: "BigQuery 데이터를 내보내고, 애널리스트가 Python 스크립트로 추론을 실행한다" },
+    B: { en: "同等のモデルを BigQuery ML で一から作り直し、ML.PREDICT で推論する", ko: "동등한 모델을 BigQuery ML로 처음부터 다시 만들고, ML.PREDICT로 추론한다" },
+    C: { en: "推論結果をあらかじめ全件計算し、静的なテーブルとして毎日置き換える", ko: "추론 결과를 미리 전부 계산해, 정적 테이블로 매일 교체한다" },
+    D: { en: "BigQuery でリモートモデルを作成し、ML.PREDICT で推論エンドポイントを呼び出す", ko: "BigQuery에서 리모트 모델을 만들고, ML.PREDICT로 추론 엔드포인트를 호출한다" }
+  },
+  explanation: {
+    A: { en: "Python を書かずに済ませたいという要件に反し、データの移動という手間も発生します。", ko: "Python을 작성하지 않고 끝내고 싶다는 요건에 반하며, 데이터를 옮기는 수고도 발생합니다." },
+    B: { en: "既存のモデルがあるにもかかわらず二重にモデルを保守することになり、精度の一致も保証されません。", ko: "기존 모델이 있는데도 모델을 이중으로 유지보수하게 되며, 정확도가 일치한다는 보장도 없습니다." },
+    C: { en: "運用としては成立しますが、新しい行や任意の条件に対して即座に推論できず、要件に対して回りくどい方法です。", ko: "운영으로서는 성립하지만, 새 행이나 임의의 조건에 대해 즉시 추론할 수 없어 요건에 비해 우회적인 방법입니다." },
+    D: { en: "正解です。リモートモデルとして登録したエンドポイントを SQL の関数から呼び出せるため、Python を書かずに予測結果を取得できます。", ko: "정답입니다. 리모트 모델로 등록한 엔드포인트를 SQL 함수에서 호출할 수 있으므로, Python을 작성하지 않고 예측 결과를 얻을 수 있습니다." }
+  },
+  explanationAll: {
+    en: "BigQuery ではリモートモデルという仕組みで外部の推論エンドポイントを登録でき、登録後は ML.PREDICT を使って通常の SQL クエリの中から推論を実行できます。これにより ML エンジニアが作成したモデルを、アナリストが Python を書かずに利用できます。モデルの再実装やデータのエクスポートは、保守コストと手間の面で不利です。",
+    ko: "BigQuery에서는 리모트 모델이라는 구조로 외부 추론 엔드포인트를 등록할 수 있으며, 등록 후에는 ML.PREDICT를 사용해 일반 SQL 쿼리 안에서 추론을 실행할 수 있습니다. 이를 통해 ML 엔지니어가 만든 모델을 애널리스트가 Python을 작성하지 않고 이용할 수 있습니다. 모델 재구현이나 데이터 내보내기는 유지보수 비용과 수고 면에서 불리합니다."
+  },
+  refs: [],
+  keywords: [
+    ["ML エンジニアの作成した推論エンドポイント", "이미 있는 모델(엔드포인트)을 재사용해야 함", "B(재구현)"],
+    ["SQL から利用 / Python を書かずに", "SQL 안에서 끝나야 함", "A(Python 스크립트)"],
+    ["分析対象のデータは BigQuery にあり", "데이터를 옮기지 않고 그 자리에서 추론", "A(내보내기)"],
+    ["予測結果を得たい(任意の行・条件)", "필요할 때 바로 추론", "C(사전 전량 계산)"],
+    ["リモートモデル + ML.PREDICT", "외부 엔드포인트를 BigQuery 모델로 등록해 SQL로 호출", "D 정답"]
+  ],
+  keywordNote: "“기존 엔드포인트 + SQL만 + 데이터는 BigQuery” 세 조건이 모두 리모트 모델을 가리킵니다.",
+  whyWrong: "",
+  whyRight: "<p>BigQuery ML의 <mark>리모트 모델</mark>은 BigQuery 밖의 모델(Agent Platform 엔드포인트, Gemini 등)을 BigQuery 모델 객체로 등록하는 기능입니다. 등록하면 일반 BigQuery ML 모델처럼 <code>ML.PREDICT</code>로 호출할 수 있고, 행 데이터는 BigQuery가 엔드포인트로 보내고 결과를 테이블 형태로 돌려줍니다.</p><pre><code>-- ① 연결(Cloud 리소스 연결)의 서비스 계정에 엔드포인트 호출 권한(Vertex AI User 등)을 준 뒤\nCREATE MODEL `proj.ds.churn_remote`\n  INPUT (age INT64, plan STRING)\n  OUTPUT (score FLOAT64)\n  REMOTE WITH CONNECTION `proj.us.my_conn`\n  OPTIONS (endpoint = 'https://us-central1-aiplatform.googleapis.com/v1/projects/proj/locations/us-central1/endpoints/1234');\n\n-- ② 애널리스트는 SQL만\nSELECT * FROM ML.PREDICT(MODEL `proj.ds.churn_remote`, TABLE `proj.ds.customers`);</code></pre><p>모델은 ML 엔지니어가 엔드포인트 하나로 관리하고, 애널리스트는 SQL만 씁니다. 데이터 이동도, 모델 이중 관리도 없습니다. 1세트 Q7(리모트 모델로 Gemini 호출)과 같은 구조로, 대상이 Gemini가 아니라 자체 엔드포인트일 뿐입니다.</p>",
+  others: {
+    A: "내보내기 + Python은 “Python 없이” 요건에 정면으로 반하고 데이터 이동 수고도 생깁니다.",
+    B: "BigQuery ML로 재구현하면 같은 모델을 두 벌 유지보수해야 하고 정확도 일치도 보장되지 않습니다. 기존 엔드포인트를 재사용하는 것이 핵심입니다.",
+    C: "매일 전량 사전 계산은 동작은 하지만 새 행·임의 조건에 즉시 추론할 수 없고, 쓰지 않는 결과까지 계산하는 우회 방법입니다."
+  },
+  rules: [
+    ["기존 Agent Platform 엔드포인트를 SQL에서 호출(Python 없이)", "BigQuery 리모트 모델 + ML.PREDICT"],
+    ["BigQuery에서 Gemini 호출(1세트 Q7)", "리모트 모델 + AI.GENERATE_TEXT"],
+    ["BigQuery 밖에서 학습한 TensorFlow·ONNX 등 모델 파일을 BigQuery 안에서 실행", "모델 가져오기(CREATE MODEL ... model_type='TENSORFLOW'/'ONNX')"],
+    ["같은 모델 재구현·데이터 내보내기·전량 사전 계산", "이중 관리·요건 위반·즉시성 없음(오답)"]
+  ],
+  oneLine: "이미 있는 추론 엔드포인트를 애널리스트가 SQL만으로 쓰게 하려면, BigQuery에 리모트 모델로 등록하고 ML.PREDICT로 호출한다.",
+  tip: "“엔드포인트는 이미 있다 + SQL만”이면 리모트 모델, “모델 파일(TensorFlow·ONNX 등)은 있다 + BigQuery 안에서 실행”이면 모델 가져오기(import)입니다. 리모트 모델은 BigQuery 연결(Cloud 리소스 연결)의 서비스 계정에 엔드포인트 호출 권한이 필요합니다."
 }
 ];
