@@ -99,7 +99,7 @@ var GUIDES = [
   id: "s1",
   title: "1. 로우코드 AI 솔루션 구축 (13%)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 201, 202, 203, 204, 205, 206, 207, 301],
+  related: [1, 2, 3, 4, 5, 6, 7, 201, 202, 203, 204, 205, 206, 207, 301, 302],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -107,7 +107,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>7</td><td>2</td><td>2</td></tr>
     <tr><td>2세트</td><td>7</td><td>1</td><td>1</td></tr>
-    <tr><td>3세트</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>3세트</td><td>2</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -127,7 +127,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>Model Garden에서 작업에 맞는 모델 평가·선택<br><small>Gemini Enterprise Agent Platform の Model Garden から、特定のタスクに応じたモデルの評価と選択</small></td><td>자체 VPC 호스팅(외부 API 불가) → <mark>오픈 웨이트(셀프 배포)</mark> + <mark>라이선스</mark>(상용·자체 호스팅 허용) 확인. Google 호스팅 API면 MaaS. 언어 수·파라미터 수 자체는 기준 아님(작업별 성능·가속기 비용)</td><td><button class="qref" data-id="5">Q5</button> △</td></tr>
     <tr><td>업계 특화 API(Document AI API, Vision API, Translate API 등)로 앱 구축<br><small>業界固有の API（Document AI API、Vision API、Translate API など）を使用したアプリケーションの構築</small></td><td>문서에서 항목(키-값·엔티티) 추출, 학습 없이 → <mark>Document AI 폼 파서·특화형 프로세서</mark>(손글씨·여러 레이아웃 OK). Vision API <code>DOCUMENT_TEXT_DETECTION</code>은 글자+좌표만(항목 의미 없음). Vision API 라벨 감지는 <b>범용 라벨</b>만 → 자사 고유 클래스(외관 불량 등)는 AutoML. 정형 텍스트 대량·저비용 번역 + 일반 품질 + 문체 조정 불필요 → <mark>Cloud Translation API</mark>(고유 용어는 용어집, 문체·문맥 조정은 Gemini). 원칙: 사전 학습 API → 커스텀 → 기반 모델 → 자체 학습 순</td><td><button class="qref" data-id="3">Q3</button> △ <button class="qref" data-id="6">Q6</button> ✕ <button class="qref" data-id="203">2세트 Q3</button></td></tr>
-    <tr><td>사용 사례별 솔루션 구축·모델 튜닝(Gemini, Imagen, Veo, Model Garden의 서비스형 모델)<br><small>特定のユースケース向けのソリューションの構築とモデルのチューニング（Gemini、Imagen、Veo、Model Garden のサービスとしてのモデルなど）</small></td><td>출력 형태로 고름: 정지 이미지 생성·편집(배경 교체 등) → <mark>Imagen</mark>, 동영상 → <mark>Veo</mark>, 텍스트·멀티모달 이해 → Gemini. 이미지 생성은 Gemini 이미지 생성 모델로 이행 중(최신 목록 확인)</td><td><button class="qref" data-id="207">2세트 Q7</button></td></tr>
+    <tr><td>사용 사례별 솔루션 구축·모델 튜닝(Gemini, Imagen, Veo, Model Garden의 서비스형 모델)<br><small>特定のユースケース向けのソリューションの構築とモデルのチューニング（Gemini、Imagen、Veo、Model Garden のサービスとしてのモデルなど）</small></td><td>출력 형태로 고름: 정지 이미지 생성·편집(배경 교체 등) → <mark>Imagen</mark>, 동영상 → <mark>Veo</mark>, 텍스트·멀티모달 이해 → Gemini. 이미지 생성은 Gemini 이미지 생성 모델로 이행 중(최신 목록 확인). 최신 공개 정보(제품 발표·시장 동향)에 낡은·틀린 답 + 문서 기반 없음 → <mark>Google 검색 그라운딩</mark>(검색 결과를 근거로 답, 출처 링크). 사내 문서면 RAG·자체 데이터 그라운딩. 미세 조정·temperature 0·“사실만” 지시는 모르는 지식을 못 채움</td><td><button class="qref" data-id="207">2세트 Q7</button> <button class="qref" data-id="302">3세트 Q2</button></td></tr>
     <tr><td>비용·지연 시간·가용성을 고려한 Gemini 앱 최적화<br><small>費用、レイテンシ、可用性を考慮した Gemini ベースのアプリケーションの最適化</small></td><td>같은 긴 입력을 반복 전송 → <mark>컨텍스트 캐시</mark>(명시적 캐시는 TTL 스토리지 요금 있음 → 재사용 많을수록 이득). temperature·maxOutputTokens는 출력 쪽이라 입력 비용 무관. 그 밖에 작은 모델(Flash-Lite). 실시간 불필요한 대량 생성 + 비용 최소 → <mark>배치 추론</mark>(옛 배치 예측, 실시간 대비 50% 할인, 입력·출력은 GCS JSONL·BigQuery). 온라인 API 병렬 호출·Cloud Run functions 경유는 단가 그대로, 미세 조정은 비용 절감 아님</td><td><button class="qref" data-id="4">Q4</button> <button class="qref" data-id="204">2세트 Q4</button></td></tr>
   </tbody></table></div>
 </section>
@@ -331,8 +331,8 @@ var GUIDES = [
 {
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
-  updated: "2026-12-07",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246],
+  updated: "2026-12-08",
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -499,12 +499,13 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>요구</th><th>먼저 검토할 것</th></tr></thead><tbody>
     <tr><td>답변 형식·어조 조정, 예시 몇 개</td><td>프롬프트 설계(시스템 지시, few-shot)</td></tr>
     <tr><td>최신·사내 지식을 근거로 답변, 출처 표시</td><td><mark>RAG</mark>(검색 증강 생성: 임베딩 → 벡터 검색 → 프롬프트에 삽입). 관련 문서를 못 찾으면 검색 단계(임베딩 모델·청크)를, 찾았는데 답이 나쁘면 생성 단계(프롬프트·모델)를 고침(<button class="qref" data-id="221">2세트 Q21</button> ✕)</td></tr>
+    <tr><td>최신 <b>공개</b> 정보(뉴스·제품 발표), 문서 기반 없이 손쉽게</td><td><mark>Google 검색 그라운딩</mark>(검색 결과를 근거로 답 + 출처 링크). 미세 조정·temperature·“사실만” 지시는 모르는 지식을 못 채움(<button class="qref" data-id="302">3세트 Q2</button>)</td></tr>
     <tr><td>고유 서식·전문 용어를 안정적으로, 고품질 입출력 쌍 다수</td><td><mark>지도 미세 조정(SFT)</mark>(<button class="qref" data-id="21">Q21</button>)</td></tr>
     <tr><td>같은 긴 문맥을 반복 사용</td><td>컨텍스트 캐시(<button class="qref" data-id="4">Q4</button>)</td></tr>
     <tr><td>품질 평가</td><td>평가 데이터셋 + 계산 지표·LLM-as-a-judge(<button class="qref" data-id="14">Q14</button>), 운영 중 사용자 피드백(<button class="qref" data-id="50">Q50</button>)</td></tr>
     <tr><td>프롬프트 인젝션·유출 방지</td><td>Model Armor(<button class="qref" data-id="47">Q47</button>)</td></tr>
   </tbody></table></div>
-  <p>생성 파라미터: <b>temperature</b>(높을수록 다양·창의, 낮을수록 일관·결정적), top-p·top-k(후보 단어 범위), 최대 출력 토큰. 사실 정확성이 중요하면 temperature를 낮추지만, <b>보안 대책은 아님</b>(<button class="qref" data-id="47">Q47</button>). 환각(hallucination) 대책은 RAG + 근거 충실성(groundedness) 평가.</p>
+  <p>생성 파라미터: <b>temperature</b>(높을수록 다양·창의, 낮을수록 일관·결정적), top-p·top-k(후보 단어 범위), 최대 출력 토큰. 사실 정확성이 중요하면 temperature를 낮추지만, <b>보안 대책은 아님</b>(<button class="qref" data-id="47">Q47</button>). 환각(hallucination) 대책은 그라운딩(공개 정보는 Google 검색, 사내 문서는 RAG) + 근거 충실성(groundedness) 평가.</p>
 </section>
 
 <section>
@@ -542,7 +543,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -556,6 +557,7 @@ var GUIDES = [
     <tr><td class="strong">low-code AI</td><td>ローコード AI ソリューション</td><td>섹션 1 이름. BigQuery ML·AutoML·AI API·기반 모델</td></tr>
     <tr><td class="strong">foundation model</td><td><mark>基盤モデル</mark></td><td>Gemini, Imagen, Veo 등. Model Garden에서 고름. Imagen = 정지 이미지(静止画), Veo = 동영상(短尺動画 = 숏폼), 背景を差し替え = 배경 교체(<button class="qref" data-id="207">2세트 Q7</button>)</td></tr>
     <tr><td class="strong">fine-tuning / tuning</td><td><mark>ファインチューニング</mark> / チューニング</td><td>“BigQuery を使用した Gemini モデルのファインチューニング”(1.1), 튜닝 시점(3.2). 문제집: <mark>教師ありファインチューニング</mark> = SFT, 入出力ペア, 書式の一貫性 / <mark>検索拡張生成（RAG）</mark>(<button class="qref" data-id="21">Q21</button>)</td></tr>
+    <tr><td class="strong">grounding / Grounding with Google Search</td><td><mark>グラウンディング</mark> / <mark>Google 検索によるグラウンディング</mark></td><td>검색 결과·자체 데이터를 근거로 답변 생성(<button class="qref" data-id="302">3세트 Q2</button>). 문제집: 最新性 = 최신성, 市場動向 = 시장 동향, ドキュメント基盤 = 문서 기반, 根拠へのリンク = 출처 링크, 再現性 = 재현성</td></tr>
     <tr><td class="strong">feature engineering / feature selection</td><td><mark>特徴量エンジニアリング</mark> / <mark>特徴量選択</mark></td><td>BigQuery ML로 수행(1.1). Feature Store 쪽은 “特徴量の作成と統合”(2.1), “特徴の管理とサービング”(4.2)</td></tr>
     <tr><td class="strong">classification / regression / forecasting / clustering</td><td><mark>分類</mark> / <mark>回帰</mark> / <mark>予測</mark> / <mark>クラスタリング</mark></td><td>주의: 가이드는 시계열 예측(forecasting)과 예측 생성(prediction) 모두 “予測”로 씀 → 문맥으로 구분</td></tr>
     <tr><td class="strong">time series forecasting (ARIMA_PLUS)</td><td><mark>時系列予測</mark> / <mark>祝日効果</mark> / <mark>季節性</mark></td><td>BigQuery ML ARIMA_PLUS·ML.FORECAST·holiday_region은 영어 그대로(<button class="qref" data-id="1">Q1</button>). 外れ値 = 이상값, 自己相関 = 자기 상관</td></tr>
