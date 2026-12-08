@@ -182,7 +182,7 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-08",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322],
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322, 323],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -190,7 +190,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>2세트</td><td>10</td><td>2</td><td>4</td></tr>
-    <tr><td>3세트</td><td>7</td><td>1</td><td>3</td></tr>
+    <tr><td>3세트</td><td>8</td><td>1</td><td>3</td></tr>
   </tbody></table></div>
 </section>
 
@@ -212,7 +212,7 @@ var GUIDES = [
     <tr><td>여러 SDK로 학습(커스텀 트레이닝, GKE의 Kubeflow, AutoML, 표 형식 워크플로)<br><small>さまざまなソフトウェア開発キット（SDK）を使用したモデルのトレーニング（Agent Platform カスタム トレーニング、GKE 上の Kubeflow、Agent Platform AutoML、表形式ワークフローなど）と、Google Cloud でのトレーニングの整理</small></td><td>기존 Kubeflow·GKE 자산 유지 + GPU를 다른 워크로드와 공유 → <mark>GKE의 Kubeflow</mark>. 클러스터 관리 없이 학습만·운영 부담 최소 → Agent Platform 커스텀 트레이닝·Pipelines(KFP 그대로). Cloud Run·단일 VM·SQL 전면 이전은 오답. 기존 코드가 <b>Ray</b> + 관리형 → <mark>Ray on Agent Platform</mark>(Beam·Spark로 재작성 X). 기존 scikit-learn 등 표준 프레임워크 Python 패키지 + 변경 최소 + 관리형 → <mark>커스텀 트레이닝 + 사전 빌드 학습 컨테이너</mark>(비표준이면 커스텀 컨테이너). SQL 재작성·Cloud Run 서비스·VM 직접은 오답</td><td><button class="qref" data-id="22">Q22</button> <button class="qref" data-id="25">Q25</button> <button class="qref" data-id="224">2세트 Q24</button></td></tr>
     <tr><td>학습 실패 문제 해결<br><small>ML モデルのトレーニング失敗のトラブルシューティング</small></td><td>첫 단계 OOM → <mark>배치 크기 축소 + 스트리밍 입력(tf.data)</mark>, 그다음 머신 메모리 증설. 학습률·에포크는 메모리와 무관(NaN 손실이면 학습률). 입력 병목이면 prefetch·병렬 읽기. 학습 손실↓·검증 손실↑ → <mark>과적합</mark>: 정규화(L1·L2)·드롭아웃·조기 종료·데이터 증강(모델 키우기·학습률 증가·검증 데이터 혼입은 오답). 둘 다 높으면 과소적합, 진동·NaN이면 학습률. GPU 사용률 낮음 + 읽기 대기(입력 병목) → <mark>샤드 병렬 읽기 + prefetch</mark>(tf.data interleave·병렬 map·AUTOTUNE). GPU 교체·배치 1·에포크 증가는 오답. 학습 <b>초기에만</b> 손실 발산 + 후반 안정 + 빠른 수렴 → <mark>학습률 워밍업 + 감쇠 스케줄</mark>(작게 시작해 올리고 점점 낮춤). 최대 학습률 고정·배치 1·에포크 증가는 오답</td><td><button class="qref" data-id="17">Q17</button> △ <button class="qref" data-id="216">2세트 Q16</button> △ <button class="qref" data-id="223">2세트 Q23</button> △ <button class="qref" data-id="317">3세트 Q17</button> △</td></tr>
     <tr><td>하이퍼파라미터 튜닝<br><small>ハイパーパラメータ チューニング</small></td><td>시도 1회 비용 큼 + 파라미터 많음 → <mark>베이즈 최적화</mark>(Agent Platform 하이퍼파라미터 튜닝 기본, Vizier). 그리드는 조합 폭발, 랜덤은 과거 결과 미활용. 병렬 시도↑ → 시간↓ 효율↓(<b>이유</b>: 동시에 시작한 시도는 서로의 결과를 못 봐 랜덤 탐색에 가까워짐. 개별 학습 정확도·탐색 공간·에포크는 그대로). 조기 중단으로 비용 절감</td><td><button class="qref" data-id="20">Q20</button> △ <button class="qref" data-id="220">2세트 Q20</button> ✕</td></tr>
-    <tr><td>기반 모델 미세 조정과 튜닝을 검토할 시점<br><small>Agent Platform や Model Garden の基盤モデルのファインチューニングと、チューニングを検討すべきタイミング</small></td><td>순서: 프롬프트(few-shot) → 지식 부족이면 RAG → <b>형식·스타일·행동</b>이 안정 안 됨 + 좋은 입출력 쌍 수백~수천이면 <mark>지도 미세 조정(SFT)</mark>. RAG로 예시를 넣는 건 few-shot과 같은 방식. temperature↑는 역효과, 처음부터 사전 학습은 비현실적. RAG에서 관련 문서를 못 가져옴(검색 재현율↓) → <mark>검색 단계</mark> 개선: 도메인에 맞는 임베딩 모델 재선정·<mark>청크 설계</mark>(크기·겹침)·하이브리드 검색·재순위. 모델 크기·temperature·프롬프트 서식은 생성 단계라 무효. 관리형은 Agent Search(옛 Vertex AI Search). LLM 도메인 적응 + 전체 파라미터 미세 조정은 계산 자원·비용상 어려움 → <mark>PEFT(LoRA)</mark>(원래 가중치 동결 + 작은 어댑터만 학습, 메모리·시간·저장↓, Model Garden에서 튜닝 → 평가 → 엔드포인트). 처음부터 사전 학습·추론 배치↑·어휘 축소는 오답</td><td><button class="qref" data-id="21">Q21</button> ✕ <button class="qref" data-id="221">2세트 Q21</button> ✕ <button class="qref" data-id="322">3세트 Q22</button> △</td></tr>
+    <tr><td>기반 모델 미세 조정과 튜닝을 검토할 시점<br><small>Agent Platform や Model Garden の基盤モデルのファインチューニングと、チューニングを検討すべきタイミング</small></td><td>순서: 프롬프트(few-shot) → 지식 부족이면 RAG → <b>형식·스타일·행동</b>이 안정 안 됨 + 좋은 입출력 쌍 수백~수천이면 <mark>지도 미세 조정(SFT)</mark>. RAG로 예시를 넣는 건 few-shot과 같은 방식. temperature↑는 역효과, 처음부터 사전 학습은 비현실적. RAG에서 관련 문서를 못 가져옴(검색 재현율↓) → <mark>검색 단계</mark> 개선: 도메인에 맞는 임베딩 모델 재선정·<mark>청크 설계</mark>(크기·겹침)·하이브리드 검색·재순위. 모델 크기·temperature·프롬프트 서식은 생성 단계라 무효. 관리형은 Agent Search(옛 Vertex AI Search). LLM 도메인 적응 + 전체 파라미터 미세 조정은 계산 자원·비용상 어려움 → <mark>PEFT(LoRA)</mark>(원래 가중치 동결 + 작은 어댑터만 학습, 메모리·시간·저장↓, Model Garden에서 튜닝 → 평가 → 엔드포인트). 처음부터 사전 학습·추론 배치↑·어휘 축소는 오답. 여러 단계 추론에서 중간을 건너뛰어 오답 + 모델 변경·튜닝 없이 먼저 → <mark>Chain-of-Thought 프롬프트</mark>(단계적 사고 예시·“단계적으로 생각하라” 지시, Agent Studio에서 저장·비교). maxOutputTokens↓·temperature↑·프롬프트 축소는 오답</td><td><button class="qref" data-id="21">Q21</button> ✕ <button class="qref" data-id="221">2세트 Q21</button> ✕ <button class="qref" data-id="322">3세트 Q22</button> △ <button class="qref" data-id="323">3세트 Q23</button></td></tr>
   </tbody></table></div>
 </section>
 
@@ -334,7 +334,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-08",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -505,6 +505,7 @@ var GUIDES = [
   <h2>11. 생성 AI 기초</h2>
   <div class="tbl"><table><thead><tr><th>요구</th><th>먼저 검토할 것</th></tr></thead><tbody>
     <tr><td>답변 형식·어조 조정, 예시 몇 개</td><td>프롬프트 설계(시스템 지시, few-shot)</td></tr>
+    <tr><td>여러 단계 추론에서 중간을 건너뛰어 오답(튜닝 없이)</td><td><mark>Chain-of-Thought</mark>(단계적 사고 예시·지시). maxOutputTokens↓·temperature↑·프롬프트 축소는 역효과(<button class="qref" data-id="323">3세트 Q23</button>)</td></tr>
     <tr><td>최신·사내 지식을 근거로 답변, 출처 표시</td><td><mark>RAG</mark>(검색 증강 생성: 임베딩 → 벡터 검색 → 프롬프트에 삽입). 관련 문서를 못 찾으면 검색 단계(임베딩 모델·청크)를, 찾았는데 답이 나쁘면 생성 단계(프롬프트·모델)를 고침(<button class="qref" data-id="221">2세트 Q21</button> ✕)</td></tr>
     <tr><td>최신 <b>공개</b> 정보(뉴스·제품 발표), 문서 기반 없이 손쉽게</td><td><mark>Google 검색 그라운딩</mark>(검색 결과를 근거로 답 + 출처 링크). 미세 조정·temperature·“사실만” 지시는 모르는 지식을 못 채움(<button class="qref" data-id="302">3세트 Q2</button>)</td></tr>
     <tr><td>고유 서식·전문 용어를 안정적으로, 고품질 입출력 쌍 다수</td><td><mark>지도 미세 조정(SFT)</mark>(<button class="qref" data-id="21">Q21</button>)</td></tr>
@@ -553,7 +554,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -644,6 +645,7 @@ var GUIDES = [
     <tr><td class="strong">Agent Platform Workbench</td><td>Vertex AI Workbench</td><td>2.2. Colab Enterprise는 이름 그대로. アイドル シャットダウン = 유휴 종료, 停止忘れ = 정지를 잊음, 無操作 = 무조작, 予算アラート = 예산 알림(<button class="qref" data-id="209">2세트 Q9</button>)</td></tr>
     <tr><td class="strong">Agent Platform Pipelines</td><td>Vertex AI Pipelines</td><td>2.3, 3.1, 5.1. Kubeflow Pipelines(KFP)·TFX 파이프라인을 서버리스로 실행(<button class="qref" data-id="36">Q36</button>). KFP SDK = 영어 그대로, オーケストレーター = 오케스트레이터, 可観測性 = 관측 가능성, 再実行性 = 재실행성. 実行キャッシュ = 실행 캐시(<button class="qref" data-id="41">Q41</button>), 試行錯誤 = 시행착오, 引数 = 인수, 環境変数 = 환경 변수</td></tr>
     <tr><td class="strong">Experiments / ML Metadata</td><td>Vertex AI Experiments / Vertex ML Metadata</td><td>2.3. 문제집 표기는 “Experiments on Agent Platform（旧 Vertex AI Experiments）”(<button class="qref" data-id="12">Q12</button>). 再現性 = 재현성, 乱数シード = 난수 시드, ダイジェスト = 다이제스트(sha256), 非決定性 = 비결정성, ばらつき = 편차(<button class="qref" data-id="210">2세트 Q10</button>). 可変のタグ = 가변 태그(latest), 固定のバージョン タグ = 고정 버전 태그, 一意に定まる = 유일하게 정해지다, 依存関係 = 의존 관계(<button class="qref" data-id="238">2세트 Q38</button>). テーブル スナップショット = 테이블 스냅샷, オブジェクトのバージョニング = 객체 버전 관리, 系譜 = 계보, 比較可能性 = 비교 가능성(<button class="qref" data-id="215">2세트 Q15</button>). <mark>アーティファクト</mark> = artifact, メタデータ ストア = 메타데이터 저장소, 系譜グラフ = 계보 그래프, 遡る = 거슬러 올라가다, 標準出力 = 표준 출력(<button class="qref" data-id="243">2세트 Q43</button>)</td></tr>
+    <tr><td class="strong">Agent Studio</td><td>Vertex AI Studio</td><td>문제집 해설 표기(공식 새 이름 확인 필요). 프롬프트 저장·비교(<button class="qref" data-id="323">3세트 Q23</button>): 段階的に考える = 단계적으로 생각하다(Chain-of-Thought), 思考の手順 = 사고 절차, 途中の推論 = 중간 추론, 手がかり = 단서</td></tr>
     <tr><td class="strong">Agent Platform Feature Store</td><td>Vertex AI Feature Store</td><td>2.1, 4.2. 새 구조는 BigQuery가 오프라인 스토어(PDE 노트 참고). 팀 간 공유(<button class="qref" data-id="313">3세트 Q13</button>): <mark>特徴量レジストリ</mark>(문제집 표기, 공식 표기 확인 필요) = feature registry, 計算元 = 계산 원천, 更新頻度 = 갱신 빈도, 再利用 = 재사용, 共有ドライブ = 공유 드라이브, 担保 = 담보(보장)</td></tr>
     <tr><td class="strong">Model Registry</td><td>Vertex AI Model Registry</td><td>4.1. 별칭 = エイリアス, バージョン管理(<button class="qref" data-id="32">Q32</button>)</td></tr>
     <tr><td class="strong">Model Monitoring</td><td>Vertex AI Model Monitoring</td><td>6.2. 문제집 “Model Monitoring on Agent Platform（旧 Vertex AI Model Monitoring）”(<button class="qref" data-id="45">Q45</button>). 乖離 = 괴리, スキュー検知 = 스큐 감지, 統計的な距離 = 통계적 거리, アラート ポリシー = 알림 정책</td></tr>
