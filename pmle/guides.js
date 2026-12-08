@@ -99,7 +99,7 @@ var GUIDES = [
   id: "s1",
   title: "1. 로우코드 AI 솔루션 구축 (13%)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304],
+  related: [1, 2, 3, 4, 5, 6, 7, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -107,7 +107,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>7</td><td>2</td><td>2</td></tr>
     <tr><td>2세트</td><td>7</td><td>1</td><td>1</td></tr>
-    <tr><td>3세트</td><td>4</td><td>1</td><td>0</td></tr>
+    <tr><td>3세트</td><td>5</td><td>1</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -117,7 +117,7 @@ var GUIDES = [
     <tr><td>BigQuery ML 또는 Agent Platform AutoML에서 과제별 모델(분류·회귀·예측·클러스터링) 구축<br><small>BigQuery ML または Agent Platform AutoML における、ビジネス課題に応じた各種モデル（分類、回帰、予測、クラスタリングなど）の構築</small></td><td>시계열 예측(SQL만, 계절성·공휴일) → <mark>ARIMA_PLUS</mark>(외부 변수까지면 ARIMA_PLUS_XREG). 날짜를 숫자로 넣는 LINEAR_REG는 주기성을 못 잡음. 매장별처럼 여러 시계열은 <code>TIME_SERIES_ID_COL</code>. 라벨 없음 + <b>정해진 클래스</b>(긍정/부정/중립) → 원격 모델 + <mark>AI.GENERATE_TEXT</mark>(Gemini 프롬프트 분류). KMEANS는 클러스터의 의미를 보장하지 않음, 지도 학습(LOGISTIC_REG)은 라벨 필요. 분류 모델 평가: 임곗값별 재현율·위양성률 = <mark><code>ML.ROC_CURVE</code></mark>, 한 임곗값의 종합 지표 = <code>ML.EVALUATE</code>, 수렴 = <code>ML.TRAINING_INFO</code>, 특징 통계 = <code>ML.FEATURE_INFO</code>. 놓침 감소 = 임곗값 낮춤. 라벨 없음 + 그룹 수도 모름(데이터에서 그룹 <b>발견</b>) → <mark>KMEANS</mark>, k를 바꿔 <code>ML.EVALUATE</code>(Davies-Bouldin 지수, 낮을수록 좋음)로 비교, 해석은 <code>ML.CENTROIDS</code>(정해진 클래스면 KMEANS 오답, Q7)</td><td><button class="qref" data-id="1">Q1</button> <button class="qref" data-id="7">Q7</button> ✕ <button class="qref" data-id="201">2세트 Q1</button> △ <button class="qref" data-id="205">2세트 Q5</button></td></tr>
     <tr><td>BigQuery ML로 특징량 엔지니어링·특징량 선택<br><small>BigQuery ML を使用した特徴量エンジニアリングまたは特徴量選択の実行</small></td><td>추론 때도 같은 전처리 → <mark>CREATE MODEL의 TRANSFORM 절</mark>(모델에 저장, ML.PREDICT가 자동 적용). 표준화·원-핫은 자동이라 비닝(ML.QUANTILE_BUCKETIZE)·교차(ML.FEATURE_CROSS)만 명시. SELECT 절·뷰는 추론 쪽 재현 책임이 남음</td><td><button class="qref" data-id="2">Q2</button></td></tr>
     <tr><td>BigQuery ML로 예측 생성<br><small>BigQuery ML を使用した予測の生成</small></td><td>시계열 모델 → <code>ML.FORECAST</code>(HORIZON·신뢰 구간), 그 외 모델 → <code>ML.PREDICT</code>. 성분 분해는 <code>ML.EXPLAIN_FORECAST</code>. BigQuery만으로 의미 검색 → <mark><code>AI.GENERATE_EMBEDDING</code>(옛 ML.GENERATE_EMBEDDING) + <code>VECTOR_SEARCH</code></mark>(대량이면 벡터 인덱스 = 근사 최근접 이웃, 없으면 전수 탐색). LIKE·KMEANS·ML.EVALUATE는 의미 검색 아님. 이미 있는 Agent Platform 엔드포인트를 SQL만으로(Python 없이) → <mark>리모트 모델(<code>CREATE MODEL ... REMOTE WITH CONNECTION ... OPTIONS(endpoint=...)</code>) + <code>ML.PREDICT</code></mark>(연결 서비스 계정에 호출 권한). BigQuery ML로 재구현(이중 관리)·내보내기 + Python·전량 사전 계산은 오답. 모델 파일(TensorFlow·ONNX)을 BigQuery 안에서 돌리면 모델 가져오기. 반대로 BigQuery ML 모델을 <b>저지연 온라인 추론(100ms)</b>에 → <mark><code>EXPORT MODEL</code>(Cloud Storage) → Agent Platform 엔드포인트 배포</mark>(또는 <code>model_registry='VERTEX_AI'</code>로 등록 후 배포. AutoML 계열·ARIMA_PLUS·리모트 모델은 대상 외). 매번 ML.PREDICT 쿼리는 초 단위, 사전 계산 테이블·<b>구체화된 뷰</b>는 결과 캐시라 임의 입력 불가</td><td><button class="qref" data-id="1">Q1</button> <button class="qref" data-id="202">2세트 Q2</button> <button class="qref" data-id="301">3세트 Q1</button> <button class="qref" data-id="304">3세트 Q4</button> ✕</td></tr>
-    <tr><td>Agent Platform AutoML로 모델 학습<br><small>Agent Platform AutoML を使用したモデルのトレーニング</small></td><td>자사 고유 클래스 + 라벨 이미지 + 전문 지식 없음 → <mark>AutoML 이미지 분류</mark>. 엣지 배포면 처음부터 <mark>AutoML Edge</mark>로 학습 → TensorFlow Lite 등으로 내보내기(Cloud 모델은 엣지로 못 내보냄). 데이터 분할: 시간 순서가 있는 데이터 → <mark>시계열 분할(Chronological)</mark>(오래된 → 학습, 최신 → 테스트). <b>기본값인 무작위 분할</b>은 미래 정보가 학습에 섞여 평가가 낙관적. 그룹이 겹치면 안 되면 수동 분할, 불균형이면 계층화</td><td><button class="qref" data-id="6">Q6</button> ✕ <button class="qref" data-id="206">2세트 Q6</button> ✕</td></tr>
+    <tr><td>Agent Platform AutoML로 모델 학습<br><small>Agent Platform AutoML を使用したモデルのトレーニング</small></td><td>자사 고유 클래스 + 라벨 이미지 + 전문 지식 없음 → <mark>AutoML 이미지 분류</mark>. 엣지 배포면 처음부터 <mark>AutoML Edge</mark>로 학습 → TensorFlow Lite 등으로 내보내기(Cloud 모델은 엣지로 못 내보냄). 데이터 분할: 시간 순서가 있는 데이터 → <mark>시계열 분할(Chronological)</mark>(오래된 → 학습, 최신 → 테스트). <b>기본값인 무작위 분할</b>은 미래 정보가 학습에 섞여 평가가 낙관적. 그룹이 겹치면 안 되면 수동 분할, 불균형이면 계층화. 평가 지표가 <b>비정상적으로 높고</b> 특징 하나가 중요도 압도적 → <mark>타깃 누수</mark> 의심, 예측 시점에 확정되지 않는 열(해지 절차 완료일 등) 제외. 학습 부족·특징 추가는 무관</td><td><button class="qref" data-id="6">Q6</button> ✕ <button class="qref" data-id="206">2세트 Q6</button> ✕ <button class="qref" data-id="305">3세트 Q5</button> △</td></tr>
     <tr><td>BigQuery로 Gemini 모델 미세 조정<br><small>BigQuery を使用した Gemini モデルのファインチューニング</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
 </section>
@@ -332,7 +332,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-08",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -373,9 +373,9 @@ var GUIDES = [
     <tr><td><mark>시계열 분할</mark></td><td>과거로 학습, 미래로 검증(무작위 분할 금지)</td><td>무작위로 섞으면 미래 정보가 학습에 섞임. AutoML 표 형식은 기본이 무작위 → 시계열 분할 지정(<button class="qref" data-id="206">2세트 Q6</button> ✕)</td></tr>
     <tr><td>그룹 분할</td><td>같은 사용자·환자의 데이터는 한쪽에만</td><td>같은 사람이 양쪽에 있으면 암기만으로 높은 점수</td></tr>
     <tr><td>k-겹 교차 검증</td><td>데이터를 k개로 나눠 돌아가며 검증</td><td>데이터가 적을 때 평가 안정화</td></tr>
-    <tr><td><mark>데이터 누수</mark>(leakage)</td><td>예측 시점에 알 수 없는 정보가 특징에 들어감</td><td>“검증 정확도가 비정상적으로 높다 / 프로덕션에서 급락” → 누수 의심</td></tr>
+    <tr><td><mark>데이터 누수</mark>(leakage)</td><td>예측 시점에 알 수 없는 정보가 특징에 들어감</td><td>“검증 정확도가 비정상적으로 높다 / 프로덕션에서 급락” → 누수 의심. 특징 중요도가 열 하나에 몰리면 그 열부터 점검(<button class="qref" data-id="305">3세트 Q5</button> △)</td></tr>
   </tbody></table></div>
-  <p><b>누수 전형</b>: ① 정답에서 파생된 특징(“환불 여부”로 “사기 여부” 예측) ② 미래 정보(예측일 이후 데이터로 만든 집계) ③ 전체 데이터로 정규화·결측값 통계를 계산한 뒤 분할(통계는 <b>학습 데이터로만</b> 계산해 서빙에서도 그대로 사용, <button class="qref" data-id="38">Q38</button>) ④ 계속 갱신되는 특징의 <b>최신값</b>을 과거 라벨에 결합(라벨 시점 값을 붙이는 포인트 인 타임 조회로 방지, <button class="qref" data-id="208">2세트 Q8</button>).</p>
+  <p><b>누수 전형</b>: ① 정답에서 파생된 특징(“환불 여부”로 “사기 여부” 예측, “해지 절차 완료일”로 “해지” 예측 = <mark>타깃 누수</mark>, <button class="qref" data-id="305">3세트 Q5</button>) ② 미래 정보(예측일 이후 데이터로 만든 집계) ③ 전체 데이터로 정규화·결측값 통계를 계산한 뒤 분할(통계는 <b>학습 데이터로만</b> 계산해 서빙에서도 그대로 사용, <button class="qref" data-id="38">Q38</button>) ④ 계속 갱신되는 특징의 <b>최신값</b>을 과거 라벨에 결합(라벨 시점 값을 붙이는 포인트 인 타임 조회로 방지, <button class="qref" data-id="208">2세트 Q8</button>).</p>
 </section>
 
 <section>
@@ -522,7 +522,7 @@ var GUIDES = [
     <tr><td>과적합 / 과소적합</td><td><mark>過学習</mark>(문제집 표기, 過剰適合) / 学習不足(확인 필요)</td></tr>
     <tr><td>정규화(regularization)</td><td><mark>正則化</mark>(입력 정규화 normalization = 正規化와 구분)</td></tr>
     <tr><td>드롭아웃 / 조기 종료</td><td>ドロップアウト / 早期終了(문제집 표기, <button class="qref" data-id="216">2세트 Q16</button>. 문서에 따라 早期停止)</td></tr>
-    <tr><td>데이터 누수</td><td>データ漏洩 / リーク(확인 필요, 문제집은 リーク·混入)</td></tr>
+    <tr><td>데이터 누수</td><td>データ漏洩 / リーク(확인 필요, 문제집은 リーク·混入. 타깃 누수 = ターゲット リーク, 목적 변수 = 目的変数, <button class="qref" data-id="305">3세트 Q5</button>)</td></tr>
     <tr><td>시점 조회 / 시점 정합</td><td>ポイントインタイム ルックアップ / 時点整合(<button class="qref" data-id="208">2세트 Q8</button>)</td></tr>
     <tr><td>시계열 분할 / 무작위 분할</td><td>時系列分割(Chronological split) / ランダム分割(<button class="qref" data-id="206">2세트 Q6</button>)</td></tr>
     <tr><td>교차 검증</td><td>交差検証</td></tr>
@@ -543,7 +543,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -593,6 +593,7 @@ var GUIDES = [
     <tr><td class="strong">interpretability / explainability</td><td><mark>解釈可能性</mark>(3.1) / <mark>説明可能性</mark>(6.1)</td><td>해석 가능성 = 사람이 이해하기 쉬운 모델을 고르는 문제, 설명 가능성 = 예측 근거(특징 기여도)를 보여 주는 기능. 문제집: <mark>特徴量アトリビューション</mark>, 勾配ブースティング決定木 = GBDT, 与信スコアリング = 여신 스코어링(<button class="qref" data-id="16">Q16</button>)</td></tr>
     <tr><td class="strong">hyperparameter tuning</td><td><mark>ハイパーパラメータ チューニング</mark></td><td>3.2. 문제집: <mark>ベイズ最適化</mark> / グリッド探索 / ランダム探索, 試行 = trial, 代理モデル = 대리 모델(<button class="qref" data-id="20">Q20</button>). 並列試行数 = 병렬 시도 수, 並列度 = 병렬도, 探索空間 = 탐색 공간, 探索効率 = 탐색 효율(<button class="qref" data-id="220">2세트 Q20</button>)</td></tr>
     <tr><td class="strong">tabular workflows</td><td><mark>表形式ワークフロー</mark></td><td>AutoML 표 형식 학습 파이프라인(3.2)</td></tr>
+    <tr><td class="strong">feature importance / target leakage</td><td><mark>特徴量の重要度</mark> / ターゲット リーク(문제집 표기)</td><td>중요도가 突出 = 두드러짐 → 누수 점검(<button class="qref" data-id="305">3세트 Q5</button>). 目的変数 = 목적 변수, 混入 = 혼입, 解約予測 = 해지 예측, 評価が過大 = 과대평가, 精度が崩壊 = 정확도 붕괴</td></tr>
     <tr><td class="strong">custom training</td><td>Agent Platform <mark>カスタム トレーニング</mark></td><td>3.2</td></tr>
     <tr><td class="strong">data parallelism / model parallelism</td><td><mark>データ並列処理</mark> / <mark>モデル並列処理</mark></td><td>분산 학습 전략(3.3). 모델이 안 들어가면 モデル並列(<button class="qref" data-id="18">Q18</button>). 문제집: 層分割 = 층 분할, テンソル分割 = 텐서 분할, ゼロから = 처음부터. Reduction Server(영어 그대로): 勾配の集約 = 기울기 집계, リデューサー ノード = 리듀서 노드, ノード間通信 = 노드 간 통신, 帯域効率 = 대역폭 효율(<button class="qref" data-id="217">2세트 Q17</button>). スケール効率 = 확장 효율, 実効バッチ サイズ = 실효 배치 크기, 実測 = 실측(<button class="qref" data-id="225">2세트 Q25</button>)</td></tr>
     <tr><td class="strong">accelerator (GPU, TPU)</td><td><mark>アクセラレータ</mark></td><td>3.3, 4.2</td></tr>
