@@ -137,7 +137,7 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-12-08",
-  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311],
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311, 312],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -145,7 +145,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
     <tr><td>2세트</td><td>8</td><td>0</td><td>2</td></tr>
-    <tr><td>3세트</td><td>4</td><td>0</td><td>0</td></tr>
+    <tr><td>3세트</td><td>5</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -155,7 +155,7 @@ var GUIDES = [
     <tr><td>데이터 유형(표 형식·텍스트·이미지)별 정리·탐색<br><small>効率的なテスト、トレーニング、サービングのための、さまざまなデータタイプ（表形式、テキスト、画像など）の整理と探索</small></td><td>GCS의 대량 이미지·PDF(비정형)를 BigQuery로 가져오지 않고 메타데이터와 SQL 결합 → <mark>BigQuery 오브젝트 테이블</mark>(파일 1개 = 1행, uri·size·updated, 연결 서비스 계정으로 접근, 생성 AI 함수 입력 가능). 구조화 파일(CSV·Parquet)은 외부 테이블·BigLake. base64 저장·수동 CSV 목록·Cloud SQL BLOB은 오답. 모델링 전 <mark>EDA(탐색적 데이터 분석)</mark>의 목적 = 결측·이상치·분포 치우침·특징 간 상관·누수 징후 파악 → 전처리·모델 선택·평가 방침(하이퍼파라미터·배포 인프라·지연 목표는 다른 단계)</td><td><button class="qref" data-id="308">3세트 Q8</button> <button class="qref" data-id="309">3세트 Q9</button></td></tr>
     <tr><td>규모·복잡도에 맞는 전처리 도구 선택(BigQuery SQL, Dataflow, Apache Spark, 인메모리 Python)<br><small>規模と複雑さに応じた、適切なデータ前処理ツールの選択（BigQuery [SQL]、Dataflow、Apache Spark、インメモリ Python フレームワークなど）</small></td><td>배치·스트리밍 같은 로직 + 운영 최소 → <mark>Dataflow(Apache Beam)</mark>. 작은 데이터 = pandas, BigQuery 정형 배치 = SQL, 기존 Spark 코드 = Managed Service for Apache Spark(클러스터면 사이징·튜닝 운영이 남음). 수백만 이미지 리사이즈·정규화 → TFRecord, 실행 시간 짧게 → <mark>Dataflow 병렬 처리</mark>(파일마다 독립 변환, 자동 스케일링, WriteToTFRecord). BigQuery·Cloud SQL은 이미지 처리 기반 아님, 노트북 단일 루프는 규모 부족</td><td><button class="qref" data-id="8">Q8</button> △ <button class="qref" data-id="214">2세트 Q14</button></td></tr>
     <tr><td>Agent Platform Feature Store에서 특징 생성·통합<br><small>Gemini Enterprise Agent Platform Feature Store での特徴量の作成と統合</small></td><td><mark>Feature Store</mark>: 특징량 정의 일원 관리 + 학습(BigQuery 오프라인 원천)과 온라인 서빙을 같은 정의로 → 팀 간 불일치·학습-서빙 스큐 해소. BigQuery 직접 조회는 밀리초 응답 아님, Memorystore는 메타데이터·버전 관리 없음. 계속 갱신되는 특징으로 <b>학습 데이터</b> 생성 → 라벨 타임스탬프 시점의 값만 결합 = <mark>포인트 인 타임 조회</mark>(오프라인 서빙, BigQuery). 최신값 일률 결합·전체 기간 평균은 미래 정보 누수</td><td><button class="qref" data-id="9">Q9</button> <button class="qref" data-id="208">2세트 Q8</button></td></tr>
-    <tr><td>데이터 프라이버시·기밀 정보(PII) 취급<br><small>データ プライバシーの確保と機密情報（個人を特定できる情報 [PII] など）の取り扱い</small></td><td>Sensitive Data Protection 비식별화. 숨기되 <b>같은 사람끼리 결합</b> 필요 → <mark>결정적 토큰화(가명화)</mark>·암호 해시(재식별도 필요하면 결정적 암호화·FPE + Cloud KMS). 마스킹·열 삭제는 결합 키까지 없앰. BigQuery에서 기밀 열 빼고 참조 + 복제 금지 → <mark>승인된 뷰</mark>(필요한 열만, 뷰에만 권한). 열별 권한은 정책 태그, 행은 행 액세스 정책, 값 가림은 동적 데이터 마스킹. 복사본·공지만·수동 추출은 오답. 고객 데이터를 특정 지역 밖으로 금지(학습·추론 포함) → <mark>저장·처리 리전을 허용 지역으로 한정</mark> + <mark>조직 정책 <code>gcp.resourceLocations</code></mark>(허용 밖 리소스 생성 거부, 설정 실수 예방). 암호화·익명화·글로벌 멀티 리전은 위치 요건 대체 불가</td><td><button class="qref" data-id="10">Q10</button> ✕ <button class="qref" data-id="212">2세트 Q12</button> <button class="qref" data-id="311">3세트 Q11</button></td></tr>
+    <tr><td>데이터 프라이버시·기밀 정보(PII) 취급<br><small>データ プライバシーの確保と機密情報（個人を特定できる情報 [PII] など）の取り扱い</small></td><td>Sensitive Data Protection 비식별화. 숨기되 <b>같은 사람끼리 결합</b> 필요 → <mark>결정적 토큰화(가명화)</mark>·암호 해시(재식별도 필요하면 결정적 암호화·FPE + Cloud KMS). 마스킹·열 삭제는 결합 키까지 없앰. BigQuery에서 기밀 열 빼고 참조 + 복제 금지 → <mark>승인된 뷰</mark>(필요한 열만, 뷰에만 권한). 열별 권한은 정책 태그, 행은 행 액세스 정책, 값 가림은 동적 데이터 마스킹. 복사본·공지만·수동 추출은 오답. 고객 데이터를 특정 지역 밖으로 금지(학습·추론 포함) → <mark>저장·처리 리전을 허용 지역으로 한정</mark> + <mark>조직 정책 <code>gcp.resourceLocations</code></mark>(허용 밖 리소스 생성 거부, 설정 실수 예방). 암호화·익명화·글로벌 멀티 리전은 위치 요건 대체 불가. <b>어느 열에 PII가 있는지 모름</b>(열 이름으로 판단 불가, 대량) → <mark>Sensitive Data Protection 검사</mark>(infoType 검출기로 값 스캔, 종류·위치 보고, 조직 전체는 데이터 프로파일) → 그 뒤 비식별화·정책 태그. 열 이름 정규식·10행 육안·전체 접근 제한만은 오답</td><td><button class="qref" data-id="10">Q10</button> ✕ <button class="qref" data-id="212">2세트 Q12</button> <button class="qref" data-id="311">3세트 Q11</button> <button class="qref" data-id="312">3세트 Q12</button></td></tr>
   </tbody></table></div>
 </section>
 
@@ -546,7 +546,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -589,7 +589,7 @@ var GUIDES = [
     <tr><td class="strong">traffic split / canary / rollback</td><td><mark>トラフィック分割</mark> / <mark>カナリア デプロイ</mark> / <mark>切り戻し</mark></td><td>롤아웃 전략(4.1)(<button class="qref" data-id="27">Q27</button>). アンデプロイ = 배포 해제, 本番トラフィック = 프로덕션 트래픽. 긴급 롤백(<button class="qref" data-id="235">2세트 Q35</button>): <mark>トラフィック配分</mark> = 트래픽 배분, ダウンタイム = 다운타임, 不具合 = 결함, デプロイ済み = 배포 완료</td></tr>
     <tr><td class="strong">industry-specific APIs</td><td><mark>業界固有の API</mark></td><td>Document AI API, Vision API, Translate API. Cloud Translation API(<button class="qref" data-id="203">2세트 Q3</button>): 定型的 = 정형적, 文体調整 = 문체 조정, 対訳データ = 대역 데이터, 系列変換モデル = 시퀀스 변환 모델, 汎用 = 범용. 통화 녹음(<button class="qref" data-id="307">3세트 Q7</button>): Speech-to-Text = 음성 → 글(テキスト化·文字起こし), Text-to-Speech = 音声を合成(반대 방향), <mark>言語検出</mark> = 언어 감지, 話者分離 = 화자 분리(문제집 표기), 句読点の自動付与 = 자동 구두점, 応対 = 응대</td></tr>
     <tr><td class="strong">Model as a Service (MaaS)</td><td>Model Garden の<mark>サービスとしてのモデル</mark></td><td>Model Garden에서 서버 관리 없이 API로 쓰는 모델. 문제집 표기는 マネージド API（Model as a Service）(<button class="qref" data-id="5">Q5</button>)</td></tr>
-    <tr><td class="strong">personally identifiable information (PII)</td><td><mark>個人を特定できる情報 [PII]</mark> / 機密情報</td><td>데이터 프라이버시(2.1). 비식별화는 Sensitive Data Protection</td></tr>
+    <tr><td class="strong">personally identifiable information (PII)</td><td><mark>個人を特定できる情報 [PII]</mark> / 機密情報</td><td>데이터 프라이버시(2.1). 비식별화는 Sensitive Data Protection. PII 위치 찾기(<button class="qref" data-id="312">3세트 Q12</button>): <mark>検査</mark> = 검사(inspection), 検出器 = 검출기(infoType), 走査 = 스캔, 所在 = 소재(위치), 秘匿化 = 비식별화(문제집 표기), 目視 = 육안, 網羅性 = 망라성, 見落とし = 누락</td></tr>
     <tr><td class="strong">in-memory Python framework</td><td>インメモリ Python フレームワーク</td><td>pandas 등. 작은 데이터 전처리(2.1)</td></tr>
     <tr><td class="strong">notebook / prototyping</td><td><mark>ノートブック</mark> / <mark>プロトタイピング</mark></td><td>Agent Platform Workbench, Colab Enterprise(2.2). Colab Enterprise 문제집 표기: <mark>ランタイム テンプレート</mark>, 組織のポリシー(<button class="qref" data-id="15">Q15</button>)</td></tr>
     <tr><td class="strong">ML experiments (tracking)</td><td><mark>ML テスト</mark>のトラッキングと実行</td><td>가이드 2.3 표기. 여기서 “テスト”는 소프트웨어 테스트가 아니라 <b>실험(experiment)</b>. 문제집은 実験 / 実行(run) / 横並びで比較(<button class="qref" data-id="12">Q12</button>)</td></tr>
