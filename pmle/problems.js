@@ -5920,5 +5920,59 @@ var PROBLEMS = [
   ],
   oneLine: "통화 음성의 텍스트화는 Speech-to-Text, 텍스트의 언어 판별은 Cloud Translation API의 언어 감지로, 작업의 입력→출력 방향에 맞는 특화 API를 고른다.",
   tip: "Speech-to-Text(음성→글)와 Text-to-Speech(글→음성)는 이름 순서가 곧 변환 방향입니다. “언어 판별”은 번역 API 안의 기능이라 별도 API 이름이 없다는 점도 기억해 두세요."
+},
+{
+  id: 308,
+  title: "Cloud Storage의 대량 이미지와 BigQuery 메타데이터를 이미지 수집 없이 SQL로 결합 → BigQuery 오브젝트 테이블",
+  added: "2026-12-08",
+  tags: ["BigQuery", "오브젝트 테이블", "비정형 데이터", "Cloud Storage", "이미지"],
+  mine: "A",
+  correct: "A",
+  section: "2.1",
+  freq: "high",
+  freqNote: "시험 가이드 2.1 “さまざまなデータタイプ（表形式、テキスト、画像など）の整理と探索”에 해당하고, 오브젝트 테이블은 BigQuery에서 비정형 데이터를 다루는 기본 수단이라 생성 AI 함수 입력으로도 자주 나옵니다. <b>GCS 파일을 옮기지 않고 SQL로 → 오브젝트 테이블</b>을 가져가면 됩니다.",
+  question: {
+    en: "ML チームが、Cloud Storage に置かれた大量の画像と、BigQuery にあるメタデータを組み合わせて分析したいと考えています。画像そのものを BigQuery に取り込まずに、SQL で両者を関連付けて扱いたいです。最も適した仕組みはどれですか。",
+    ko: "ML 팀이 Cloud Storage에 놓인 대량의 이미지와 BigQuery에 있는 메타데이터를 조합해 분석하고 싶어 합니다. 이미지 자체를 BigQuery에 가져오지 않고, SQL로 둘을 연관 지어 다루고 싶습니다. 가장 적합한 구조는 무엇입니까?"
+  },
+  options: {
+    A: { en: "BigQuery のオブジェクト テーブルを作成し、Cloud Storage 上のファイルを行として扱う", ko: "BigQuery 오브젝트 테이블을 만들어, Cloud Storage 상의 파일을 행으로 다룬다" },
+    B: { en: "画像をすべて base64 に変換して BigQuery の文字列カラムに格納する", ko: "이미지를 모두 base64로 변환해 BigQuery의 문자열 열에 저장한다" },
+    C: { en: "画像のファイル名の一覧を手動で CSV にまとめ、BigQuery に読み込む", ko: "이미지 파일 이름 목록을 수동으로 CSV로 정리해, BigQuery에 로드한다" },
+    D: { en: "画像を Cloud SQL に BLOB として格納し、BigQuery から federated query で参照する", ko: "이미지를 Cloud SQL에 BLOB으로 저장하고, BigQuery에서 연합 쿼리(federated query)로 참조한다" }
+  },
+  explanation: {
+    A: { en: "正解です。非構造化ファイルのメタデータと参照を行として表現できるため、画像を取り込まずに SQL で他のテーブルと結合できます。", ko: "정답입니다. 비정형 파일의 메타데이터와 참조를 행으로 표현할 수 있으므로, 이미지를 가져오지 않고 SQL로 다른 테이블과 결합할 수 있습니다." },
+    B: { en: "ストレージ コストとクエリ性能の面で非効率で、画像を取り込まないという要件にも反します。", ko: "스토리지 비용과 쿼리 성능 면에서 비효율적이고, 이미지를 가져오지 않는다는 요건에도 반합니다." },
+    C: { en: "ファイルの追加や削除に追随できず、手作業の同期が必要になります。", ko: "파일 추가나 삭제를 따라갈 수 없어, 수작업 동기화가 필요해집니다." },
+    D: { en: "リレーショナル データベースに大量の画像を格納する構成は規模とコストの面で適さず、要件にも合致しません。", ko: "관계형 데이터베이스에 대량의 이미지를 저장하는 구성은 규모와 비용 면에서 적합하지 않고, 요건에도 맞지 않습니다." }
+  },
+  explanationAll: {
+    en: "BigQuery のオブジェクト テーブルは、Cloud Storage 上の非構造化ファイルを行として表現し、URI や更新時刻などのメタデータを持つテーブルとして扱える仕組みです。ファイル本体を BigQuery に取り込むことなく、他のテーブルと結合したり生成 AI の関数へ入力として渡したりできます。base64 での格納や手動の一覧管理は、コストと運用の両面で非効率です。",
+    ko: "BigQuery 오브젝트 테이블은 Cloud Storage 상의 비정형 파일을 행으로 표현해, URI나 갱신 시각 등의 메타데이터를 가진 테이블로 다룰 수 있는 구조입니다. 파일 본체를 BigQuery에 가져오지 않고 다른 테이블과 결합하거나 생성 AI 함수에 입력으로 넘길 수 있습니다. base64로 저장하거나 수동으로 목록을 관리하는 것은 비용과 운영 양면에서 비효율적입니다."
+  },
+  refs: [],
+  keywords: [
+    ["画像そのものを BigQuery に取り込まずに", "파일은 GCS에 그대로, BigQuery에는 참조만", "B(base64 저장)·D(Cloud SQL로 옮김)"],
+    ["SQL で両者を関連付けて", "메타데이터 테이블과 JOIN", "C(수동 CSV는 동기화 불가)"],
+    ["大量の画像", "관계형 DB BLOB·문자열 열은 규모·비용 부적합", "B·D"],
+    ["オブジェクト テーブル", "GCS 파일 1개 = 1행(uri·size·updated 등), 외부 테이블의 일종", "A 정답"]
+  ],
+  keywordNote: "“GCS의 비정형 파일 + 옮기지 않고 + SQL”이면 오브젝트 테이블입니다. 수동 목록·인코딩해서 넣기·다른 DB로 옮기기는 모두 동기화·비용 문제가 있습니다.",
+  whyWrong: "",
+  whyRight: "<p><mark>오브젝트 테이블(object table)</mark>은 Cloud Storage 버킷의 파일 하나하나를 BigQuery의 <b>행</b>으로 보여 주는 읽기 전용 외부 테이블입니다. 행에는 <code>uri</code>·<code>size</code>·<code>content_type</code>·<code>updated</code> 같은 메타데이터가 들어가고, 파일 본체는 GCS에 그대로 있습니다. 메타데이터 캐시를 켜 두면 파일 추가·삭제도 따라갑니다.</p><pre><code>CREATE EXTERNAL TABLE `proj.ds.images`\n  WITH CONNECTION `proj.us.my_conn`\n  OPTIONS (object_metadata = 'SIMPLE', uris = ['gs://my-bucket/images/*']);\n\n-- 메타데이터 테이블과 JOIN\nSELECT i.uri, m.label, m.shot_at\nFROM `proj.ds.images` i JOIN `proj.ds.meta` m ON i.uri = m.uri;\n\n-- 그대로 생성 AI·추론 함수 입력으로도 사용 가능\n-- SELECT * FROM AI.GENERATE_TEXT(MODEL ..., TABLE `proj.ds.images`, ...)</code></pre><p>접근은 BigQuery 연결의 서비스 계정을 통하므로, 사용자에게 버킷 권한을 직접 주지 않아도 됩니다.</p>",
+  others: {
+    B: "이미지를 base64 문자열로 넣으면 용량이 약 1.33배로 커지고 쿼리 스캔 비용도 늘며, “가져오지 않는다”는 요건에도 반합니다.",
+    C: "수동 CSV 목록은 파일이 추가·삭제될 때마다 손으로 다시 맞춰야 합니다.",
+    D: "대량 이미지를 Cloud SQL BLOB으로 넣는 것은 규모·비용에 맞지 않고, 결국 이미지를 GCS 밖으로 옮기는 것이라 요건과 다릅니다."
+  },
+  rules: [
+    ["GCS의 이미지·PDF 등 비정형 파일을 옮기지 않고 SQL로 결합·분석", "BigQuery 오브젝트 테이블"],
+    ["오브젝트 테이블 + 생성 AI·추론", "AI.GENERATE_TEXT / ML.PREDICT 입력으로 전달"],
+    ["GCS의 CSV·Parquet 등 구조화 파일을 SQL로", "외부 테이블·BigLake 테이블"],
+    ["base64 저장·수동 목록·Cloud SQL BLOB", "비용·동기화·규모 문제(오답)"]
+  ],
+  oneLine: "Cloud Storage의 대량 이미지를 BigQuery로 가져오지 않고 메타데이터와 SQL로 결합하려면, 파일을 행으로 보여 주는 BigQuery 오브젝트 테이블을 만든다.",
+  tip: "비정형 파일(이미지·PDF·음성) → 오브젝트 테이블, 구조화 파일(CSV·Parquet) → 외부 테이블·BigLake 테이블로 구분합니다. 오브젝트 테이블은 BigQuery에서 Gemini·Vision 처리를 할 때 입력 테이블로 자주 등장합니다."
 }
 ];
