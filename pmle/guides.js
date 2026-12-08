@@ -137,7 +137,7 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-12-08",
-  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311, 312, 313, 314],
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311, 312, 313, 314, 315],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -145,14 +145,14 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
     <tr><td>2세트</td><td>8</td><td>0</td><td>2</td></tr>
-    <tr><td>3세트</td><td>7</td><td>0</td><td>0</td></tr>
+    <tr><td>3세트</td><td>8</td><td>0</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
 <section>
   <h2>2.1 ML 用データの探索と前処理 (ML용 데이터 탐색·전처리)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>데이터 유형(표 형식·텍스트·이미지)별 정리·탐색<br><small>効率的なテスト、トレーニング、サービングのための、さまざまなデータタイプ（表形式、テキスト、画像など）の整理と探索</small></td><td>GCS의 대량 이미지·PDF(비정형)를 BigQuery로 가져오지 않고 메타데이터와 SQL 결합 → <mark>BigQuery 오브젝트 테이블</mark>(파일 1개 = 1행, uri·size·updated, 연결 서비스 계정으로 접근, 생성 AI 함수 입력 가능). 구조화 파일(CSV·Parquet)은 외부 테이블·BigLake. base64 저장·수동 CSV 목록·Cloud SQL BLOB은 오답. 모델링 전 <mark>EDA(탐색적 데이터 분석)</mark>의 목적 = 결측·이상치·분포 치우침·특징 간 상관·누수 징후 파악 → 전처리·모델 선택·평가 방침(하이퍼파라미터·배포 인프라·지연 목표는 다른 단계)</td><td><button class="qref" data-id="308">3세트 Q8</button> <button class="qref" data-id="309">3세트 Q9</button></td></tr>
+    <tr><td>데이터 유형(표 형식·텍스트·이미지)별 정리·탐색<br><small>効率的なテスト、トレーニング、サービングのための、さまざまなデータタイプ（表形式、テキスト、画像など）の整理と探索</small></td><td>GCS의 대량 이미지·PDF(비정형)를 BigQuery로 가져오지 않고 메타데이터와 SQL 결합 → <mark>BigQuery 오브젝트 테이블</mark>(파일 1개 = 1행, uri·size·updated, 연결 서비스 계정으로 접근, 생성 AI 함수 입력 가능). 구조화 파일(CSV·Parquet)은 외부 테이블·BigLake. base64 저장·수동 CSV 목록·Cloud SQL BLOB은 오답. 모델링 전 <mark>EDA(탐색적 데이터 분석)</mark>의 목적 = 결측·이상치·분포 치우침·특징 간 상관·누수 징후 파악 → 전처리·모델 선택·평가 방침(하이퍼파라미터·배포 인프라·지연 목표는 다른 단계). 학습 테이블의 <b>중복 행</b> → 무작위 분할 시 학습·평가 양쪽에 들어가 <mark>평가 과대</mark>(+ 중복 패턴으로 학습 치우침) → 데이터 검증에서 검출해 <b>분할 전에</b> 제거. 오류 정지·자동 제거·추론 지연은 일어나지 않음</td><td><button class="qref" data-id="308">3세트 Q8</button> <button class="qref" data-id="309">3세트 Q9</button> <button class="qref" data-id="315">3세트 Q15</button> △</td></tr>
     <tr><td>규모·복잡도에 맞는 전처리 도구 선택(BigQuery SQL, Dataflow, Apache Spark, 인메모리 Python)<br><small>規模と複雑さに応じた、適切なデータ前処理ツールの選択（BigQuery [SQL]、Dataflow、Apache Spark、インメモリ Python フレームワークなど）</small></td><td>배치·스트리밍 같은 로직 + 운영 최소 → <mark>Dataflow(Apache Beam)</mark>. 작은 데이터 = pandas, BigQuery 정형 배치 = SQL, 기존 Spark 코드 = Managed Service for Apache Spark(클러스터면 사이징·튜닝 운영이 남음). 수백만 이미지 리사이즈·정규화 → TFRecord, 실행 시간 짧게 → <mark>Dataflow 병렬 처리</mark>(파일마다 독립 변환, 자동 스케일링, WriteToTFRecord). BigQuery·Cloud SQL은 이미지 처리 기반 아님, 노트북 단일 루프는 규모 부족</td><td><button class="qref" data-id="8">Q8</button> △ <button class="qref" data-id="214">2세트 Q14</button></td></tr>
     <tr><td>Agent Platform Feature Store에서 특징 생성·통합<br><small>Gemini Enterprise Agent Platform Feature Store での特徴量の作成と統合</small></td><td><mark>Feature Store</mark>: 특징량 정의 일원 관리 + 학습(BigQuery 오프라인 원천)과 온라인 서빙을 같은 정의로 → 팀 간 불일치·학습-서빙 스큐 해소. BigQuery 직접 조회는 밀리초 응답 아님, Memorystore는 메타데이터·버전 관리 없음. 계속 갱신되는 특징으로 <b>학습 데이터</b> 생성 → 라벨 타임스탬프 시점의 값만 결합 = <mark>포인트 인 타임 조회</mark>(오프라인 서빙, BigQuery). 최신값 일률 결합·전체 기간 평균은 미래 정보 누수. 특징을 <b>의미·계산 원천·갱신 빈도와 함께</b> 다른 팀이 검색·재사용 → <mark>특징 레지스트리</mark>(BigQuery 특징 데이터 위의 메타데이터 층: 특징 그룹·특징, 학습 조회·온라인 서빙의 기점). Wiki SQL·CSV 사본·노트북 배포는 신선도·일관성 없음</td><td><button class="qref" data-id="9">Q9</button> <button class="qref" data-id="208">2세트 Q8</button> <button class="qref" data-id="313">3세트 Q13</button></td></tr>
     <tr><td>데이터 프라이버시·기밀 정보(PII) 취급<br><small>データ プライバシーの確保と機密情報（個人を特定できる情報 [PII] など）の取り扱い</small></td><td>Sensitive Data Protection 비식별화. 숨기되 <b>같은 사람끼리 결합</b> 필요 → <mark>결정적 토큰화(가명화)</mark>·암호 해시(재식별도 필요하면 결정적 암호화·FPE + Cloud KMS). 마스킹·열 삭제는 결합 키까지 없앰. BigQuery에서 기밀 열 빼고 참조 + 복제 금지 → <mark>승인된 뷰</mark>(필요한 열만, 뷰에만 권한). 열별 권한은 정책 태그, 행은 행 액세스 정책, 값 가림은 동적 데이터 마스킹. 복사본·공지만·수동 추출은 오답. 고객 데이터를 특정 지역 밖으로 금지(학습·추론 포함) → <mark>저장·처리 리전을 허용 지역으로 한정</mark> + <mark>조직 정책 <code>gcp.resourceLocations</code></mark>(허용 밖 리소스 생성 거부, 설정 실수 예방). 암호화·익명화·글로벌 멀티 리전은 위치 요건 대체 불가. <b>어느 열에 PII가 있는지 모름</b>(열 이름으로 판단 불가, 대량) → <mark>Sensitive Data Protection 검사</mark>(infoType 검출기로 값 스캔, 종류·위치 보고, 조직 전체는 데이터 프로파일) → 그 뒤 비식별화·정책 태그. 열 이름 정규식·10행 육안·전체 접근 제한만은 오답</td><td><button class="qref" data-id="10">Q10</button> ✕ <button class="qref" data-id="212">2세트 Q12</button> <button class="qref" data-id="311">3세트 Q11</button> <button class="qref" data-id="312">3세트 Q12</button></td></tr>
@@ -333,7 +333,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-08",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -372,11 +372,11 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>개념</th><th>내용</th><th>시험 포인트</th></tr></thead><tbody>
     <tr><td>학습 / 검증 / 테스트</td><td>학습 = 가중치 학습, 검증 = 하이퍼파라미터·조기 종료 판단, 테스트 = 최종 1회 평가</td><td>테스트 세트로 튜닝하면 성능을 과대평가</td></tr>
     <tr><td><mark>시계열 분할</mark></td><td>과거로 학습, 미래로 검증(무작위 분할 금지)</td><td>무작위로 섞으면 미래 정보가 학습에 섞임. AutoML 표 형식은 기본이 무작위 → 시계열 분할 지정(<button class="qref" data-id="206">2세트 Q6</button> ✕)</td></tr>
-    <tr><td>그룹 분할</td><td>같은 사용자·환자의 데이터는 한쪽에만</td><td>같은 사람이 양쪽에 있으면 암기만으로 높은 점수</td></tr>
+    <tr><td>그룹 분할</td><td>같은 사용자·환자의 데이터는 한쪽에만</td><td>같은 사람이 양쪽에 있으면 암기만으로 높은 점수. <b>중복 행</b>도 같은 원리 → 분할 <b>전에</b> 중복 제거(<button class="qref" data-id="315">3세트 Q15</button> △)</td></tr>
     <tr><td>k-겹 교차 검증</td><td>데이터를 k개로 나눠 돌아가며 검증</td><td>데이터가 적을 때 평가 안정화</td></tr>
     <tr><td><mark>데이터 누수</mark>(leakage)</td><td>예측 시점에 알 수 없는 정보가 특징에 들어감</td><td>“검증 정확도가 비정상적으로 높다 / 프로덕션에서 급락” → 누수 의심. 특징 중요도가 열 하나에 몰리면 그 열부터 점검(<button class="qref" data-id="305">3세트 Q5</button> △)</td></tr>
   </tbody></table></div>
-  <p><b>누수 전형</b>: ① 정답에서 파생된 특징(“환불 여부”로 “사기 여부” 예측, “해지 절차 완료일”로 “해지” 예측 = <mark>타깃 누수</mark>, <button class="qref" data-id="305">3세트 Q5</button>) ② 미래 정보(예측일 이후 데이터로 만든 집계) ③ 전체 데이터로 정규화·결측값 통계를 계산한 뒤 분할(통계는 <b>학습 데이터로만</b> 계산해 서빙에서도 그대로 사용, <button class="qref" data-id="38">Q38</button>) ④ 계속 갱신되는 특징의 <b>최신값</b>을 과거 라벨에 결합(라벨 시점 값을 붙이는 포인트 인 타임 조회로 방지, <button class="qref" data-id="208">2세트 Q8</button>).</p>
+  <p><b>누수 전형</b>: ① 정답에서 파생된 특징(“환불 여부”로 “사기 여부” 예측, “해지 절차 완료일”로 “해지” 예측 = <mark>타깃 누수</mark>, <button class="qref" data-id="305">3세트 Q5</button>) ② 미래 정보(예측일 이후 데이터로 만든 집계) ③ 전체 데이터로 정규화·결측값 통계를 계산한 뒤 분할(통계는 <b>학습 데이터로만</b> 계산해 서빙에서도 그대로 사용, <button class="qref" data-id="38">Q38</button>) ④ 계속 갱신되는 특징의 <b>최신값</b>을 과거 라벨에 결합(라벨 시점 값을 붙이는 포인트 인 타임 조회로 방지, <button class="qref" data-id="208">2세트 Q8</button>) ⑤ 중복 행이 학습·평가 양쪽에 들어감(분할 전 중복 제거, <button class="qref" data-id="315">3세트 Q15</button>).</p>
   <p><b>탐색적 데이터 분석(EDA)</b>: 모델링 <b>전에</b> 결측값·이상치·분포 치우침·클래스 비율·목적 변수와의 관계(너무 강하면 누수)·특징 간 상관을 보고 전처리·모델 종류·평가 설계 방침을 정하는 단계. 건너뛰면 누수·불균형을 늦게 발견해 재작업(<button class="qref" data-id="309">3세트 Q9</button>). 하이퍼파라미터 결정은 튜닝 단계, 배포 인프라·지연 목표는 서빙 단계.</p>
 </section>
 
@@ -524,7 +524,7 @@ var GUIDES = [
     <tr><td>과적합 / 과소적합</td><td><mark>過学習</mark>(문제집 표기, 過剰適合) / 学習不足(확인 필요)</td></tr>
     <tr><td>정규화(regularization)</td><td><mark>正則化</mark>(입력 정규화 normalization = 正規化와 구분)</td></tr>
     <tr><td>드롭아웃 / 조기 종료</td><td>ドロップアウト / 早期終了(문제집 표기, <button class="qref" data-id="216">2세트 Q16</button>. 문서에 따라 早期停止)</td></tr>
-    <tr><td>탐색적 데이터 분석 / 결측 / 이상치 / 상관</td><td><mark>探索的データ分析（EDA）</mark> / 欠損 / 外れ値 / 相関(<button class="qref" data-id="309">3세트 Q9</button>. 素性 = 성질, 手戻り = 재작업)</td></tr>
+    <tr><td>탐색적 데이터 분석 / 결측 / 이상치 / 상관</td><td><mark>探索的データ分析（EDA）</mark> / 欠損 / 外れ値 / 相関(<button class="qref" data-id="309">3세트 Q9</button>. 素性 = 성질, 手戻り = 재작업) / 重複 = 중복, 汎化性能 = 일반화 성능, 過大評価 = 과대평가(<button class="qref" data-id="315">3세트 Q15</button>)</td></tr>
     <tr><td>데이터 누수</td><td>データ漏洩 / リーク(확인 필요, 문제집은 リーク·混入. 타깃 누수 = ターゲット リーク, 목적 변수 = 目的変数, <button class="qref" data-id="305">3세트 Q5</button>)</td></tr>
     <tr><td>시점 조회 / 시점 정합</td><td>ポイントインタイム ルックアップ / 時点整合(<button class="qref" data-id="208">2세트 Q8</button>)</td></tr>
     <tr><td>시계열 분할 / 무작위 분할</td><td>時系列分割(Chronological split) / ランダム分割(<button class="qref" data-id="206">2세트 Q6</button>)</td></tr>
@@ -546,7 +546,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -567,7 +567,7 @@ var GUIDES = [
     <tr><td class="strong">TRANSFORM clause / binning / feature cross</td><td><mark>TRANSFORM 句</mark> / <mark>ビン分割</mark>(ビニング) / <mark>特徴量クロス</mark></td><td>BigQuery ML 전처리를 모델에 저장(<button class="qref" data-id="2">Q2</button>). 標準化 = 표준화, ワンホット エンコーディング = 원-핫 인코딩</td></tr>
     <tr><td class="strong">Document AI Form Parser / specialized processor</td><td><mark>フォーム パーサー</mark> / <mark>特化型プロセッサ</mark></td><td>사전 학습(事前学習済み) 프로세서, 키-값(キーと値のペア) 추출(<button class="qref" data-id="3">Q3</button>). 帳票 = 서식 문서, 信頼度スコア = 신뢰도 점수</td></tr>
     <tr><td class="strong">BigQuery object table</td><td><mark>オブジェクト テーブル</mark></td><td>Cloud Storage의 비정형 파일(PDF·이미지)을 BigQuery에서 참조(<button class="qref" data-id="3">Q3</button> <button class="qref" data-id="308">3세트 Q8</button>). 非構造化 = 비정형, 取り込まずに = 가져오지 않고, 関連付け = 연관 짓기, 追随 = 추종(따라감), 手作業の同期 = 수작업 동기화</td></tr>
-    <tr><td class="strong">exploratory data analysis (EDA)</td><td><mark>探索的データ分析（EDA）</mark></td><td>2.1 “ML 用データの探索と前処理”. 모델링 전 데이터 파악(<button class="qref" data-id="309">3세트 Q9</button>): 素性 = 성질·내력, 欠損 = 결측, 外れ値 = 이상치, 分布の偏り = 분포 치우침, 相関 = 상관, 兆候 = 징후, 手戻り = 재작업</td></tr>
+    <tr><td class="strong">exploratory data analysis (EDA)</td><td><mark>探索的データ分析（EDA）</mark></td><td>2.1 “ML 用データの探索と前処理”. 모델링 전 데이터 파악(<button class="qref" data-id="309">3세트 Q9</button>): 素性 = 성질·내력, 欠損 = 결측, 外れ値 = 이상치, 分布の偏り = 분포 치우침, 相関 = 상관, 兆候 = 징후, 手戻り = 재작업. 중복 행(<button class="qref" data-id="315">3세트 Q15</button>): 重複 = 중복, <mark>汎化性能</mark> = 일반화 성능, 過大評価 = 과대평가, スキーマ検証 = 스키마 검증, 妥当性 = 타당성, 偏る = 치우치다</td></tr>
     <tr><td class="strong">context caching</td><td><mark>コンテキスト キャッシュ</mark> / キャッシュ済みトークン</td><td>반복 입력 비용 절감(<button class="qref" data-id="4">Q4</button>). 入力トークン / 出力トークン, 保持時間 = TTL, ストレージ料金</td></tr>
     <tr><td class="strong">open weights / self-deploy</td><td><mark>オープンウェイト</mark> / <mark>セルフデプロイ</mark> / ライセンス条項</td><td>가중치를 받아 자체 호스팅(<button class="qref" data-id="5">Q5</button>). 반대는 マネージド API（Model as a Service）</td></tr>
     <tr><td class="strong">image classification / label detection / AutoML Edge</td><td><mark>画像分類</mark> / <mark>ラベル検出</mark> / AutoML Edge</td><td>ラベル検出 = Vision API 범용 라벨(<button class="qref" data-id="6">Q6</button>). <mark>セーフサーチ検出</mark> = SafeSearch detection, 부적절 콘텐츠(成人向け·暴力的表現) 판정(<button class="qref" data-id="303">3세트 Q3</button>). 開発工数 = 개발 공수, 事前学習済み = 사전 학습된. エッジデバイス, エクスポート, 外観不良 = 외관 불량</td></tr>
