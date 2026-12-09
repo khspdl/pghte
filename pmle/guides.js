@@ -229,7 +229,7 @@ var GUIDES = [
   id: "s4",
   title: "4. 모델 서빙·확장 (20%)",
   updated: "2026-12-09",
-  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 326, 327, 328, 329, 330, 331, 332, 333],
+  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 326, 327, 328, 329, 330, 331, 332, 333, 334],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -237,7 +237,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>11</td><td>3</td><td>2</td></tr>
     <tr><td>2세트</td><td>10</td><td>3</td><td>1</td></tr>
-    <tr><td>3세트</td><td>8</td><td>0</td><td>2</td></tr>
+    <tr><td>3세트</td><td>9</td><td>0</td><td>2</td></tr>
   </tbody></table></div>
 </section>
 
@@ -247,7 +247,7 @@ var GUIDES = [
     <tr><td>배치·온라인 추론용 배포(Agent Platform, Model Garden, Cloud Run, GKE)<br><small>適切なサービス（Agent Platform、Model Garden、Cloud Run、GKE など）を使用した、バッチ推論とオンライン推論用のモデルのデプロイ</small></td><td>대량·정기·지연 무관 → <mark>배치 추론</mark>(엔드포인트 불필요), 요청마다 즉시 응답 → 온라인 엔드포인트. 배치 추론 입력·출력은 BigQuery 테이블·Cloud Storage 모두 가능 → <mark>입력·분석이 BigQuery면 입출력 모두 BigQuery</mark>(중간 파일·변환 없음). 1건씩 온라인 전송·Firestore 경유·GCS만 출력은 오답. 기존 서비스 메시·모니터링에 통합하려 <mark>GKE 셀프 호스트</mark> → 모델 아티팩트 내보내기 + <mark>추론 서버(TF Serving·TorchServe 등)와 컨테이너화</mark> → Deployment·Service 배포, 스케일링·모니터링도 직접(“파일만 두면 자동 API”는 없음, 관리형 엔드포인트 호출·BigQuery ML은 방침 위반). 대량 배치 추론이 마감 초과 + <mark>행이 독립</mark> → <mark>컴퓨팅 노드(레플리카) 수 증가로 병렬화</mark>(BigQuery·JSON Lines 입력은 노드에 자동 배분, 거의 선형 단축. CSV는 자동 분할 ✕). 1건씩 온라인 전송(느려짐)·건수 삭감(요건 위반)·타임아웃 연장(시간 그대로)은 오답</td><td><button class="qref" data-id="226">2세트 Q26</button> <button class="qref" data-id="232">2세트 Q32</button> ✕ <button class="qref" data-id="330">3세트 Q30</button></td></tr>
     <tr><td>사전 빌드·커스텀 컨테이너로 패키징·서빙(PyTorch, XGBoost)<br><small>ビルド済みコンテナとカスタム コンテナを使用した、さまざまなフレームワーク（PyTorch、XGBoost など）のモデルのパッケージ化とサービング</small></td><td>지원 프레임워크 + 전후처리 없음 → 사전 빌드. 자체 전후처리·미지원 프레임워크 → <mark>커스텀 컨테이너</mark>: 지정 포트(AIP_HTTP_PORT)의 HTTP 서버 + 헬스(AIP_HEALTH_ROUTE)·예측(AIP_PREDICT_ROUTE) 경로 응답. 모델은 GCS·이미지 둘 다 가능, GPU 선택. <mark>표준 프레임워크·버전 + 전후처리 없음 + 작업 최소 → 사전 빌드 컨테이너</mark>(PyTorch = TorchServe <code>model.mar</code>, XGBoost = <code>model.bst</code>·<code>joblib</code>·<code>pkl</code>). 커스텀 Dockerfile·ONNX 변환·GKE 자체 구축은 과함</td><td><button class="qref" data-id="26">Q26</button> △ <button class="qref" data-id="35">Q35</button> △</td></tr>
     <tr><td>Model Registry에서 모델 정리·버전 관리<br><small>Gemini Enterprise Agent Platform Model Registry でのモデルの整理とバージョン管理</small></td><td>어느 버전이 프로덕션·평가 완료인지 관리 → <mark>Model Registry</mark>: 파생 버전을 한 모델 아래 버전으로 묶고 평가·배포 상태 추적, <mark>별칭(alias)</mark>으로 역할 표시(승격 = 별칭 이동, 참조는 <code>model@production</code>). Artifact Registry는 컨테이너·패키지용, GCS 폴더·Git은 상태 관리 불가</td><td><button class="qref" data-id="32">Q32</button></td></tr>
-    <tr><td>모델 버전 비교용 롤아웃 전략(A/B 테스트, 카나리)<br><small>モデル バージョンを比較するためのモデル ロールアウト戦略（A/B テストやカナリア デプロイなど）の実装</small></td><td>프로덕션 트래픽으로 검증 + 즉시 롤백 → <mark>같은 엔드포인트에 신구 모델 + 트래픽 분할</mark>(카나리: 소량→확대, A/B: 고정 비율 비교, 롤백 = 비율만 되돌림). 배포 해제 후 배포·새 엔드포인트 전면 전환은 검증·롤백 불가. 긴급 롤백 + 다운타임 최소 → <mark>배포된 채 남긴 구 버전으로 트래픽 배분 100%</mark>(URL 그대로, 즉시). 엔드포인트 재작성·재업로드·재학습은 정지·지연. 실제 트래픽 검증 + 새 모델 결과 반환 일절 금지 → <mark>섀도 배포(미러링)</mark>(요청 복제, 결과는 기록만. 엔드포인트 트래픽 분할로는 불가 → LB 미러링·호출 측 복제). 1% 카나리도 반환이라 탈락, 오프라인 평가는 실제 트래픽 아님</td><td><button class="qref" data-id="27">Q27</button> <button class="qref" data-id="235">2세트 Q35</button> <button class="qref" data-id="326">3세트 Q26</button></td></tr>
+    <tr><td>모델 버전 비교용 롤아웃 전략(A/B 테스트, 카나리)<br><small>モデル バージョンを比較するためのモデル ロールアウト戦略（A/B テストやカナリア デプロイなど）の実装</small></td><td>프로덕션 트래픽으로 검증 + 즉시 롤백 → <mark>같은 엔드포인트에 신구 모델 + 트래픽 분할</mark>(카나리: 소량→확대, A/B: 고정 비율 비교, 롤백 = 비율만 되돌림). 배포 해제 후 배포·새 엔드포인트 전면 전환은 검증·롤백 불가. 긴급 롤백 + 다운타임 최소 → <mark>배포된 채 남긴 구 버전으로 트래픽 배분 100%</mark>(URL 그대로, 즉시). 엔드포인트 재작성·재업로드·재학습은 정지·지연. 실제 트래픽 검증 + 새 모델 결과 반환 일절 금지 → <mark>섀도 배포(미러링)</mark>(요청 복제, 결과는 기록만. 엔드포인트 트래픽 분할로는 불가 → LB 미러링·호출 측 복제). 1% 카나리도 반환이라 탈락, 오프라인 평가는 실제 트래픽 아님. 오프라인 정확도↑인데 <mark>비즈니스 지표(클릭률)가 안 오름</mark> → <mark>오프라인 지표와 비즈니스 지표의 대응 + 평가 데이터와 실제 트래픽 차이(대표성·기존 추천의 선택 편향)</mark> 검증, 최종 판단은 A/B 테스트. 모델 크기·GPU·레플리카는 인프라라 무관</td><td><button class="qref" data-id="27">Q27</button> <button class="qref" data-id="235">2세트 Q35</button> <button class="qref" data-id="326">3세트 Q26</button> <button class="qref" data-id="334">3세트 Q34</button></td></tr>
     <tr><td>추론 전처리·후처리<br><small>推論の前処理と後処理のためのソリューションの開発</small></td><td>비즈니스 규칙 점수 보정 같은 후처리 → 커스텀 컨테이너의 예측 경로 안에서 구현. Python만이면 Custom Prediction Routine(preprocess·predict·postprocess). <mark>여러 클라이언트</mark>가 쓰면 전처리·후처리 <b>둘 다</b> 서빙 측에 집약(모델과 같은 버전으로 배포, 스큐 방지). 일부라도 클라이언트로 나누면 오답. 같은 원리로 <mark>앙상블</mark> 서빙 + 운영·갱신 용이 → <mark>모델별 독립 배포 + 서버 측 호출·통합 서비스</mark>(모델 하나만 교체 가능, 평균·가중치 로직 1곳). 1파일 결합(전체 재작성)·클라이언트에서 평균(전 클라이언트 수정)·최고 모델 1개(요건 위반)는 오답. 예상 밖 형식 요청(필드 누락·범위 밖)으로 무의미한 예측 → <mark>서빙 측 입력 검증 + 명시적 오류 반환</mark>(커스텀 컨테이너 preprocess 또는 앞단 Cloud Run, 오류율은 Monitoring 감시). 고정값 반환(오류 은폐)·클라이언트별 검증(편차·누락)·재학습은 오답</td><td><button class="qref" data-id="26">Q26</button> △ <button class="qref" data-id="33">Q33</button> ✕ <button class="qref" data-id="331">3세트 Q31</button> △ <button class="qref" data-id="333">3세트 Q33</button></td></tr>
   </tbody></table></div>
 </section>
@@ -334,8 +334,8 @@ var GUIDES = [
 {
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
-  updated: "2026-12-08",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324],
+  updated: "2026-12-09",
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -424,6 +424,7 @@ var GUIDES = [
     <tr><td>NDCG·MAP</td><td>추천·검색의 순위 품질</td></tr>
     <tr><td>BLEU·ROUGE</td><td>번역·요약의 참조 답변 일치도(생성 AI 계산 지표, <button class="qref" data-id="50">Q50</button>)</td></tr>
   </tbody></table></div>
+  <p><b>오프라인 지표 ≠ 비즈니스 지표</b>: 오프라인 정확도·NDCG가 높아도 클릭률·매출이 안 오를 수 있음. 원인은 ① 최적화한 지표가 비즈니스 성과와 대응하지 않음(“어차피 살 상품”을 맞히면 정확도만↑) ② 평가 데이터가 실제 트래픽을 대표하지 않음(과거 로그에 <mark>기존 추천이 만든 선택 편향</mark>). 인프라(모델 크기·GPU·레플리카)는 무관. 최종 판단은 <mark>A/B 테스트</mark>로 비즈니스 지표 비교(<button class="qref" data-id="334">3세트 Q34</button>).</p>
 </section>
 
 <section>
@@ -525,6 +526,7 @@ var GUIDES = [
     <tr><td>정확도(accuracy)</td><td>正解率(문제집 표기, <button class="qref" data-id="211">2세트 Q11</button>. 문서에 따라 精度)</td></tr>
     <tr><td>PR-AUC / ROC-AUC</td><td>PR 曲線下の面積 / ROC 曲線下の面積</td></tr>
     <tr><td>혼동 행렬</td><td>混同行列</td></tr>
+    <tr><td>오프라인 지표 / 비즈니스 지표 / 괴리 / 대표성</td><td>オフライン指標 / ビジネス指標 / <mark>乖離</mark> / 代表性(<button class="qref" data-id="334">3세트 Q34</button>, 偏り = 편향, クリック率 = 클릭률)</td></tr>
     <tr><td>위양성 / 위음성</td><td>偽陽性 / 偽陰性(문제집은 誤検知 / 見逃し, <button class="qref" data-id="48">Q48</button>, 取りこぼし = 놓침)</td></tr>
     <tr><td>참양성률 / 위양성률</td><td>真陽性率(= 再現率) / 偽陽性率(<button class="qref" data-id="201">2세트 Q1</button>)</td></tr>
     <tr><td>임곗값 / 기대 비용 / 동작점</td><td>しきい値 / 閾値, 期待コスト, 動作点(<button class="qref" data-id="213">2세트 Q13</button>)</td></tr>
@@ -555,7 +557,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-09",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -619,7 +621,7 @@ var GUIDES = [
     <tr><td class="strong">quantization / utilization / queuing</td><td><mark>量子化</mark> / <mark>使用率</mark> / キューイング・待ち行列</td><td>추론 지연 대책(<button class="qref" data-id="34">Q34</button>). 計算精度 = 계산 정밀도, 軽量化 = 경량화, メモリ帯域 = 메모리 대역폭, 解像度 = 해상도, 表現力 = 표현력. 경량화(<button class="qref" data-id="321">3세트 Q21</button>): <mark>知識蒸留</mark> = 지식 증류, 教師モデル / 生徒モデル = 교사 / 학생 모델, 教師信号 = 교사 신호, <mark>枝刈り</mark> = 가지치기, 確率分布 = 확률 분포, 間引く = 솎아 내다</td></tr>
     <tr><td class="strong">batch inference / online inference</td><td><mark>バッチ推論</mark> / <mark>オンライン推論</mark></td><td>4.1</td></tr>
     <tr><td class="strong">prebuilt container / custom container</td><td><mark>ビルド済みコンテナ</mark> / <mark>カスタム コンテナ</mark></td><td>4.1. 문제집은 事前ビルド コンテナ. 後処理 = 후처리, ヘルスチェック = 헬스 체크(<button class="qref" data-id="26">Q26</button> <button class="qref" data-id="35">Q35</button>). 依存関係 = 의존 관계, 保守 = 유지보수, 自前で構築 = 직접 구축. 학습에도 사전 빌드 컨테이너(<button class="qref" data-id="224">2세트 Q24</button>): カスタム トレーニング, リクエスト駆動 = 요청 기반</td></tr>
-    <tr><td class="strong">A/B testing / canary deployment</td><td>A/B テスト / <mark>カナリア デプロイ</mark></td><td>모델 롤아웃 전략(4.1)</td></tr>
+    <tr><td class="strong">A/B testing / canary deployment</td><td>A/B テスト / <mark>カナリア デプロイ</mark></td><td>모델 롤아웃 전략(4.1). 오프라인 지표와 비즈니스 지표 괴리(<button class="qref" data-id="334">3세트 Q34</button>): オフライン指標 = 오프라인 지표, ビジネス指標 = 비즈니스 지표, 乖離 = 괴리, 代表性 = 대표성, 偏り = 편향, レコメンド = 추천</td></tr>
     <tr><td class="strong">pre-processing / post-processing</td><td>推論の<mark>前処理</mark>と<mark>後処理</mark></td><td>4.1. Custom Prediction Routine = 문제집 カスタム推論ルーティン(공식 표기 확인 필요). トークン化 = 토큰화, ロジット = 로짓, 閾値処理 = 임곗값 처리, 集約 = 집약(<button class="qref" data-id="33">Q33</button>)</td></tr>
     <tr><td class="strong">public endpoint / private endpoint</td><td><mark>パブリック エンドポイント</mark> / <mark>プライベート エンドポイント</mark></td><td>4.2. Private Service Connect(영어 그대로)로 VPC 내부 IP에서만 접근(<button class="qref" data-id="29">Q29</button>). 到達可能 = 도달 가능, 認可 = 인가</td></tr>
     <tr><td class="strong">min / max replica count / autoscaling</td><td><mark>最小レプリカ数</mark> / <mark>最大レプリカ数</mark> / <mark>自動スケーリング</mark></td><td>엔드포인트 확장(<button class="qref" data-id="30">Q30</button>). 閑散時 = 한산할 때, 縮退 = 축소, アイドル時 = 유휴 시, 可用性 = 가용성. 급증 대비(<button class="qref" data-id="231">2세트 Q31</button>): スケールアウト = 수평 확장, 立ち上がり遅延 = 기동 지연, 急増 = 급증, 平常時 = 평상시. 스케일링 지표(<button class="qref" data-id="233">2세트 Q33</button>): <mark>デューティ サイクル</mark> = duty cycle(가속기 가동 시간 비율), アクセラレータの使用率 = 가속기 사용률, 待ち行列 = 대기열, ボトルネック = 병목. 처리량(<button class="qref" data-id="234">2세트 Q34</button>): <mark>スループット</mark> = throughput(처리량), 並列性 = 병렬성, 束ねる = 묶다(배칭), 水平にスケール = 수평 확장, 単位時間あたり = 단위 시간당</td></tr>
