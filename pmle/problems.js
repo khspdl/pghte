@@ -7268,7 +7268,7 @@ var PROBLEMS = [
   ],
   keywordNote: "2세트 Q28의 반대 방향입니다. 그때는 “입력·예측 값” → 요청/응답 로깅(감사 로그 ✕), 이번엔 “누가 언제 관리 작업” → 감사 로그(요청/응답 로깅 ✕).",
   whyWrong: "",
-  whyRight: "<p><mark>Cloud Audit Logs</mark>는 Google Cloud API 호출마다 <b>누가(主体)·언제·어느 리소스에·무슨 작업</b>을 했는지 기록하는 감사 전용 로그입니다. 엔드포인트 생성·모델 배포·배포 해제·삭제 같은 <b>관리 작업</b>은 <mark>관리 활동(Admin Activity) 로그</mark>에 <b>기본으로 항상</b> 기록됩니다(끌 수 없음, 무료).</p><pre><code>로그 종류                 무엇이 남나                 기본\n관리 활동(Admin Activity)  리소스 설정·변경(배포 등)     항상 ON\n데이터 액세스(Data Access) 데이터 읽기·쓰기(predict 등)  OFF → 필요 시 활성화\n\n비교:\nCloud Audit Logs          누가·언제·무엇을(감사)        ← 이번 정답\n요청/응답 로깅             입력·예측 값(페이로드)        2세트 Q28\nCloud Monitoring          집계 지표(요청 수·지연)       Q29 등</code></pre><p>예측 호출(predict) 자체를 누가 했는지까지 추적하려면 데이터 액세스 로그를 활성화합니다.</p>",
+  whyRight: "<p><mark>Cloud Audit Logs</mark>는 Google Cloud API 호출마다 <b>누가(주체)·언제·어느 리소스에·무슨 작업</b>을 했는지 기록하는 감사 전용 로그입니다. 엔드포인트 생성·모델 배포·배포 해제·삭제 같은 <b>관리 작업</b>은 <mark>관리 활동(Admin Activity) 로그</mark>에 <b>기본으로 항상</b> 기록됩니다(끌 수 없음, 무료).</p><pre><code>로그 종류                 무엇이 남나                 기본\n관리 활동(Admin Activity)  리소스 설정·변경(배포 등)     항상 ON\n데이터 액세스(Data Access) 데이터 읽기·쓰기(predict 등)  OFF → 필요 시 활성화\n\n비교:\nCloud Audit Logs          누가·언제·무엇을(감사)        ← 이번 정답\n요청/응답 로깅             입력·예측 값(페이로드)        2세트 Q28\nCloud Monitoring          집계 지표(요청 수·지연)       Q29 등</code></pre><p>예측 호출(predict) 자체를 누가 했는지까지 추적하려면 데이터 액세스 로그를 활성화합니다.</p>",
   others: {
     A: "Cloud Monitoring의 요청 수는 집계 지표라 개별 작업의 실행자를 특정할 수 없습니다.",
     B: "요청/응답 로깅은 추론 입력·예측 결과(페이로드)를 BigQuery에 쌓는 기능으로, 관리 작업 실행자 추적용이 아닙니다(2세트 Q28의 정답 용도).",
