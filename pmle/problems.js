@@ -7159,7 +7159,7 @@ var PROBLEMS = [
   ],
   keywordNote: "“独立した行”이 병렬화 가능하다는 신호입니다. 마감 문제는 처리량(노드 수)으로 풀고, 요건(대상 범위)·제약(타임아웃)을 바꾸는 보기는 회피일 뿐입니다.",
   whyWrong: "",
-  whyRight: "<p>배치 추론은 행마다 독립이라 전형적인 <mark>당황스러울 만큼 병렬(embarrassingly parallel)</mark> 작업입니다. Agent Platform Inference 배치 추론 작업(옛 Vertex AI Batch Prediction)은 <b>머신 유형</b>과 <mark>컴퓨팅 노드 수(starting/max replica count)</mark>를 지정할 수 있고, 입력을 노드들에 나눠 처리하므로 노드를 늘리면 처리 시간이 거의 비례해서 줄어듭니다.</p><pre><code>노드 1대   : 1,000만 건 ──────────────── 8시간\n노드 8대   : 125만 건 × 8 병렬 ── 약 1시간(+ 기동 오버헤드)\n\n분할 가능한 입력: BigQuery 테이블, JSON Lines → 레플리카에 자동 배분\nCSV          : 자동 분할 안 됨 → 대량 처리에 부적합</code></pre><p>노드 1대가 무거운 모델로 느리면 머신 유형 상향(GPU 부착)도 함께 검토합니다. 1건당 개선(수직)과 노드 수(수평)는 서로 보완 관계입니다.</p>",
+  whyRight: "<p>배치 추론은 행마다 독립이라 전형적인 <mark>완전 병렬(embarrassingly parallel)</mark> 작업입니다. Agent Platform Inference 배치 추론 작업(옛 Vertex AI Batch Prediction)은 <b>머신 유형</b>과 <mark>컴퓨팅 노드 수(starting/max replica count)</mark>를 지정할 수 있고, 입력을 노드들에 나눠 처리하므로 노드를 늘리면 처리 시간이 거의 비례해서 줄어듭니다.</p><pre><code>노드 1대   : 1,000만 건 ──────────────── 8시간\n노드 8대   : 125만 건 × 8 병렬 ── 약 1시간(+ 기동 오버헤드)\n\n분할 가능한 입력: BigQuery 테이블, JSON Lines → 레플리카에 자동 배분\nCSV          : 자동 분할 안 됨 → 대량 처리에 부적합</code></pre><p>노드 1대가 무거운 모델로 느리면 머신 유형 상향(GPU 부착)도 함께 검토합니다. 1건당 개선(수직)과 노드 수(수평)는 서로 보완 관계입니다.</p>",
   others: {
     A: "1,000만 건을 온라인 엔드포인트에 1건씩 보내면 호출 오버헤드로 시간·비용이 오히려 늘고, 엔드포인트 상시 과금도 생깁니다.",
     B: "대상 건수 삭감은 업무 요건(대상 범위)을 깎는 것이라 해결이 아닙니다.",
