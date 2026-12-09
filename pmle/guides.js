@@ -302,7 +302,7 @@ var GUIDES = [
   id: "s6",
   title: "6. AI 솔루션 모니터링 (13%)",
   updated: "2026-12-09",
-  related: [45, 46, 47, 48, 49, 50, 228, 245, 246, 247, 248, 249, 250, 345, 346],
+  related: [45, 46, 47, 48, 49, 50, 228, 245, 246, 247, 248, 249, 250, 345, 346, 347],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -310,7 +310,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>6</td><td>1</td><td>1</td></tr>
     <tr><td>2세트</td><td>6</td><td>2</td><td>0</td></tr>
-    <tr><td>3세트</td><td>2</td><td>0</td><td>0</td></tr>
+    <tr><td>3세트</td><td>3</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -328,7 +328,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>Model Monitoring으로 프로덕션 모델의 지속 평가 지표<br><small>Gemini Enterprise Agent Platform における Model Monitoring の設定と活用による、本番環境モデルの継続評価指標の確立</small></td><td>프로덕션 입력 분포 지속 감시 + 알림 → <mark>Model Monitoring</mark>: 요청·응답 샘플링 → 특징별 분포 계산 → 기준과의 통계적 거리(범주형 L-infinity, 수치형 Jensen-Shannon)가 특징별 임곗값 초과 시 알림(이메일·Cloud Monitoring·Pub/Sub) → 재학습 트리거(Q39). CPU 지표·수동 로그 분석·정기 재학습은 분포 감지 아님. 분석용 입력·예측 축적은 엔드포인트 요청 / 응답 로깅 → BigQuery(<button class="qref" data-id="228">2세트 Q28</button>, 섹션 4로 집계). 정답 라벨이 늦어 정확도 실시간 추적 불가 → <mark>입력 특징량 분포(데이터 드리프트) + 예측 분포(예측 드리프트)</mark>를 라벨 없는 대리 신호로 감시, 임곗값 초과 시 알림·재학습. 지연·오류율·처리량은 서비스 건전성일 뿐. 알림을 확실히 알아차리게 → <mark>알림 채널 여러 개 등록 + 심각도별 정책 분리(긴급만 온콜, 정보성은 채팅·메일)</mark>. 임곗값 극단 하향(오보 → 알림 피로)·메일 1곳·알림 끄고 대시보드는 오답. 특정 조건(야간 촬영 등)에서만 열화, 전체 지표로는 안 보임 → <mark>세그먼트(슬라이스)별 지표 집계·감시</mark>(이미지 모델은 Model Monitoring 표 형식 대상 밖 → 요청/응답 로깅 → BigQuery 세그먼트 집계 → Cloud Monitoring). 전체 지표 빈도↑·버전 비교·지연 감시는 오답. 하루 수억 건 + 감시 비용 과대 → <mark>샘플링 비율 지정</mark>(대표 표본으로 분포 평가, + 중요 특징 한정·실행 빈도 적정화). 감시 끄기·연 1회·건수 적은 특징만은 오답. 수백 특징 전부 알림 → 통지 과다로 중요한 변화가 묻힘 → <mark>예측 기여도 큰 특징으로 감시 한정 + 평상시 변동 폭 실측 기반 특징별 임곗값</mark>. 임곗값 일괄 하향·알림 전부 끄기·전사 메일링 리스트는 오답</td><td><button class="qref" data-id="45">Q45</button> <button class="qref" data-id="246">2세트 Q46</button> <button class="qref" data-id="249">2세트 Q49</button> ✕ <button class="qref" data-id="250">2세트 Q50</button> <button class="qref" data-id="345">3세트 Q45</button> <button class="qref" data-id="346">3세트 Q46</button></td></tr>
     <tr><td>학습-서빙 스큐·데이터 드리프트·콘셉트 드리프트·특징 기여도 드리프트 모니터링<br><small>一般的な問題（トレーニング サービング スキュー、データドリフト、コンセプト ドリフト、特徴アトリビューションのドリフトなど）のモニタリング</small></td><td><mark>스큐 감지</mark> = 기준이 <b>학습 데이터</b> 분포 / <mark>드리프트 감지</mark> = 기준이 <b>이전 기간 프로덕션</b> 분포(학습 데이터 없어도 가능) / 특징 기여도 드리프트 = 특징 기여도 변화. 원인이 전처리 차이면 공통화(Q38), 실제 분포 변화면 재학습(Q39). <mark>콘셉트 드리프트</mark> = 입력 분포는 그대로인데 <b>입력과 정답의 관계 P(y|x)가 변함</b>(예: 경기 후퇴로 같은 속성 고객의 디폴트율 상승) → 입력 분포 감시로는 못 잡고 <b>실측 라벨로 정확도를 계속 평가</b>, 최근 라벨 데이터로 재학습. <mark>특징 기여도 드리프트</mark> = 입력 통계량은 그대로인데 각 특징의 예측 기여 비중(판단 근거)이 바뀜 → 기여도 분포 변화 감시(설명 설정 필요, 표 형식 모델, 라벨 없이 조기 경보). 현상 이름을 물으면 콘셉트 드리프트(Q46), 감시 방법을 물으면 기여도(Q49). <mark>기준선 선택</mark>: 스큐(학습 vs 프로덕션) → <mark>학습 데이터셋</mark>, 드리프트(시간 변화) → 과거 일정 기간 프로덕션. 비교는 입력끼리(테스트 예측 결과 = 출력이라 불가, 합성 데이터 무의미)</td><td><button class="qref" data-id="45">Q45</button> <button class="qref" data-id="46">Q46</button> ✕ <button class="qref" data-id="49">Q49</button> <button class="qref" data-id="245">2세트 Q45</button> ✕</td></tr>
-    <tr><td>생성 AI 모니터링·테스트·평가<br><small>生成 AI ソリューションのモニタリング、テスト、評価</small></td><td>품질 지속 평가·열화 조기 감지 → <mark>오프라인</mark>: 고정 평가 데이터셋(대표 질문 + 평가 관점)으로 정기 자동 평가(Gen AI evaluation service: 계산 지표 + LLM-as-a-judge, Q14) + <mark>온라인</mark>: 사용자 피드백 지표 추적. RAG는 검색 관련성과 근거 충실성을 나눠 봄. 토큰 수·문서 건수·CPU는 내용 지표가 아니라 오답</td><td><button class="qref" data-id="50">Q50</button></td></tr>
+    <tr><td>생성 AI 모니터링·테스트·평가<br><small>生成 AI ソリューションのモニタリング、テスト、評価</small></td><td>품질 지속 평가·열화 조기 감지 → <mark>오프라인</mark>: 고정 평가 데이터셋(대표 질문 + 평가 관점)으로 정기 자동 평가(Gen AI evaluation service: 계산 지표 + LLM-as-a-judge, Q14) + <mark>온라인</mark>: 사용자 피드백 지표 추적. RAG는 검색 관련성과 근거 충실성을 나눠 봄. 토큰 수·문서 건수·CPU는 내용 지표가 아니라 오답. RAG 응답이 근거에 기반하는지 지속 확인 → <mark>근거 충실성(groundedness)</mark>: 응답 주장과 참조 근거를 대조해 <mark>근거에 없는 주장 비율</mark> 추적(질문·문서·응답을 BigQuery에 축적 → 자동 평가 + 사람 샘플 검토). 글자 수·링크 수·지연·문서 크기는 오답, Model Monitoring은 표 형식용이라 이 용도 불가</td><td><button class="qref" data-id="50">Q50</button> <button class="qref" data-id="347">3세트 Q47</button></td></tr>
   </tbody></table></div>
 </section>
 `
@@ -337,7 +337,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-09",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -518,7 +518,7 @@ var GUIDES = [
     <tr><td>품질 평가</td><td>평가 데이터셋 + 계산 지표·LLM-as-a-judge(<button class="qref" data-id="14">Q14</button>), 운영 중 사용자 피드백(<button class="qref" data-id="50">Q50</button>)</td></tr>
     <tr><td>프롬프트 인젝션·유출 방지</td><td>Model Armor(<button class="qref" data-id="47">Q47</button>)</td></tr>
   </tbody></table></div>
-  <p>생성 파라미터: <b>temperature</b>(높을수록 다양·창의, 낮을수록 일관·결정적), top-p·top-k(후보 단어 범위), 최대 출력 토큰. 사실 정확성이 중요하면 temperature를 낮추지만, <b>보안 대책은 아님</b>(<button class="qref" data-id="47">Q47</button>). 환각(hallucination) 대책은 그라운딩(공개 정보는 Google 검색, 사내 문서는 RAG) + 근거 충실성(groundedness) 평가.</p>
+  <p>생성 파라미터: <b>temperature</b>(높을수록 다양·창의, 낮을수록 일관·결정적), top-p·top-k(후보 단어 범위), 최대 출력 토큰. 사실 정확성이 중요하면 temperature를 낮추지만, <b>보안 대책은 아님</b>(<button class="qref" data-id="47">Q47</button>). 환각(hallucination) 대책은 그라운딩(공개 정보는 Google 검색, 사내 문서는 RAG) + 근거 충실성(groundedness) 평가. 운영 중에는 응답의 주장을 근거와 대조해 <mark>근거에 없는 주장 비율</mark>을 지속 추적(<button class="qref" data-id="347">3세트 Q47</button>).</p>
 </section>
 
 <section>
@@ -559,7 +559,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-09",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -610,7 +610,7 @@ var GUIDES = [
     <tr><td class="strong">in-memory Python framework</td><td>インメモリ Python フレームワーク</td><td>pandas 등. 작은 데이터 전처리(2.1)</td></tr>
     <tr><td class="strong">notebook / prototyping</td><td><mark>ノートブック</mark> / <mark>プロトタイピング</mark></td><td>Agent Platform Workbench, Colab Enterprise(2.2). Colab Enterprise 문제집 표기: <mark>ランタイム テンプレート</mark>, 組織のポリシー(<button class="qref" data-id="15">Q15</button>). 공동 개발(<button class="qref" data-id="314">3세트 Q14</button>): Git リポジトリ, <mark>プル リクエスト</mark> = 풀 리퀘스트, バージョン管理システム = 버전 관리 시스템, 変更履歴 = 변경 이력, 差分 = 차이(diff), 統合 = 통합(병합), 上書き = 덮어쓰기, 試行錯誤 = 시행착오, 出力を除去 = 출력 제거, 切り出す = 잘라 내다</td></tr>
     <tr><td class="strong">ML experiments (tracking)</td><td><mark>ML テスト</mark>のトラッキングと実行</td><td>가이드 2.3 표기. 여기서 “テスト”는 소프트웨어 테스트가 아니라 <b>실험(experiment)</b>. 문제집은 実験 / 実行(run) / 横並びで比較(<button class="qref" data-id="12">Q12</button>)</td></tr>
-    <tr><td class="strong">LLM-as-a-Judge</td><td>LLM-as-a-Judge(영어 그대로)</td><td>LLM이 다른 모델 출력을 채점하는 생성 AI 평가(2.3). 문제집: 評価用のモデル, 採点, 参照回答 = 참조 답변, <mark>根拠への忠実性</mark> = 근거 충실성(groundedness)(<button class="qref" data-id="14">Q14</button>). 6.2 지속 평가: 生成 AI 評価サービス, 評価用データセット, 評価観点, 両輪 = 두 바퀴, 的外れ = 엉뚱함, 妥当性 = 타당성(<button class="qref" data-id="50">Q50</button>)</td></tr>
+    <tr><td class="strong">LLM-as-a-Judge</td><td>LLM-as-a-Judge(영어 그대로)</td><td>LLM이 다른 모델 출력을 채점하는 생성 AI 평가(2.3). 문제집: 評価用のモデル, 採点, 参照回答 = 참조 답변, <mark>根拠への忠実性</mark> = 근거 충실성(groundedness)(<button class="qref" data-id="14">Q14</button>). 6.2 지속 평가: 生成 AI 評価サービス, 評価用データセット, 評価観点, 両輪 = 두 바퀴, 的外れ = 엉뚱함, 妥当性 = 타당성(<button class="qref" data-id="50">Q50</button>). RAG 충실성 감시(<button class="qref" data-id="347">3세트 Q47</button>): <mark>忠実性</mark> = 충실성, 主張 = 주장, 参照元 = 출처, 事実に基づかない生成 = 환각, 引用 = 인용</td></tr>
     <tr><td class="strong">artifact / version / lineage</td><td>アーティファクト / バージョン / <mark>リネージ</mark></td><td>Experiments, ML Metadata로 추적(2.3). 문제집은 データ系譜 = 데이터 계보, 依存関係 = 의존 관계(<button class="qref" data-id="13">Q13</button>)</td></tr>
     <tr><td class="strong">interpretability / explainability</td><td><mark>解釈可能性</mark>(3.1) / <mark>説明可能性</mark>(6.1)</td><td>해석 가능성 = 사람이 이해하기 쉬운 모델을 고르는 문제, 설명 가능성 = 예측 근거(특징 기여도)를 보여 주는 기능. 문제집: <mark>特徴量アトリビューション</mark>, 勾配ブースティング決定木 = GBDT, 与信スコアリング = 여신 스코어링(<button class="qref" data-id="16">Q16</button>)</td></tr>
     <tr><td class="strong">hyperparameter tuning</td><td><mark>ハイパーパラメータ チューニング</mark></td><td>3.2. 문제집: <mark>ベイズ最適化</mark> / グリッド探索 / ランダム探索, 試行 = trial, 代理モデル = 대리 모델(<button class="qref" data-id="20">Q20</button>). 並列試行数 = 병렬 시도 수, 並列度 = 병렬도, 探索空間 = 탐색 공간, 探索効率 = 탐색 효율(<button class="qref" data-id="220">2세트 Q20</button>)</td></tr>
