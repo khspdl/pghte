@@ -228,8 +228,8 @@ var GUIDES = [
 {
   id: "s4",
   title: "4. 모델 서빙·확장 (20%)",
-  updated: "2026-12-06",
-  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235],
+  updated: "2026-12-09",
+  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 326],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -237,6 +237,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>11</td><td>3</td><td>2</td></tr>
     <tr><td>2세트</td><td>10</td><td>3</td><td>1</td></tr>
+    <tr><td>3세트</td><td>1</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -246,7 +247,7 @@ var GUIDES = [
     <tr><td>배치·온라인 추론용 배포(Agent Platform, Model Garden, Cloud Run, GKE)<br><small>適切なサービス（Agent Platform、Model Garden、Cloud Run、GKE など）を使用した、バッチ推論とオンライン推論用のモデルのデプロイ</small></td><td>대량·정기·지연 무관 → <mark>배치 추론</mark>(엔드포인트 불필요), 요청마다 즉시 응답 → 온라인 엔드포인트. 배치 추론 입력·출력은 BigQuery 테이블·Cloud Storage 모두 가능 → <mark>입력·분석이 BigQuery면 입출력 모두 BigQuery</mark>(중간 파일·변환 없음). 1건씩 온라인 전송·Firestore 경유·GCS만 출력은 오답. 기존 서비스 메시·모니터링에 통합하려 <mark>GKE 셀프 호스트</mark> → 모델 아티팩트 내보내기 + <mark>추론 서버(TF Serving·TorchServe 등)와 컨테이너화</mark> → Deployment·Service 배포, 스케일링·모니터링도 직접(“파일만 두면 자동 API”는 없음, 관리형 엔드포인트 호출·BigQuery ML은 방침 위반)</td><td><button class="qref" data-id="226">2세트 Q26</button> <button class="qref" data-id="232">2세트 Q32</button> ✕</td></tr>
     <tr><td>사전 빌드·커스텀 컨테이너로 패키징·서빙(PyTorch, XGBoost)<br><small>ビルド済みコンテナとカスタム コンテナを使用した、さまざまなフレームワーク（PyTorch、XGBoost など）のモデルのパッケージ化とサービング</small></td><td>지원 프레임워크 + 전후처리 없음 → 사전 빌드. 자체 전후처리·미지원 프레임워크 → <mark>커스텀 컨테이너</mark>: 지정 포트(AIP_HTTP_PORT)의 HTTP 서버 + 헬스(AIP_HEALTH_ROUTE)·예측(AIP_PREDICT_ROUTE) 경로 응답. 모델은 GCS·이미지 둘 다 가능, GPU 선택. <mark>표준 프레임워크·버전 + 전후처리 없음 + 작업 최소 → 사전 빌드 컨테이너</mark>(PyTorch = TorchServe <code>model.mar</code>, XGBoost = <code>model.bst</code>·<code>joblib</code>·<code>pkl</code>). 커스텀 Dockerfile·ONNX 변환·GKE 자체 구축은 과함</td><td><button class="qref" data-id="26">Q26</button> △ <button class="qref" data-id="35">Q35</button> △</td></tr>
     <tr><td>Model Registry에서 모델 정리·버전 관리<br><small>Gemini Enterprise Agent Platform Model Registry でのモデルの整理とバージョン管理</small></td><td>어느 버전이 프로덕션·평가 완료인지 관리 → <mark>Model Registry</mark>: 파생 버전을 한 모델 아래 버전으로 묶고 평가·배포 상태 추적, <mark>별칭(alias)</mark>으로 역할 표시(승격 = 별칭 이동, 참조는 <code>model@production</code>). Artifact Registry는 컨테이너·패키지용, GCS 폴더·Git은 상태 관리 불가</td><td><button class="qref" data-id="32">Q32</button></td></tr>
-    <tr><td>모델 버전 비교용 롤아웃 전략(A/B 테스트, 카나리)<br><small>モデル バージョンを比較するためのモデル ロールアウト戦略（A/B テストやカナリア デプロイなど）の実装</small></td><td>프로덕션 트래픽으로 검증 + 즉시 롤백 → <mark>같은 엔드포인트에 신구 모델 + 트래픽 분할</mark>(카나리: 소량→확대, A/B: 고정 비율 비교, 롤백 = 비율만 되돌림). 배포 해제 후 배포·새 엔드포인트 전면 전환은 검증·롤백 불가. 긴급 롤백 + 다운타임 최소 → <mark>배포된 채 남긴 구 버전으로 트래픽 배분 100%</mark>(URL 그대로, 즉시). 엔드포인트 재작성·재업로드·재학습은 정지·지연</td><td><button class="qref" data-id="27">Q27</button> <button class="qref" data-id="235">2세트 Q35</button></td></tr>
+    <tr><td>모델 버전 비교용 롤아웃 전략(A/B 테스트, 카나리)<br><small>モデル バージョンを比較するためのモデル ロールアウト戦略（A/B テストやカナリア デプロイなど）の実装</small></td><td>프로덕션 트래픽으로 검증 + 즉시 롤백 → <mark>같은 엔드포인트에 신구 모델 + 트래픽 분할</mark>(카나리: 소량→확대, A/B: 고정 비율 비교, 롤백 = 비율만 되돌림). 배포 해제 후 배포·새 엔드포인트 전면 전환은 검증·롤백 불가. 긴급 롤백 + 다운타임 최소 → <mark>배포된 채 남긴 구 버전으로 트래픽 배분 100%</mark>(URL 그대로, 즉시). 엔드포인트 재작성·재업로드·재학습은 정지·지연. 실제 트래픽 검증 + 새 모델 결과 반환 일절 금지 → <mark>섀도 배포(미러링)</mark>(요청 복제, 결과는 기록만. 엔드포인트 트래픽 분할로는 불가 → LB 미러링·호출 측 복제). 1% 카나리도 반환이라 탈락, 오프라인 평가는 실제 트래픽 아님</td><td><button class="qref" data-id="27">Q27</button> <button class="qref" data-id="235">2세트 Q35</button> <button class="qref" data-id="326">3세트 Q26</button></td></tr>
     <tr><td>추론 전처리·후처리<br><small>推論の前処理と後処理のためのソリューションの開発</small></td><td>비즈니스 규칙 점수 보정 같은 후처리 → 커스텀 컨테이너의 예측 경로 안에서 구현. Python만이면 Custom Prediction Routine(preprocess·predict·postprocess). <mark>여러 클라이언트</mark>가 쓰면 전처리·후처리 <b>둘 다</b> 서빙 측에 집약(모델과 같은 버전으로 배포, 스큐 방지). 일부라도 클라이언트로 나누면 오답</td><td><button class="qref" data-id="26">Q26</button> △ <button class="qref" data-id="33">Q33</button> ✕</td></tr>
   </tbody></table></div>
 </section>
@@ -553,8 +554,8 @@ var GUIDES = [
 {
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
-  updated: "2026-12-08",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325],
+  updated: "2026-12-09",
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -596,7 +597,7 @@ var GUIDES = [
     <tr><td class="strong">p99 latency / round-trip time / region</td><td><mark>99 パーセンタイル</mark> / <mark>ネットワーク往復時間</mark> / リージョン</td><td>멀티 리전 서빙(<button class="qref" data-id="230">2세트 Q30</button>): 遠隔地 = 원격지, 振り分ける = 분배, ロード バランシング = 부하 분산, リアルタイム入札 = 실시간 입찰, 事前計算 = 사전 계산</td></tr>
     <tr><td class="strong">self-host / inference server / service mesh</td><td><mark>セルフホスト</mark> / <mark>推論サーバー</mark> / サービス メッシュ</td><td>GKE 서빙(<button class="qref" data-id="232">2세트 Q32</button>): モデル成果物 = 모델 아티팩트, コンテナ化 = 컨테이너화, ワークロード = 워크로드, マネージド サービング = 관리형 서빙, 責任範囲 = 책임 범위</td></tr>
     <tr><td class="strong">pipeline parameter / template</td><td><mark>パイプライン パラメータ</mark> / パラメータ化 / テンプレート</td><td>파이프라인 재사용(<button class="qref" data-id="237">2세트 Q37</button>): コンパイル = 컴파일, 引数 = 인수, 使い回す = 재사용, 外出し = 밖으로 빼기, 反映漏れ = 반영 누락, 保守性 = 유지보수성. 태스크 재시도(<button class="qref" data-id="239">2세트 Q39</button>): <mark>リトライ</mark> = 재시도, <mark>バックオフ</mark> = 재시도 간격 증가, 一過性 = 일과성(transient), 恒久的な不具合 = 항구적 결함</td></tr>
-    <tr><td class="strong">traffic split / canary / rollback</td><td><mark>トラフィック分割</mark> / <mark>カナリア デプロイ</mark> / <mark>切り戻し</mark></td><td>롤아웃 전략(4.1)(<button class="qref" data-id="27">Q27</button>). アンデプロイ = 배포 해제, 本番トラフィック = 프로덕션 트래픽. 긴급 롤백(<button class="qref" data-id="235">2세트 Q35</button>): <mark>トラフィック配分</mark> = 트래픽 배분, ダウンタイム = 다운타임, 不具合 = 결함, デプロイ済み = 배포 완료</td></tr>
+    <tr><td class="strong">traffic split / canary / rollback</td><td><mark>トラフィック分割</mark> / <mark>カナリア デプロイ</mark> / <mark>切り戻し</mark></td><td>롤아웃 전략(4.1)(<button class="qref" data-id="27">Q27</button>). アンデプロイ = 배포 해제, 本番トラフィック = 프로덕션 트래픽. 긴급 롤백(<button class="qref" data-id="235">2세트 Q35</button>): <mark>トラフィック配分</mark> = 트래픽 배분, ダウンタイム = 다운타임, 不具合 = 결함, デプロイ済み = 배포 완료. 섀도 배포(<button class="qref" data-id="326">3세트 Q26</button>): <mark>シャドー デプロイ</mark> = 섀도 배포, ミラーリング = 미러링, 複製 = 복제, 振り分け = 배분</td></tr>
     <tr><td class="strong">industry-specific APIs</td><td><mark>業界固有の API</mark></td><td>Document AI API, Vision API, Translate API. Cloud Translation API(<button class="qref" data-id="203">2세트 Q3</button>): 定型的 = 정형적, 文体調整 = 문체 조정, 対訳データ = 대역 데이터, 系列変換モデル = 시퀀스 변환 모델, 汎用 = 범용. 통화 녹음(<button class="qref" data-id="307">3세트 Q7</button>): Speech-to-Text = 음성 → 글(テキスト化·文字起こし), Text-to-Speech = 音声を合成(반대 방향), <mark>言語検出</mark> = 언어 감지, 話者分離 = 화자 분리(문제집 표기), 句読点の自動付与 = 자동 구두점, 応対 = 응대</td></tr>
     <tr><td class="strong">Model as a Service (MaaS)</td><td>Model Garden の<mark>サービスとしてのモデル</mark></td><td>Model Garden에서 서버 관리 없이 API로 쓰는 모델. 문제집 표기는 マネージド API（Model as a Service）(<button class="qref" data-id="5">Q5</button>)</td></tr>
     <tr><td class="strong">personally identifiable information (PII)</td><td><mark>個人を特定できる情報 [PII]</mark> / 機密情報</td><td>데이터 프라이버시(2.1). 비식별화는 Sensitive Data Protection. PII 위치 찾기(<button class="qref" data-id="312">3세트 Q12</button>): <mark>検査</mark> = 검사(inspection), 検出器 = 검출기(infoType), 走査 = 스캔, 所在 = 소재(위치), 秘匿化 = 비식별화(문제집 표기), 目視 = 육안, 網羅性 = 망라성, 見落とし = 누락</td></tr>
