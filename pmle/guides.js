@@ -229,7 +229,7 @@ var GUIDES = [
   id: "s4",
   title: "4. 모델 서빙·확장 (20%)",
   updated: "2026-12-09",
-  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 326],
+  related: [9, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 326, 327],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -237,7 +237,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>세트</th><th>문제 수</th><th>오답</th><th>찍음</th></tr></thead><tbody>
     <tr><td>1세트</td><td>11</td><td>3</td><td>2</td></tr>
     <tr><td>2세트</td><td>10</td><td>3</td><td>1</td></tr>
-    <tr><td>3세트</td><td>1</td><td>0</td><td>0</td></tr>
+    <tr><td>3세트</td><td>2</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
@@ -259,7 +259,7 @@ var GUIDES = [
     <tr><td>공개·비공개 엔드포인트에 배포<br><small>パブリック エンドポイントとプライベート エンドポイントへのモデルのデプロイ</small></td><td>인터넷 노출 금지·VPC 안에서만 → <mark>Private Service Connect 프라이빗 엔드포인트</mark>(VPC 내부 IP로만 접근, 트래픽이 인터넷에 안 나감). 퍼블릭 + IAM(인가만)·VPC SC(반출 방지만)는 공개 도달성이 남아 보조 방어. VPC 피어링 방식은 이전 방식. 호출 권한 통제(IAM): 엔드포인트 호출만 허용 → <mark><code>aiplatform.endpoints.predict</code>만 담은 커스텀 역할</mark>(사전 정의 이용자 역할도 배포·삭제 포함). 편집자·관리자 + 운영 규칙·감사 로그, 키 발급만은 오답. 입력·예측(페이로드)을 앱 수정 없이 축적 → <mark>엔드포인트 요청 / 응답 로깅</mark>(샘플링 비율 지정 → BigQuery 테이블). Cloud Monitoring 지표(집계값)·Cloud Audit Logs(누가 언제 호출)는 페이로드 없음, 앱에서 쓰기는 앱 수정</td><td><button class="qref" data-id="29">Q29</button> <button class="qref" data-id="227">2세트 Q27</button> <button class="qref" data-id="228">2세트 Q28</button></td></tr>
     <tr><td>하드웨어 선택(CPU, GPU, TPU, 엣지)<br><small>適切なハードウェア（CPU、GPU、TPU、エッジなど）の選択</small></td><td>네트워크 불안정·오프라인·클라우드 왕복 불가 + 초저지연(예: 50ms) → <mark>엣지 디바이스에 배포해 로컬 추론</mark>(학습은 클라우드, 내보내서 장치에 배포). 클라우드 온라인 엔드포인트·GCS 업로드 + 이벤트 추론은 네트워크 의존이라 오답. 사용률 낮음·큐잉 없음인데 지연 높음 → 딥러닝 추론에 <mark>GPU</mark> 할당(레플리카 증가는 처리량 대책이라 무효). <mark>먼 클라이언트만 느림 = 네트워크 왕복(거리)</mark> → 엔드포인트는 리전 리소스이므로 <mark>가까운 리전에도 배포 + 가까운 쪽 라우팅</mark>(머신 증강 무효, 타임아웃 연장 = 요건 포기, 입찰처럼 입력이 실행 시점에 정해지면 배치 사전 계산 불가)</td><td><button class="qref" data-id="31">Q31</button> ✕ <button class="qref" data-id="34">Q34</button> ✕ <button class="qref" data-id="230">2세트 Q30</button> ✕</td></tr>
     <tr><td>처리량 기반 서빙 백엔드 확장(Agent Platform Inference, 컨테이너 서빙)<br><small>スループットに基づいたサービング バックエンドのスケーリング（Gemini Enterprise Agent Platform Inference、コンテナ化されたサービングなど）</small></td><td>시간대별 변동 트래픽 + 피크 지연 + 유휴 비용 → <mark>최소 레플리카 작게·최대 크게 + 자동 스케일링</mark>(지표: CPU 사용률·GPU 듀티 사이클·요청 수). min = max 고정은 낭비 또는 피크 지연, 야간 삭제·재생성은 재배포 시간·장애 위험. 온라인 엔드포인트는 기본 최소 1노드 상시 과금. 저빈도 소형 모델 다수가 모델마다 최소 1레플리카로 유휴 비용 누적 → <mark>배포 리소스 풀로 같은 VM에 코호스트</mark>(VM 공유, 사전 빌드 컨테이너·같은 이미지 등 제약). 같은 엔드포인트에 여러 모델 = 트래픽 분할용(VM은 모델마다), 머신 고성능화·최대 레플리카↑는 오답. 급증 시 <mark>스케일 아웃 후 처리 가능까지의 지연</mark>(기동·모델 로딩) → <mark>최소 레플리카를 급증 수준으로 미리 ↑</mark>(최대↑는 상한일 뿐, 타임아웃 단축·버전 추가 무관). 요구가 비용이면 최소↓, 기동 지연이면 최소↑. 스케일링 지표는 <mark>실제 병목</mark>: GPU 추론 → <mark>가속기 듀티 사이클</mark>, CPU 추론 → CPU 사용률, 대기열 지배 → 레플리카당 요청 수(디스크·모델 크기·모델 수는 부하 아님). <mark>지연 vs 처리량 구분</mark>: 작은 요청 대량 + 처리량↑ → <mark>요청 묶기(배칭, 가속기 병렬성)</mark> + <mark>레플리카↑(수평 확장)</mark>. 레플리카↑는 지연엔 대개 무효지만 처리량엔 유효. 모델·입력 확대는 처리량↓, 타임아웃 연장은 무관</td><td><button class="qref" data-id="30">Q30</button> <button class="qref" data-id="229">2세트 Q29</button> <button class="qref" data-id="231">2세트 Q31</button> <button class="qref" data-id="233">2세트 Q33</button> △ <button class="qref" data-id="234">2세트 Q34</button> ✕</td></tr>
-    <tr><td>프로덕션 학습·서빙용 모델 튜닝<br><small>本番環境でのトレーニングとサービングのための ML モデルのチューニング</small></td><td>정확도 저하 최소로 추론 지연 단축 → <mark>양자화</mark>(float32 → float16·int8, 계산량·메모리 대역 감소). 같은 계열: 지식 증류, 가지치기. 해상도·레이어 수 증가는 계산량이 늘어 지연 악화</td><td><button class="qref" data-id="34">Q34</button> ✕</td></tr>
+    <tr><td>프로덕션 학습·서빙용 모델 튜닝<br><small>本番環境でのトレーニングとサービングのための ML モデルのチューニング</small></td><td>정확도 저하 최소로 추론 지연 단축 → <mark>양자화</mark>(float32 → float16·int8, 계산량·메모리 대역 감소). 같은 계열: 지식 증류, 가지치기. 해상도·레이어 수 증가는 계산량이 늘어 지연 악화. 같은 입력이 반복 + <mark>결정적 모델</mark> → <mark>입력을 키로 예측 결과 캐시</mark>(히트 시 추론 생략, 모델 갱신 시 무효화). 레플리카↑(반복 그대로·비용↑)·경량화(1건당만 개선)·타임아웃 단축(실패 증가)은 원인 미대응</td><td><button class="qref" data-id="34">Q34</button> ✕ <button class="qref" data-id="327">3세트 Q27</button></td></tr>
   </tbody></table></div>
 </section>
 `
@@ -555,7 +555,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-09",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -579,7 +579,7 @@ var GUIDES = [
     <tr><td class="strong">Document AI Form Parser / specialized processor</td><td><mark>フォーム パーサー</mark> / <mark>特化型プロセッサ</mark></td><td>사전 학습(事前学習済み) 프로세서, 키-값(キーと値のペア) 추출(<button class="qref" data-id="3">Q3</button>). 帳票 = 서식 문서, 信頼度スコア = 신뢰도 점수</td></tr>
     <tr><td class="strong">BigQuery object table</td><td><mark>オブジェクト テーブル</mark></td><td>Cloud Storage의 비정형 파일(PDF·이미지)을 BigQuery에서 참조(<button class="qref" data-id="3">Q3</button> <button class="qref" data-id="308">3세트 Q8</button>). 非構造化 = 비정형, 取り込まずに = 가져오지 않고, 関連付け = 연관 짓기, 追随 = 추종(따라감), 手作業の同期 = 수작업 동기화</td></tr>
     <tr><td class="strong">exploratory data analysis (EDA)</td><td><mark>探索的データ分析（EDA）</mark></td><td>2.1 “ML 用データの探索と前処理”. 모델링 전 데이터 파악(<button class="qref" data-id="309">3세트 Q9</button>): 素性 = 성질·내력, 欠損 = 결측, 外れ値 = 이상치, 分布の偏り = 분포 치우침, 相関 = 상관, 兆候 = 징후, 手戻り = 재작업. 중복 행(<button class="qref" data-id="315">3세트 Q15</button>): 重複 = 중복, <mark>汎化性能</mark> = 일반화 성능, 過大評価 = 과대평가, スキーマ検証 = 스키마 검증, 妥当性 = 타당성, 偏る = 치우치다</td></tr>
-    <tr><td class="strong">context caching</td><td><mark>コンテキスト キャッシュ</mark> / キャッシュ済みトークン</td><td>반복 입력 비용 절감(<button class="qref" data-id="4">Q4</button>). 入力トークン / 出力トークン, 保持時間 = TTL, ストレージ料金</td></tr>
+    <tr><td class="strong">context caching</td><td><mark>コンテキスト キャッシュ</mark> / キャッシュ済みトークン</td><td>반복 입력 비용 절감(<button class="qref" data-id="4">Q4</button>). 入力トークン / 出力トークン, 保持時間 = TTL, ストレージ料金. 예측 결과 캐시(<button class="qref" data-id="327">3세트 Q27</button>): 決定的 = 결정적, キャッシュ ヒット = 캐시 히트, 無効化 = 무효화, 重複 = 중복</td></tr>
     <tr><td class="strong">open weights / self-deploy</td><td><mark>オープンウェイト</mark> / <mark>セルフデプロイ</mark> / ライセンス条項</td><td>가중치를 받아 자체 호스팅(<button class="qref" data-id="5">Q5</button>). 반대는 マネージド API（Model as a Service）</td></tr>
     <tr><td class="strong">image classification / label detection / AutoML Edge</td><td><mark>画像分類</mark> / <mark>ラベル検出</mark> / AutoML Edge</td><td>ラベル検出 = Vision API 범용 라벨(<button class="qref" data-id="6">Q6</button>). <mark>セーフサーチ検出</mark> = SafeSearch detection, 부적절 콘텐츠(成人向け·暴力的表現) 판정(<button class="qref" data-id="303">3세트 Q3</button>). 開発工数 = 개발 공수, 事前学習済み = 사전 학습된. エッジデバイス, エクスポート, 外観不良 = 외관 불량</td></tr>
     <tr><td class="strong">remote model / supervised · unsupervised learning</td><td><mark>リモートモデル</mark> / <mark>教師あり学習</mark> / 教師なし学習</td><td>BigQuery에서 Gemini 호출(AI.GENERATE_TEXT)(<button class="qref" data-id="7">Q7</button>), 기존 推論エンドポイント를 SQL에서 ML.PREDICT로 호출(<button class="qref" data-id="301">3세트 Q1</button>). 正解ラベル = 정답 라벨, 中立 = 중립. クラスタリング·クラスタ数 = 클러스터 수(k), 連続値 = 연속값, ブースト決定木 = 부스트 결정 트리(<button class="qref" data-id="205">2세트 Q5</button>)</td></tr>
