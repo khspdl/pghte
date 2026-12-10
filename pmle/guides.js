@@ -183,8 +183,8 @@ var GUIDES = [
 {
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
-  updated: "2026-12-08",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325],
+  updated: "2026-12-10",
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 416],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -193,13 +193,14 @@ var GUIDES = [
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>2세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>3세트</td><td>10</td><td>2</td><td>4</td></tr>
+    <tr><td>4세트</td><td>1</td><td>1</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
 <section>
   <h2>3.1 費用、複雑さ、レイテンシ、スケーラビリティを考慮し、タスクに応じたモデルの構築 (비용·복잡도·지연·확장성을 고려한 모델 구축)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>모델 유형 선택(ARIMA, DNN, LLM)<br><small>モデルタイプの選択（ARIMA、DNN、LLM など）</small></td><td>라벨 데이터가 적고(클래스당 수백 장) 처음부터 학습하면 과적합 → <mark>전이 학습</mark>(사전 학습 모델의 하위 층 재사용 + 상위 층만 재학습) + 데이터 증강. 모델 확대·학습률 증가·검증 데이터 축소는 오답. 데이터 적음 + 촬영 각도·조명 변화에 약함 + 추가 수집 불가 → <mark>데이터 증강</mark>(회전·반전·밝기·대비, 학습 데이터에만). 단순 복제는 과적합↑, 테스트 데이터 혼입은 누수, 해상도↓는 무관. 고정밀 대형 모델(Model Garden)을 리소스 제한 환경용으로 정확도 유지하며 작게 → <mark>지식 증류</mark>(교사 출력 확률 분포로 학생 학습, 양자화·가지치기와 조합). 처음부터 작은 모델·층 무작위 삭제·요청 솎아 내기는 오답. 고정 클래스 + 라벨 충분 + 대량·저지연·저비용 → LLM이 아니라 <mark>경량 전용 분류 모델</mark>(LLM 프롬프트는 라벨 없을 때 Q7, 미세 조정해도 추론 비용 큼)</td><td><button class="qref" data-id="219">2세트 Q19</button> <button class="qref" data-id="222">2세트 Q22</button> △ <button class="qref" data-id="319">3세트 Q19</button> <button class="qref" data-id="321">3세트 Q21</button></td></tr>
+    <tr><td>모델 유형 선택(ARIMA, DNN, LLM)<br><small>モデルタイプの選択（ARIMA、DNN、LLM など）</small></td><td>라벨 데이터가 적고(클래스당 수백 장) 처음부터 학습하면 과적합 → <mark>전이 학습</mark>(사전 학습 모델의 하위 층 재사용 + 상위 층만 재학습) + 데이터 증강. 모델 확대·학습률 증가·검증 데이터 축소는 오답. 데이터 적음 + 촬영 각도·조명 변화에 약함 + 추가 수집 불가 → <mark>데이터 증강</mark>(회전·반전·밝기·대비, 학습 데이터에만). 단순 복제는 과적합↑, 테스트 데이터 혼입은 누수, 해상도↓는 무관. 고정밀 대형 모델(Model Garden)을 리소스 제한 환경용으로 정확도 유지하며 작게 → <mark>지식 증류</mark>(교사 출력 확률 분포로 학생 학습, 양자화·가지치기와 조합). 처음부터 작은 모델·층 무작위 삭제·요청 솎아 내기는 오답. 고정 클래스 + 라벨 충분 + 대량·저지연·저비용 → LLM이 아니라 <mark>경량 전용 분류 모델</mark>(LLM 프롬프트는 라벨 없을 때 Q7, 미세 조정해도 추론 비용 큼). 트리 앙상블: <mark>배깅</mark>(랜덤 포레스트) = 복원 추출 표본으로 <b>독립·병렬</b> 학습 → 평균·다수결 → 분산↓(과적합 억제), <mark>부스팅</mark>(경사 부스팅·XGBoost) = 앞 트리 오류를 다음 트리가 <b>순차</b> 보정 → 편향↓(정확도↑). 트리 깊이는 하이퍼파라미터일 뿐 정의 아님, 둘 다 지도 학습·분류/회귀 모두 가능</td><td><button class="qref" data-id="219">2세트 Q19</button> <button class="qref" data-id="222">2세트 Q22</button> △ <button class="qref" data-id="319">3세트 Q19</button> <button class="qref" data-id="321">3세트 Q21</button> <button class="qref" data-id="416">4세트 Q16</button> ✕</td></tr>
     <tr><td>제품 선택(AutoML, BigQuery ML, Agent Platform Pipelines)<br><small>プロダクトの選択（Agent Platform AutoML、BigQuery ML、Agent Platform Pipelines など）</small></td><td>수천만 임베딩에서 요청마다 상위 k를 수십 ms(추천 후보 생성·RAG 검색) → <mark>Vector Search 인덱스 + 근사 최근접 이웃(ANN)</mark>(ScaNN 기반 관리형, BigQuery 임베딩 → GCS → 인덱스 → 인덱스 엔드포인트). BigQuery 안의 분석·배치 검색은 VECTOR_SEARCH. 전수 내적·RDB ORDER BY는 지연 초과, 매일 밤 캐시는 실행 시 맥락 반영 불가</td><td><button class="qref" data-id="325">3세트 Q25</button> △</td></tr>
     <tr><td>배포 전략 선택<br><small>デプロイ戦略の選択</small></td><td>정시 1회·실시간 불필요 → <mark>배치 추론</mark>(예약 실행, 결과는 테이블). 데이터가 BigQuery면 <mark>BigQuery ML + ML.PREDICT 예약 쿼리</mark>. 즉시 응답 → 온라인 엔드포인트. 엣지는 현장 오프라인·초저지연일 때만(매장 수가 많다는 이유로 엣지 X)</td><td><button class="qref" data-id="24">Q24</button> ✕</td></tr>
     <tr><td>해석 가능성 요건이 있는 모델 기법<br><small>解釈可能性要件のあるモデル手法</small></td><td>표 데이터 + 개별 예측 설명 필수(규제) → <mark>트리 계열(GBDT) + 특징량 기여도</mark>(로컬 설명). Agent Platform은 Explainable AI, BigQuery ML은 ML.EXPLAIN_PREDICT. “정확도 최대화”만인 DNN·앙상블은 함정, 클러스터링은 스코어링 아님. 특징 수천 개(학습 시간·과적합) + 해석 가능성 유지하며 줄이기 → <mark>특징 선택</mark>(중요도·상관·L1 정규화, 원래 열 유지). 주성분 분석(PCA)은 합성 변수라 해석 어려움, 무작위 선택·층 추가는 오답</td><td><button class="qref" data-id="16">Q16</button> <button class="qref" data-id="316">3세트 Q16</button></td></tr>
@@ -339,7 +340,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-10",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410, 412, 414],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410, 412, 414, 416],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -458,6 +459,7 @@ var GUIDES = [
     <tr><td>드롭아웃</td><td>학습 중 무작위로 노드를 꺼서 특정 노드 의존 방지(DNN)</td></tr>
     <tr><td>조기 종료</td><td>검증 손실이 더 안 줄면 학습 중단</td></tr>
   </tbody></table></div>
+  <p><b>트리 앙상블과 편향·분산</b>(<button class="qref" data-id="416">4세트 Q16</button> ✕): <mark>배깅</mark>(랜덤 포레스트) = 복원 추출 표본마다 트리를 <b>독립·병렬</b>로 학습해 평균·다수결 → <b>분산↓</b>(과적합 억제). <mark>부스팅</mark>(경사 부스팅·XGBoost·BigQuery ML <code>BOOSTED_TREE_*</code>) = 앞 트리가 틀린 부분을 다음 트리가 <b>순차</b>로 보정해 예측을 더해 감 → <b>편향↓</b>(정확도↑, 트리를 너무 늘리면 과적합 → 학습률·조기 종료). 비유: 배깅 = 여러 의사의 다수결, 부스팅 = 오답 노트 공부. 트리 깊이(랜덤 포레스트는 깊게, 부스팅은 얕게가 관례)는 하이퍼파라미터일 뿐 둘을 나누는 정의가 아님.</p>
 </section>
 
 <section>
@@ -535,6 +537,7 @@ var GUIDES = [
     <tr><td>정확도(accuracy)</td><td>正解率(문제집 표기, <button class="qref" data-id="211">2세트 Q11</button>. 문서에 따라 精度)</td></tr>
     <tr><td>PR-AUC / ROC-AUC</td><td>PR 曲線下の面積 / ROC 曲線下の面積</td></tr>
     <tr><td>혼동 행렬</td><td>混同行列</td></tr>
+    <tr><td>배깅 / 부스팅 / 복원 추출 / 다수결 / 순차</td><td>バギング / ブースティング / 復元抽出 / 多数決 / 逐次(<button class="qref" data-id="416">4세트 Q16</button>, 分散 = 분산, バイアス = 편향, 過学習 = 과적합)</td></tr>
     <tr><td>오프라인 지표 / 비즈니스 지표 / 괴리 / 대표성</td><td>オフライン指標 / ビジネス指標 / <mark>乖離</mark> / 代表性(<button class="qref" data-id="334">3세트 Q34</button>, 偏り = 편향, クリック率 = 클릭률)</td></tr>
     <tr><td>위양성 / 위음성</td><td>偽陽性 / 偽陰性(문제집은 誤検知 / 見逃し, <button class="qref" data-id="48">Q48</button>, 取りこぼし = 놓침)</td></tr>
     <tr><td>참양성률 / 위양성률</td><td>真陽性率(= 再現率) / 偽陽性率(<button class="qref" data-id="201">2세트 Q1</button>)</td></tr>
@@ -566,7 +569,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-10",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -585,7 +588,7 @@ var GUIDES = [
     <tr><td class="strong">grounding / Grounding with Google Search</td><td><mark>グラウンディング</mark> / <mark>Google 検索によるグラウンディング</mark></td><td>검색 결과·자체 데이터를 근거로 답변 생성(<button class="qref" data-id="302">3세트 Q2</button>). 문제집: 最新性 = 최신성, 市場動向 = 시장 동향, ドキュメント基盤 = 문서 기반, 根拠へのリンク = 출처 링크, 再現性 = 재현성</td></tr>
     <tr><td class="strong">feature engineering / feature selection</td><td><mark>特徴量エンジニアリング</mark> / <mark>特徴量選択</mark></td><td>BigQuery ML로 수행(1.1). Feature Store 쪽은 “特徴量の作成と統合”(2.1), “特徴の管理とサービング”(4.2). 해석 가능성 유지하며 줄이기(<button class="qref" data-id="316">3세트 Q16</button>): <mark>次元削減</mark> = 차원 축소, <mark>主成分分析</mark> = 주성분 분석(PCA), 合成変数 = 합성 변수, 累積寄与率 = 누적 기여율, 線形結合 = 선형 결합, 解釈可能性 = 해석 가능성. BigQuery ML 비지도 기법(<button class="qref" data-id="407">4세트 Q7</button>): <mark>教師なし学習</mark> = 비지도 학습, <mark>行列分解</mark> = 행렬 분해(MATRIX_FACTORIZATION), 推薦システム = 추천 시스템, 休日効果 = 휴일 효과, 分散 = 분산, 連続値 = 연속값</td></tr>
     <tr><td class="strong">classification / regression / forecasting / clustering</td><td><mark>分類</mark> / <mark>回帰</mark> / <mark>予測</mark> / <mark>クラスタリング</mark></td><td>주의: 가이드는 시계열 예측(forecasting)과 예측 생성(prediction) 모두 “予測”로 씀 → 문맥으로 구분</td></tr>
-    <tr><td class="strong">gradient boosted trees (BOOSTED_TREE_CLASSIFIER)</td><td><mark>勾配ブースティング決定木</mark>(문제집 표기)</td><td>BigQuery ML 모델 이름은 영어 그대로(<button class="qref" data-id="401">4세트 Q1</button>). 非線形な相互作用 = 비선형 상호작용, 二値分類 = 이진 분류, 教師なし = 비지도, 線形回帰 = 선형 회귀, 精度を重視 = 정확도 중시</td></tr>
+    <tr><td class="strong">gradient boosted trees (BOOSTED_TREE_CLASSIFIER)</td><td><mark>勾配ブースティング決定木</mark>(문제집 표기)</td><td>BigQuery ML 모델 이름은 영어 그대로(<button class="qref" data-id="401">4세트 Q1</button>). 非線形な相互作用 = 비선형 상호작용, 二値分類 = 이진 분류, 教師なし = 비지도, 線形回帰 = 선형 회귀, 精度を重視 = 정확도 중시. 배깅과의 차이(<button class="qref" data-id="416">4세트 Q16</button>): <mark>バギング</mark> = 배깅(ランダム フォレスト), <mark>ブースティング</mark> = 부스팅, 復元抽出 = 복원 추출, 多数決 = 다수결, 逐次 = 순차, 並列 = 병렬, 補正 = 보정</td></tr>
     <tr><td class="strong">structured output (response schema)</td><td>構造化された出力(문제집 표기) / 構造化出力(공식 표기 확인 필요)</td><td>Gemini 응답 형식을 JSON スキーマ로 강제(<button class="qref" data-id="402">4세트 Q2</button>). パース = 파싱, 下流のシステム = 하류 시스템, 対症療法 = 대증 요법, 決定的 = 결정적, 形式の揺れ = 형식 흔들림</td></tr>
     <tr><td class="strong">storage class / Object Lifecycle Management</td><td><mark>ストレージ クラス</mark> / <mark>ライフサイクル ルール</mark>(문제집 표기)</td><td>클래스 이름(Standard·Nearline·Coldline·Archive)은 영어 그대로(<button class="qref" data-id="411">4세트 Q11</button>). 低頻度アクセス = 저빈도 접근, 取り出しの費用 = 검색(꺼내기) 비용, 最小保存期間 = 최소 보존 기간, 早期削除 = 조기 삭제, 監査目的 = 감사 목적, 一括で移行 = 일괄 이전</td></tr>
     <tr><td class="strong">labeling guidelines / inter-annotator agreement</td><td><mark>ラベル付け</mark> / 判定基準の明文化 / 作業者間の一致度(문제집 표기)</td><td>라벨 품질 개선(<button class="qref" data-id="408">4세트 Q8</button>). 食い違う = 엇갈리다, ばらつき = 편차, 偏り = 편향, 境界付近 = 경계 부근, 性能上限 = 성능 상한, 作業者 = 작업자</td></tr>
