@@ -137,8 +137,8 @@ var GUIDES = [
 {
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
-  updated: "2026-12-08",
-  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311, 312, 313, 314, 315],
+  updated: "2026-12-10",
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311, 312, 313, 314, 315, 408],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -147,13 +147,14 @@ var GUIDES = [
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
     <tr><td>2세트</td><td>8</td><td>0</td><td>2</td></tr>
     <tr><td>3세트</td><td>8</td><td>0</td><td>1</td></tr>
+    <tr><td>4세트</td><td>1</td><td>0</td><td>0</td></tr>
   </tbody></table></div>
 </section>
 
 <section>
   <h2>2.1 ML 用データの探索と前処理 (ML용 데이터 탐색·전처리)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>데이터 유형(표 형식·텍스트·이미지)별 정리·탐색<br><small>効率的なテスト、トレーニング、サービングのための、さまざまなデータタイプ（表形式、テキスト、画像など）の整理と探索</small></td><td>GCS의 대량 이미지·PDF(비정형)를 BigQuery로 가져오지 않고 메타데이터와 SQL 결합 → <mark>BigQuery 오브젝트 테이블</mark>(파일 1개 = 1행, uri·size·updated, 연결 서비스 계정으로 접근, 생성 AI 함수 입력 가능). 구조화 파일(CSV·Parquet)은 외부 테이블·BigLake. base64 저장·수동 CSV 목록·Cloud SQL BLOB은 오답. 모델링 전 <mark>EDA(탐색적 데이터 분석)</mark>의 목적 = 결측·이상치·분포 치우침·특징 간 상관·누수 징후 파악 → 전처리·모델 선택·평가 방침(하이퍼파라미터·배포 인프라·지연 목표는 다른 단계). 학습 테이블의 <b>중복 행</b> → 무작위 분할 시 학습·평가 양쪽에 들어가 <mark>평가 과대</mark>(+ 중복 패턴으로 학습 치우침) → 데이터 검증에서 검출해 <b>분할 전에</b> 제거. 오류 정지·자동 제거·추론 지연은 일어나지 않음</td><td><button class="qref" data-id="308">3세트 Q8</button> <button class="qref" data-id="309">3세트 Q9</button> <button class="qref" data-id="315">3세트 Q15</button> △</td></tr>
+    <tr><td>데이터 유형(표 형식·텍스트·이미지)별 정리·탐색<br><small>効率的なテスト、トレーニング、サービングのための、さまざまなデータタイプ（表形式、テキスト、画像など）の整理と探索</small></td><td>GCS의 대량 이미지·PDF(비정형)를 BigQuery로 가져오지 않고 메타데이터와 SQL 결합 → <mark>BigQuery 오브젝트 테이블</mark>(파일 1개 = 1행, uri·size·updated, 연결 서비스 계정으로 접근, 생성 AI 함수 입력 가능). 구조화 파일(CSV·Parquet)은 외부 테이블·BigLake. base64 저장·수동 CSV 목록·Cloud SQL BLOB은 오답. 모델링 전 <mark>EDA(탐색적 데이터 분석)</mark>의 목적 = 결측·이상치·분포 치우침·특징 간 상관·누수 징후 파악 → 전처리·모델 선택·평가 방침(하이퍼파라미터·배포 인프라·지연 목표는 다른 단계). 학습 테이블의 <b>중복 행</b> → 무작위 분할 시 학습·평가 양쪽에 들어가 <mark>평가 과대</mark>(+ 중복 패턴으로 학습 치우침) → 데이터 검증에서 검출해 <b>분할 전에</b> 제거. 오류 정지·자동 제거·추론 지연은 일어나지 않음. <b>라벨 품질</b>: 같은 이미지에 작업자마다 다른 라벨 → 원인은 기준 모호 → <mark>판정 기준을 예시와 함께 명문화 + 작업자 간 일치도 측정</mark>하며 개선(라벨 품질 = 모델 성능 상한). 작업자 1명으로 통일(편향)·엇갈린 사례 제외(경계 사례 손실)·모델 대형화(노이즈 과적합)는 오답</td><td><button class="qref" data-id="308">3세트 Q8</button> <button class="qref" data-id="309">3세트 Q9</button> <button class="qref" data-id="315">3세트 Q15</button> △ <button class="qref" data-id="408">4세트 Q8</button></td></tr>
     <tr><td>규모·복잡도에 맞는 전처리 도구 선택(BigQuery SQL, Dataflow, Apache Spark, 인메모리 Python)<br><small>規模と複雑さに応じた、適切なデータ前処理ツールの選択（BigQuery [SQL]、Dataflow、Apache Spark、インメモリ Python フレームワークなど）</small></td><td>배치·스트리밍 같은 로직 + 운영 최소 → <mark>Dataflow(Apache Beam)</mark>. 작은 데이터 = pandas, BigQuery 정형 배치 = SQL, 기존 Spark 코드 = Managed Service for Apache Spark(클러스터면 사이징·튜닝 운영이 남음). 수백만 이미지 리사이즈·정규화 → TFRecord, 실행 시간 짧게 → <mark>Dataflow 병렬 처리</mark>(파일마다 독립 변환, 자동 스케일링, WriteToTFRecord). BigQuery·Cloud SQL은 이미지 처리 기반 아님, 노트북 단일 루프는 규모 부족</td><td><button class="qref" data-id="8">Q8</button> △ <button class="qref" data-id="214">2세트 Q14</button></td></tr>
     <tr><td>Agent Platform Feature Store에서 특징 생성·통합<br><small>Gemini Enterprise Agent Platform Feature Store での特徴量の作成と統合</small></td><td><mark>Feature Store</mark>: 특징량 정의 일원 관리 + 학습(BigQuery 오프라인 원천)과 온라인 서빙을 같은 정의로 → 팀 간 불일치·학습-서빙 스큐 해소. BigQuery 직접 조회는 밀리초 응답 아님, Memorystore는 메타데이터·버전 관리 없음. 계속 갱신되는 특징으로 <b>학습 데이터</b> 생성 → 라벨 타임스탬프 시점의 값만 결합 = <mark>포인트 인 타임 조회</mark>(오프라인 서빙, BigQuery). 최신값 일률 결합·전체 기간 평균은 미래 정보 누수. 특징을 <b>의미·계산 원천·갱신 빈도와 함께</b> 다른 팀이 검색·재사용 → <mark>특징 레지스트리</mark>(BigQuery 특징 데이터 위의 메타데이터 층: 특징 그룹·특징, 학습 조회·온라인 서빙의 기점). Wiki SQL·CSV 사본·노트북 배포는 신선도·일관성 없음</td><td><button class="qref" data-id="9">Q9</button> <button class="qref" data-id="208">2세트 Q8</button> <button class="qref" data-id="313">3세트 Q13</button></td></tr>
     <tr><td>데이터 프라이버시·기밀 정보(PII) 취급<br><small>データ プライバシーの確保と機密情報（個人を特定できる情報 [PII] など）の取り扱い</small></td><td>Sensitive Data Protection 비식별화. 숨기되 <b>같은 사람끼리 결합</b> 필요 → <mark>결정적 토큰화(가명화)</mark>·암호 해시(재식별도 필요하면 결정적 암호화·FPE + Cloud KMS). 마스킹·열 삭제는 결합 키까지 없앰. BigQuery에서 기밀 열 빼고 참조 + 복제 금지 → <mark>승인된 뷰</mark>(필요한 열만, 뷰에만 권한). 열별 권한은 정책 태그, 행은 행 액세스 정책, 값 가림은 동적 데이터 마스킹. 복사본·공지만·수동 추출은 오답. 고객 데이터를 특정 지역 밖으로 금지(학습·추론 포함) → <mark>저장·처리 리전을 허용 지역으로 한정</mark> + <mark>조직 정책 <code>gcp.resourceLocations</code></mark>(허용 밖 리소스 생성 거부, 설정 실수 예방). 암호화·익명화·글로벌 멀티 리전은 위치 요건 대체 불가. <b>어느 열에 PII가 있는지 모름</b>(열 이름으로 판단 불가, 대량) → <mark>Sensitive Data Protection 검사</mark>(infoType 검출기로 값 스캔, 종류·위치 보고, 조직 전체는 데이터 프로파일) → 그 뒤 비식별화·정책 태그. 열 이름 정규식·10행 육안·전체 접근 제한만은 오답</td><td><button class="qref" data-id="10">Q10</button> ✕ <button class="qref" data-id="212">2세트 Q12</button> <button class="qref" data-id="311">3세트 Q11</button> <button class="qref" data-id="312">3세트 Q12</button></td></tr>
@@ -338,7 +339,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-10",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -466,6 +467,7 @@ var GUIDES = [
     <tr><td>손실이 <b>거의 안 줄어듦</b></td><td>학습률이 너무 작음, 기울기 소실(깊은 망·sigmoid)</td><td>학습률 올리기, ReLU 계열 활성화, 배치 정규화, 잔차 연결</td></tr>
     <tr><td><b>메모리 부족(OOM)</b></td><td>배치가 큼, 데이터를 한 번에 메모리로 읽음</td><td>배치 축소, <code>tf.data</code> 스트리밍(<button class="qref" data-id="17">Q17</button>), <mark>혼합 정밀도</mark>(<button class="qref" data-id="318">3세트 Q18</button> ✕), 더 큰 메모리 가속기, 모델 병렬(<button class="qref" data-id="18">Q18</button>)</td></tr>
     <tr><td>GPU 사용률이 낮음</td><td>입력 파이프라인 병목(I/O)</td><td><code>tf.data</code>의 prefetch·병렬 읽기(샤드 interleave), TFRecord, 데이터를 가까운 리전에. GPU 교체는 무효(<button class="qref" data-id="223">2세트 Q23</button>)</td></tr>
+    <tr><td>정확도가 안 오름 + 같은 데이터에 <b>라벨이 사람마다 다름</b></td><td>라벨링 기준이 모호(라벨 노이즈)</td><td><mark>판정 기준을 예시와 함께 명문화 + 작업자 간 일치도 측정</mark>. 라벨 품질이 성능 상한이라 층 추가는 노이즈 과적합, 엇갈린 사례 제외는 경계 사례 손실(<button class="qref" data-id="408">4세트 Q8</button>)</td></tr>
   </tbody></table></div>
   <p>배치 크기: 크면 빠르고 안정적이지만 메모리↑·일반화가 약간 나빠질 수 있음(배치를 키우면 학습률도 함께 키우는 것이 일반적).</p>
 </section>
@@ -562,7 +564,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-10",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403, 404, 405, 406, 407],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403, 404, 405, 406, 407, 408],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -583,6 +585,7 @@ var GUIDES = [
     <tr><td class="strong">classification / regression / forecasting / clustering</td><td><mark>分類</mark> / <mark>回帰</mark> / <mark>予測</mark> / <mark>クラスタリング</mark></td><td>주의: 가이드는 시계열 예측(forecasting)과 예측 생성(prediction) 모두 “予測”로 씀 → 문맥으로 구분</td></tr>
     <tr><td class="strong">gradient boosted trees (BOOSTED_TREE_CLASSIFIER)</td><td><mark>勾配ブースティング決定木</mark>(문제집 표기)</td><td>BigQuery ML 모델 이름은 영어 그대로(<button class="qref" data-id="401">4세트 Q1</button>). 非線形な相互作用 = 비선형 상호작용, 二値分類 = 이진 분류, 教師なし = 비지도, 線形回帰 = 선형 회귀, 精度を重視 = 정확도 중시</td></tr>
     <tr><td class="strong">structured output (response schema)</td><td>構造化された出力(문제집 표기) / 構造化出力(공식 표기 확인 필요)</td><td>Gemini 응답 형식을 JSON スキーマ로 강제(<button class="qref" data-id="402">4세트 Q2</button>). パース = 파싱, 下流のシステム = 하류 시스템, 対症療法 = 대증 요법, 決定的 = 결정적, 形式の揺れ = 형식 흔들림</td></tr>
+    <tr><td class="strong">labeling guidelines / inter-annotator agreement</td><td><mark>ラベル付け</mark> / 判定基準の明文化 / 作業者間の一致度(문제집 표기)</td><td>라벨 품질 개선(<button class="qref" data-id="408">4세트 Q8</button>). 食い違う = 엇갈리다, ばらつき = 편차, 偏り = 편향, 境界付近 = 경계 부근, 性能上限 = 성능 상한, 作業者 = 작업자</td></tr>
     <tr><td class="strong">system instructions</td><td><mark>システム指示</mark>(문제집 표기)</td><td>Gemini 동작 방침을 사용자 입력과 별도로 설정(<button class="qref" data-id="406">4세트 Q6</button>). 振る舞い = 동작, 丁寧語 = 정중체, 免責事項 = 면책 사항, 注釈 = 주석, 上書き = 덮어쓰기, 後段の処理 = 후단 처리, 連結 = 연결</td></tr>
     <tr><td class="strong">optimization objective (AutoML)</td><td><mark>最適化の目標</mark>(문제집 표기)</td><td>AutoML 표 형식 학습 설정(<button class="qref" data-id="403">4세트 Q3</button>). PR 曲線下の面積 = PR-AUC, ROC 曲線下の面積 = ROC-AUC(既定 = 기본값), 陰性が支配的 = 음성이 지배적, 少数派クラス = 소수 클래스, 見逃し = 놓침, 予算ノード時間 = 예산 노드 시간, 二項分類 = 이항(이진) 분류</td></tr>
     <tr><td class="strong">time series forecasting (ARIMA_PLUS)</td><td><mark>時系列予測</mark> / <mark>祝日効果</mark> / <mark>季節性</mark></td><td>BigQuery ML ARIMA_PLUS·ML.FORECAST·holiday_region은 영어 그대로(<button class="qref" data-id="1">Q1</button>). 外れ値 = 이상값, 自己相関 = 자기 상관</td></tr>
