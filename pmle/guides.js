@@ -184,7 +184,7 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-10",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 416, 417, 418],
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 416, 417, 418, 419],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -193,7 +193,7 @@ var GUIDES = [
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>2세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>3세트</td><td>10</td><td>2</td><td>4</td></tr>
-    <tr><td>4세트</td><td>3</td><td>1</td><td>2</td></tr>
+    <tr><td>4세트</td><td>4</td><td>2</td><td>2</td></tr>
   </tbody></table></div>
 </section>
 
@@ -214,7 +214,7 @@ var GUIDES = [
     <tr><td>여러 소스의 정형·비정형 데이터를 학습 파이프라인에 수집<br><small>さまざまなソースからの構造化データと非構造化データのトレーニング パイプラインへの取り込み</small></td><td>Cloud SQL·CSV·외부 API를 BigQuery로 모아 결합(Cloud SQL은 연합 쿼리·Datastream, CSV는 로드·외부 테이블). 일일 갱신은 예약 쿼리·Dataform·Airflow로 자동화</td><td><button class="qref" data-id="23">Q23</button></td></tr>
     <tr><td>여러 SDK로 학습(커스텀 트레이닝, GKE의 Kubeflow, AutoML, 표 형식 워크플로)<br><small>さまざまなソフトウェア開発キット（SDK）を使用したモデルのトレーニング（Agent Platform カスタム トレーニング、GKE 上の Kubeflow、Agent Platform AutoML、表形式ワークフローなど）と、Google Cloud でのトレーニングの整理</small></td><td>기존 Kubeflow·GKE 자산 유지 + GPU를 다른 워크로드와 공유 → <mark>GKE의 Kubeflow</mark>. 클러스터 관리 없이 학습만·운영 부담 최소 → Agent Platform 커스텀 트레이닝·Pipelines(KFP 그대로). Cloud Run·단일 VM·SQL 전면 이전은 오답. 기존 코드가 <b>Ray</b> + 관리형 → <mark>Ray on Agent Platform</mark>(Beam·Spark로 재작성 X). 기존 scikit-learn 등 표준 프레임워크 Python 패키지 + 변경 최소 + 관리형 → <mark>커스텀 트레이닝 + 사전 빌드 학습 컨테이너</mark>(비표준이면 커스텀 컨테이너). SQL 재작성·Cloud Run 서비스·VM 직접은 오답</td><td><button class="qref" data-id="22">Q22</button> <button class="qref" data-id="25">Q25</button> <button class="qref" data-id="224">2세트 Q24</button></td></tr>
     <tr><td>학습 실패 문제 해결<br><small>ML モデルのトレーニング失敗のトラブルシューティング</small></td><td>첫 단계 OOM → <mark>배치 크기 축소 + 스트리밍 입력(tf.data)</mark>, 그다음 머신 메모리 증설. 학습률·에포크는 메모리와 무관(NaN 손실이면 학습률). 입력 병목이면 prefetch·병렬 읽기. 학습 손실↓·검증 손실↑ → <mark>과적합</mark>: 정규화(L1·L2)·드롭아웃·조기 종료·데이터 증강(모델 키우기·학습률 증가·검증 데이터 혼입은 오답). 둘 다 높으면 과소적합, 진동·NaN이면 학습률. GPU 사용률 낮음 + 읽기 대기(입력 병목) → <mark>샤드 병렬 읽기 + prefetch</mark>(tf.data interleave·병렬 map·AUTOTUNE). GPU 교체·배치 1·에포크 증가는 오답. 학습 <b>초기에만</b> 손실 발산 + 후반 안정 + 빠른 수렴 → <mark>학습률 워밍업 + 감쇠 스케줄</mark>(작게 시작해 올리고 점점 낮춤). 최대 학습률 고정·배치 1·에포크 증가는 오답. 회귀에서 MSE 손실 때문에 예측이 <b>이상치에 끌려감</b>(제곱으로 큰 오차가 손실 지배) → <mark>MAE·Huber 손실</mark>로 변경(또는 목적 변수 로그 변환). 학습률↓·에포크↑는 손실 모양 그대로, 모델 확대는 이상치 과적합. 손실이 갑자기 <b>NaN</b> + 기울기가 극단적으로 큼(<b>기울기 폭주</b>, RNN·깊은 망) → <mark>기울기 클리핑</mark>(노름이 임곗값 초과 시 축소) + 학습률↓. 층 추가(증폭 악화)·배치 확대(간접)·평가 지표 변경(학습 무관)은 오답</td><td><button class="qref" data-id="17">Q17</button> △ <button class="qref" data-id="216">2세트 Q16</button> △ <button class="qref" data-id="223">2세트 Q23</button> △ <button class="qref" data-id="317">3세트 Q17</button> △ <button class="qref" data-id="417">4세트 Q17</button> △ <button class="qref" data-id="418">4세트 Q18</button> △</td></tr>
-    <tr><td>하이퍼파라미터 튜닝<br><small>ハイパーパラメータ チューニング</small></td><td>시도 1회 비용 큼 + 파라미터 많음 → <mark>베이즈 최적화</mark>(Agent Platform 하이퍼파라미터 튜닝 기본, Vizier). 그리드는 조합 폭발, 랜덤은 과거 결과 미활용. 병렬 시도↑ → 시간↓ 효율↓(<b>이유</b>: 동시에 시작한 시도는 서로의 결과를 못 봐 랜덤 탐색에 가까워짐. 개별 학습 정확도·탐색 공간·에포크는 그대로). 조기 중단으로 비용 절감</td><td><button class="qref" data-id="20">Q20</button> △ <button class="qref" data-id="220">2세트 Q20</button> ✕</td></tr>
+    <tr><td>하이퍼파라미터 튜닝<br><small>ハイパーパラメータ チューニング</small></td><td>시도 1회 비용 큼 + 파라미터 많음 → <mark>베이즈 최적화</mark>(Agent Platform 하이퍼파라미터 튜닝 기본, Vizier). 그리드는 조합 폭발, 랜덤은 과거 결과 미활용. 병렬 시도↑ → 시간↓ 효율↓(<b>이유</b>: 동시에 시작한 시도는 서로의 결과를 못 봐 랜덤 탐색에 가까워짐. 개별 학습 정확도·탐색 공간·에포크는 그대로). 조기 중단으로 비용 절감. <b>탐색 공간 스케일</b>: 학습률처럼 여러 자릿수(0.00001~0.1) → <mark>로그 스케일</mark>(UNIT_LOG_SCALE, 자릿수마다 균등). 선형 균등이면 후보 90%가 0.01~0.1에 몰림. 한 자릿수 안(드롭아웃·층 수)은 선형, 1 근처를 촘촘히(모멘텀)는 역로그. 범위 미리 좁히기·정수 지정은 오답</td><td><button class="qref" data-id="20">Q20</button> △ <button class="qref" data-id="220">2세트 Q20</button> ✕ <button class="qref" data-id="419">4세트 Q19</button> ✕</td></tr>
     <tr><td>기반 모델 미세 조정과 튜닝을 검토할 시점<br><small>Agent Platform や Model Garden の基盤モデルのファインチューニングと、チューニングを検討すべきタイミング</small></td><td>순서: 프롬프트(few-shot) → 지식 부족이면 RAG → <b>형식·스타일·행동</b>이 안정 안 됨 + 좋은 입출력 쌍 수백~수천이면 <mark>지도 미세 조정(SFT)</mark>. RAG로 예시를 넣는 건 few-shot과 같은 방식. temperature↑는 역효과, 처음부터 사전 학습은 비현실적. RAG에서 관련 문서를 못 가져옴(검색 재현율↓) → <mark>검색 단계</mark> 개선: 도메인에 맞는 임베딩 모델 재선정·<mark>청크 설계</mark>(크기·겹침)·하이브리드 검색·재순위. 모델 크기·temperature·프롬프트 서식은 생성 단계라 무효. 관리형은 Agent Search(옛 Vertex AI Search). LLM 도메인 적응 + 전체 파라미터 미세 조정은 계산 자원·비용상 어려움 → <mark>PEFT(LoRA)</mark>(원래 가중치 동결 + 작은 어댑터만 학습, 메모리·시간·저장↓, Model Garden에서 튜닝 → 평가 → 엔드포인트). 처음부터 사전 학습·추론 배치↑·어휘 축소는 오답. 여러 단계 추론에서 중간을 건너뛰어 오답 + 모델 변경·튜닝 없이 먼저 → <mark>Chain-of-Thought 프롬프트</mark>(단계적 사고 예시·“단계적으로 생각하라” 지시, Agent Studio에서 저장·비교). maxOutputTokens↓·temperature↑·프롬프트 축소는 오답</td><td><button class="qref" data-id="21">Q21</button> ✕ <button class="qref" data-id="221">2세트 Q21</button> ✕ <button class="qref" data-id="322">3세트 Q22</button> △ <button class="qref" data-id="323">3세트 Q23</button></td></tr>
   </tbody></table></div>
 </section>
@@ -340,7 +340,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-10",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410, 412, 414, 416, 417, 418],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410, 412, 414, 416, 417, 418, 419],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -478,7 +478,7 @@ var GUIDES = [
 <section>
   <h2>8. 튜닝·분산 학습·경량화</h2>
   <div class="tbl"><table><thead><tr><th>주제</th><th>선택지</th><th>판단</th></tr></thead><tbody>
-    <tr><td>하이퍼파라미터 탐색</td><td>그리드 / 랜덤 / <mark>베이즈 최적화</mark></td><td>1회 학습이 비싸고 시도를 줄여야 함 → 베이즈(<button class="qref" data-id="20">Q20</button>). 파라미터가 많으면 그리드는 폭발, 랜덤이 그리드보다 효율적. 같은 시도 수에서 병렬도↑ → 베이즈의 탐색 질↓(<button class="qref" data-id="220">2세트 Q20</button> ✕)</td></tr>
+    <tr><td>하이퍼파라미터 탐색</td><td>그리드 / 랜덤 / <mark>베이즈 최적화</mark></td><td>1회 학습이 비싸고 시도를 줄여야 함 → 베이즈(<button class="qref" data-id="20">Q20</button>). 파라미터가 많으면 그리드는 폭발, 랜덤이 그리드보다 효율적. 같은 시도 수에서 병렬도↑ → 베이즈의 탐색 질↓(<button class="qref" data-id="220">2세트 Q20</button> ✕). 탐색 공간: 학습률·정규화 강도처럼 <b>여러 자릿수</b>에 걸치면 <mark>로그 스케일</mark>(선형이면 후보가 큰 값 쪽에 몰려 0.0001 근처를 거의 안 봄, <button class="qref" data-id="419">4세트 Q19</button> ✕)</td></tr>
     <tr><td>분산 학습</td><td><mark>데이터 병렬</mark> / <mark>모델 병렬</mark></td><td>모델은 칩 하나에 들어감 + 데이터가 많음 → 데이터 병렬. 모델 자체가 안 들어감 → 모델 병렬(<button class="qref" data-id="18">Q18</button>). 데이터 병렬에서 노드 간 기울기 집계 통신이 병목 → Reduction Server(<button class="qref" data-id="217">2세트 Q17</button>). n대 ≠ n배 속도(스케일 효율 실측, 학습률 재조정, <button class="qref" data-id="225">2세트 Q25</button>). 커스텀 트레이닝 구성은 역할별 워커 풀([0] 주 워커 복제본 1, [1] 워커, [2] 파라미터 서버·리듀서, [3] 평가자), 풀마다 머신·복제본 지정(<button class="qref" data-id="324">3세트 Q24</button> ✕)</td></tr>
     <tr><td>가속기</td><td>CPU / GPU / TPU</td><td>행렬 연산 중심·큰 배치·커스텀 연산 없음 → TPU(<button class="qref" data-id="19">Q19</button>)</td></tr>
     <tr><td>학습 메모리·속도</td><td><mark>혼합 정밀도</mark>(float16·bfloat16 + float32)</td><td>GPU 메모리 부족·배치 제한 + 정확도 유지 + 처리량↑ → 혼합 정밀도(메모리 약 ½, Tensor Core·TPU 고속, float16은 손실 스케일링). 배정밀도·층 추가는 메모리↑(<button class="qref" data-id="318">3세트 Q18</button> ✕)</td></tr>
@@ -537,6 +537,7 @@ var GUIDES = [
     <tr><td>정확도(accuracy)</td><td>正解率(문제집 표기, <button class="qref" data-id="211">2세트 Q11</button>. 문서에 따라 精度)</td></tr>
     <tr><td>PR-AUC / ROC-AUC</td><td>PR 曲線下の面積 / ROC 曲線下の面積</td></tr>
     <tr><td>혼동 행렬</td><td>混同行列</td></tr>
+    <tr><td>로그 스케일 / 선형 스케일 / 탐색 공간 / 자릿수</td><td>対数スケール / 線形スケール / 探索空間 / 桁(<button class="qref" data-id="419">4세트 Q19</button>, 正則化の強さ = 정규화 강도)</td></tr>
     <tr><td>기울기 폭주 / 기울기 클리핑 / 기울기 소실 / 역전파 / 순환 신경망</td><td>勾配爆発 / 勾配クリッピング / 勾配消失 / 逆伝播 / 再帰型ニューラル ネットワーク(<button class="qref" data-id="418">4세트 Q18</button>, ノルム = 노름, 閾値 = 임곗값, 発散 = 발산)</td></tr>
     <tr><td>평균 제곱 오차 / 평균 절대 오차 / 이상치 / 강건 / 손실 함수</td><td>平均二乗誤差 / 平均絶対誤差 / 外れ値 / 頑健 / 損失関数(<button class="qref" data-id="417">4세트 Q17</button>, Huber 損失, 引きずられる = 끌려가다)</td></tr>
     <tr><td>배깅 / 부스팅 / 복원 추출 / 다수결 / 순차</td><td>バギング / ブースティング / 復元抽出 / 多数決 / 逐次(<button class="qref" data-id="416">4세트 Q16</button>, 分散 = 분산, バイアス = 편향, 過学習 = 과적합)</td></tr>
