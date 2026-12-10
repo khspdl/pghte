@@ -184,7 +184,7 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-10",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 416],
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 416, 417],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -193,7 +193,7 @@ var GUIDES = [
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>2세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>3세트</td><td>10</td><td>2</td><td>4</td></tr>
-    <tr><td>4세트</td><td>1</td><td>1</td><td>0</td></tr>
+    <tr><td>4세트</td><td>2</td><td>1</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -213,7 +213,7 @@ var GUIDES = [
     <tr><td>Google Cloud(Cloud Storage, BigQuery)의 학습 데이터(표·텍스트·음성·이미지·동영상) 정리<br><small>Google Cloud（Cloud Storage、BigQuery など）上のトレーニング データ（表形式、テキスト、音声、画像、動画など）の整理</small></td><td>대규모 정형 학습 데이터 → <mark>BigQuery</mark>(SQL 결합·전처리, 학습에서 직접 읽기·내보내기), 파일(이미지·동영상·TFRecord) → Cloud Storage. Cloud SQL(OLTP)·Memorystore(캐시)·Firestore(문서)는 부적합. 데이터가 적어(800장) 평가가 분할 방식에 좌우 → <mark>k-겹 교차 검증</mark>(k번 학습·평가 평균, 불균형이면 층화, 같은 환자는 그룹 분할). 1회 홀드아웃·테스트 1%·같은 테스트 반복은 오답</td><td><button class="qref" data-id="23">Q23</button> <button class="qref" data-id="320">3세트 Q20</button> △</td></tr>
     <tr><td>여러 소스의 정형·비정형 데이터를 학습 파이프라인에 수집<br><small>さまざまなソースからの構造化データと非構造化データのトレーニング パイプラインへの取り込み</small></td><td>Cloud SQL·CSV·외부 API를 BigQuery로 모아 결합(Cloud SQL은 연합 쿼리·Datastream, CSV는 로드·외부 테이블). 일일 갱신은 예약 쿼리·Dataform·Airflow로 자동화</td><td><button class="qref" data-id="23">Q23</button></td></tr>
     <tr><td>여러 SDK로 학습(커스텀 트레이닝, GKE의 Kubeflow, AutoML, 표 형식 워크플로)<br><small>さまざまなソフトウェア開発キット（SDK）を使用したモデルのトレーニング（Agent Platform カスタム トレーニング、GKE 上の Kubeflow、Agent Platform AutoML、表形式ワークフローなど）と、Google Cloud でのトレーニングの整理</small></td><td>기존 Kubeflow·GKE 자산 유지 + GPU를 다른 워크로드와 공유 → <mark>GKE의 Kubeflow</mark>. 클러스터 관리 없이 학습만·운영 부담 최소 → Agent Platform 커스텀 트레이닝·Pipelines(KFP 그대로). Cloud Run·단일 VM·SQL 전면 이전은 오답. 기존 코드가 <b>Ray</b> + 관리형 → <mark>Ray on Agent Platform</mark>(Beam·Spark로 재작성 X). 기존 scikit-learn 등 표준 프레임워크 Python 패키지 + 변경 최소 + 관리형 → <mark>커스텀 트레이닝 + 사전 빌드 학습 컨테이너</mark>(비표준이면 커스텀 컨테이너). SQL 재작성·Cloud Run 서비스·VM 직접은 오답</td><td><button class="qref" data-id="22">Q22</button> <button class="qref" data-id="25">Q25</button> <button class="qref" data-id="224">2세트 Q24</button></td></tr>
-    <tr><td>학습 실패 문제 해결<br><small>ML モデルのトレーニング失敗のトラブルシューティング</small></td><td>첫 단계 OOM → <mark>배치 크기 축소 + 스트리밍 입력(tf.data)</mark>, 그다음 머신 메모리 증설. 학습률·에포크는 메모리와 무관(NaN 손실이면 학습률). 입력 병목이면 prefetch·병렬 읽기. 학습 손실↓·검증 손실↑ → <mark>과적합</mark>: 정규화(L1·L2)·드롭아웃·조기 종료·데이터 증강(모델 키우기·학습률 증가·검증 데이터 혼입은 오답). 둘 다 높으면 과소적합, 진동·NaN이면 학습률. GPU 사용률 낮음 + 읽기 대기(입력 병목) → <mark>샤드 병렬 읽기 + prefetch</mark>(tf.data interleave·병렬 map·AUTOTUNE). GPU 교체·배치 1·에포크 증가는 오답. 학습 <b>초기에만</b> 손실 발산 + 후반 안정 + 빠른 수렴 → <mark>학습률 워밍업 + 감쇠 스케줄</mark>(작게 시작해 올리고 점점 낮춤). 최대 학습률 고정·배치 1·에포크 증가는 오답</td><td><button class="qref" data-id="17">Q17</button> △ <button class="qref" data-id="216">2세트 Q16</button> △ <button class="qref" data-id="223">2세트 Q23</button> △ <button class="qref" data-id="317">3세트 Q17</button> △</td></tr>
+    <tr><td>학습 실패 문제 해결<br><small>ML モデルのトレーニング失敗のトラブルシューティング</small></td><td>첫 단계 OOM → <mark>배치 크기 축소 + 스트리밍 입력(tf.data)</mark>, 그다음 머신 메모리 증설. 학습률·에포크는 메모리와 무관(NaN 손실이면 학습률). 입력 병목이면 prefetch·병렬 읽기. 학습 손실↓·검증 손실↑ → <mark>과적합</mark>: 정규화(L1·L2)·드롭아웃·조기 종료·데이터 증강(모델 키우기·학습률 증가·검증 데이터 혼입은 오답). 둘 다 높으면 과소적합, 진동·NaN이면 학습률. GPU 사용률 낮음 + 읽기 대기(입력 병목) → <mark>샤드 병렬 읽기 + prefetch</mark>(tf.data interleave·병렬 map·AUTOTUNE). GPU 교체·배치 1·에포크 증가는 오답. 학습 <b>초기에만</b> 손실 발산 + 후반 안정 + 빠른 수렴 → <mark>학습률 워밍업 + 감쇠 스케줄</mark>(작게 시작해 올리고 점점 낮춤). 최대 학습률 고정·배치 1·에포크 증가는 오답. 회귀에서 MSE 손실 때문에 예측이 <b>이상치에 끌려감</b>(제곱으로 큰 오차가 손실 지배) → <mark>MAE·Huber 손실</mark>로 변경(또는 목적 변수 로그 변환). 학습률↓·에포크↑는 손실 모양 그대로, 모델 확대는 이상치 과적합</td><td><button class="qref" data-id="17">Q17</button> △ <button class="qref" data-id="216">2세트 Q16</button> △ <button class="qref" data-id="223">2세트 Q23</button> △ <button class="qref" data-id="317">3세트 Q17</button> △ <button class="qref" data-id="417">4세트 Q17</button> △</td></tr>
     <tr><td>하이퍼파라미터 튜닝<br><small>ハイパーパラメータ チューニング</small></td><td>시도 1회 비용 큼 + 파라미터 많음 → <mark>베이즈 최적화</mark>(Agent Platform 하이퍼파라미터 튜닝 기본, Vizier). 그리드는 조합 폭발, 랜덤은 과거 결과 미활용. 병렬 시도↑ → 시간↓ 효율↓(<b>이유</b>: 동시에 시작한 시도는 서로의 결과를 못 봐 랜덤 탐색에 가까워짐. 개별 학습 정확도·탐색 공간·에포크는 그대로). 조기 중단으로 비용 절감</td><td><button class="qref" data-id="20">Q20</button> △ <button class="qref" data-id="220">2세트 Q20</button> ✕</td></tr>
     <tr><td>기반 모델 미세 조정과 튜닝을 검토할 시점<br><small>Agent Platform や Model Garden の基盤モデルのファインチューニングと、チューニングを検討すべきタイミング</small></td><td>순서: 프롬프트(few-shot) → 지식 부족이면 RAG → <b>형식·스타일·행동</b>이 안정 안 됨 + 좋은 입출력 쌍 수백~수천이면 <mark>지도 미세 조정(SFT)</mark>. RAG로 예시를 넣는 건 few-shot과 같은 방식. temperature↑는 역효과, 처음부터 사전 학습은 비현실적. RAG에서 관련 문서를 못 가져옴(검색 재현율↓) → <mark>검색 단계</mark> 개선: 도메인에 맞는 임베딩 모델 재선정·<mark>청크 설계</mark>(크기·겹침)·하이브리드 검색·재순위. 모델 크기·temperature·프롬프트 서식은 생성 단계라 무효. 관리형은 Agent Search(옛 Vertex AI Search). LLM 도메인 적응 + 전체 파라미터 미세 조정은 계산 자원·비용상 어려움 → <mark>PEFT(LoRA)</mark>(원래 가중치 동결 + 작은 어댑터만 학습, 메모리·시간·저장↓, Model Garden에서 튜닝 → 평가 → 엔드포인트). 처음부터 사전 학습·추론 배치↑·어휘 축소는 오답. 여러 단계 추론에서 중간을 건너뛰어 오답 + 모델 변경·튜닝 없이 먼저 → <mark>Chain-of-Thought 프롬프트</mark>(단계적 사고 예시·“단계적으로 생각하라” 지시, Agent Studio에서 저장·비교). maxOutputTokens↓·temperature↑·프롬프트 축소는 오답</td><td><button class="qref" data-id="21">Q21</button> ✕ <button class="qref" data-id="221">2세트 Q21</button> ✕ <button class="qref" data-id="322">3세트 Q22</button> △ <button class="qref" data-id="323">3세트 Q23</button></td></tr>
   </tbody></table></div>
@@ -340,7 +340,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-10",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410, 412, 414, 416],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410, 412, 414, 416, 417],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -423,7 +423,7 @@ var GUIDES = [
   <p><b>임곗값 조정</b>: 분류 모델은 확률을 내고, 임곗값(기본 0.5)을 낮추면 재현율↑·정밀도↓, 높이면 반대. “모델은 그대로 두고 놓침을 줄이고 싶다” → <mark>임곗값을 낮춤</mark>. BigQuery ML에서 임곗값별 재현율·위양성률은 <code>ML.ROC_CURVE</code>로 확인(<button class="qref" data-id="201">2세트 Q1</button>). 오류 비용이 비대칭이면(예: 놓침이 오탐의 10배) <b>기대 비용 = FN × 10 + FP × 1</b>이 최소인 임곗값을 고름(<button class="qref" data-id="213">2세트 Q13</button>).</p>
   <h3>회귀·기타</h3>
   <div class="tbl"><table><thead><tr><th>지표</th><th>특징</th></tr></thead><tbody>
-    <tr><td>MAE(평균 절대 오차)</td><td>이상치에 덜 민감, 해석 쉬움(“평균 몇 개 틀림”)</td></tr>
+    <tr><td>MAE(평균 절대 오차)</td><td>이상치에 덜 민감, 해석 쉬움(“평균 몇 개 틀림”). <b>손실 함수</b>로도 같음: MSE 손실이 이상치에 끌려가면 <mark>MAE·Huber 손실</mark>(작은 오차는 제곱, 큰 오차는 절댓값처럼)로 변경. 학습률·에포크는 손실 모양을 못 바꿈(<button class="qref" data-id="417">4세트 Q17</button> △)</td></tr>
     <tr><td>RMSE(제곱근 평균 제곱 오차)</td><td>큰 오차에 큰 벌점 → 큰 오차를 특히 피하고 싶을 때</td></tr>
     <tr><td>MAPE(평균 절대 백분율 오차)</td><td>규모가 다른 시계열 비교, 실제값 0 근처에서 불안정</td></tr>
     <tr><td>R²</td><td>설명된 분산 비율</td></tr>
@@ -537,6 +537,7 @@ var GUIDES = [
     <tr><td>정확도(accuracy)</td><td>正解率(문제집 표기, <button class="qref" data-id="211">2세트 Q11</button>. 문서에 따라 精度)</td></tr>
     <tr><td>PR-AUC / ROC-AUC</td><td>PR 曲線下の面積 / ROC 曲線下の面積</td></tr>
     <tr><td>혼동 행렬</td><td>混同行列</td></tr>
+    <tr><td>평균 제곱 오차 / 평균 절대 오차 / 이상치 / 강건 / 손실 함수</td><td>平均二乗誤差 / 平均絶対誤差 / 外れ値 / 頑健 / 損失関数(<button class="qref" data-id="417">4세트 Q17</button>, Huber 損失, 引きずられる = 끌려가다)</td></tr>
     <tr><td>배깅 / 부스팅 / 복원 추출 / 다수결 / 순차</td><td>バギング / ブースティング / 復元抽出 / 多数決 / 逐次(<button class="qref" data-id="416">4세트 Q16</button>, 分散 = 분산, バイアス = 편향, 過学習 = 과적합)</td></tr>
     <tr><td>오프라인 지표 / 비즈니스 지표 / 괴리 / 대표성</td><td>オフライン指標 / ビジネス指標 / <mark>乖離</mark> / 代表性(<button class="qref" data-id="334">3세트 Q34</button>, 偏り = 편향, クリック率 = 클릭률)</td></tr>
     <tr><td>위양성 / 위음성</td><td>偽陽性 / 偽陰性(문제집은 誤検知 / 見逃し, <button class="qref" data-id="48">Q48</button>, 取りこぼし = 놓침)</td></tr>
