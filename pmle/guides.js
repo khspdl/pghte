@@ -138,7 +138,7 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-12-10",
-  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311, 312, 313, 314, 315, 408, 409, 410, 411],
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311, 312, 313, 314, 315, 408, 409, 410, 411, 412],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -147,7 +147,7 @@ var GUIDES = [
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
     <tr><td>2세트</td><td>8</td><td>0</td><td>2</td></tr>
     <tr><td>3세트</td><td>8</td><td>0</td><td>1</td></tr>
-    <tr><td>4세트</td><td>4</td><td>0</td><td>1</td></tr>
+    <tr><td>4세트</td><td>5</td><td>1</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -174,7 +174,7 @@ var GUIDES = [
   <h2>2.3 ML テストのトラッキングと実行 (ML 실험 추적·실행)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>프레임워크에 맞는 개발·실험 환경 선택(Experiments, Agent Platform Pipelines, Kubeflow Pipelines)<br><small>開発とテストに適した Google Cloud 環境（Gemini Enterprise Agent Platform の Experiments、Gemini Enterprise Agent Platform Pipelines、Kubeflow Pipelines など）をフレームワークに応じて選択</small></td><td>—</td><td>미출제</td></tr>
-    <tr><td>예측 AI·생성 AI 평가(모델 평가 지표, LLM-as-a-Judge)<br><small>予測 AI ソリューションと生成 AI ソリューションの評価（モデル評価指標、LLM-as-a-Judge など）</small></td><td>자유 서술 생성 결과 + 참조 답변 부족 → <mark>LLM-as-a-judge</mark>(평가 기준을 프롬프트로, 평가용 모델이 채점, Gen AI evaluation service). RAG 근거 충실성은 질문·컨텍스트·답변으로 평가. 분류 지표(F1)·토큰 수·지연은 생성 품질 아님. 예측 AI(분류): 양성이 극히 적은데 정확도가 높음 → <mark>정확도는 부적절</mark>, 정밀도·재현율·<mark>PR-AUC</mark>로 평가(Agent Platform 모델 평가가 PR-AUC·ROC-AUC·임곗값별 지표·혼동 행렬 제공). MSE는 회귀 지표. 놓침·오탐 비용이 비대칭 → 혼동 행렬 셀마다 비용을 매겨 <mark>기대 비용 최소 임곗값</mark>(놓침이 비싸면 재현율↑ 방향). 정확도·정밀도 최대화, 0.5 고정은 오답</td><td><button class="qref" data-id="14">Q14</button> <button class="qref" data-id="211">2세트 Q11</button> △ <button class="qref" data-id="213">2세트 Q13</button> △</td></tr>
+    <tr><td>예측 AI·생성 AI 평가(모델 평가 지표, LLM-as-a-Judge)<br><small>予測 AI ソリューションと生成 AI ソリューションの評価（モデル評価指標、LLM-as-a-Judge など）</small></td><td>자유 서술 생성 결과 + 참조 답변 부족 → <mark>LLM-as-a-judge</mark>(평가 기준을 프롬프트로, 평가용 모델이 채점, Gen AI evaluation service). RAG 근거 충실성은 질문·컨텍스트·답변으로 평가. 분류 지표(F1)·토큰 수·지연은 생성 품질 아님. 예측 AI(분류): 양성이 극히 적은데 정확도가 높음 → <mark>정확도는 부적절</mark>, 정밀도·재현율·<mark>PR-AUC</mark>로 평가(Agent Platform 모델 평가가 PR-AUC·ROC-AUC·임곗값별 지표·혼동 행렬 제공). MSE는 회귀 지표. 놓침·오탐 비용이 비대칭 → 혼동 행렬 셀마다 비용을 매겨 <mark>기대 비용 최소 임곗값</mark>(놓침이 비싸면 재현율↑ 방향). 정확도·정밀도 최대화, 0.5 고정은 오답. <b>모델 비교의 공정성</b>: 담당자마다 다른 평가 데이터 → 개선 판단 불가 → <mark>고정 평가 데이터셋 1개</mark>(버전 관리, 학습에 사용 금지) 위에서 모든 비교, 갱신하면 과거 모델도 재측정. 각자 결과 평균(잣대가 다름)·매번 무작위 생성(분할 편차)·학습 데이터 점수(일반화 아님)는 오답</td><td><button class="qref" data-id="14">Q14</button> <button class="qref" data-id="211">2세트 Q11</button> △ <button class="qref" data-id="213">2세트 Q13</button> △ <button class="qref" data-id="412">4세트 Q12</button> ✕</td></tr>
     <tr><td>모델 아티팩트·버전·리니지 추적·비교(Experiments, ML Metadata)<br><small>モデルのアーティファクト、バージョン、リネージの追跡と比較（Agent Platform の Experiments、Gemini Enterprise Agent Platform ML Metadata など）</small></td><td>실행(run)별 파라미터·지표 기록·비교·재현 → <mark>Experiments</mark>(내부적으로 ML Metadata에 리니지 저장). Cloud Logging·수동 BigQuery는 비교·리니지 없음, <b>Model Registry는 최종 모델의 버전·배포 관리</b>. 모델 → 학습 실행 → 데이터셋 추적(감사) → <mark>ML Metadata 리니지</mark>(Pipelines가 자동 기록). Audit Logs = API 호출 이력, Asset Inventory = 리소스 구성 이력. <mark>재현성</mark> = 환경 고정(버전 고정 컨테이너 이미지를 Artifact Registry에 두고 <b>다이제스트</b>로 참조, 태그는 가변) + 무작위성 고정(난수 시드·결정적 데이터 분할). 최신 자동 갱신·머신 변경·로그 보존은 재현 수단 아님. 공유 데이터가 몰래 갱신되는 사고 → <mark>데이터 버전 고정</mark>(GCS 객체 버전 관리, BigQuery 테이블 스냅샷) + <mark>실행별 참조 버전 기록</mark>(Experiments·ML Metadata). 채팅 연락·권한 축소·팀별 복사는 오답</td><td><button class="qref" data-id="12">Q12</button> <button class="qref" data-id="13">Q13</button> <button class="qref" data-id="210">2세트 Q10</button> <button class="qref" data-id="215">2세트 Q15</button></td></tr>
   </tbody></table></div>
 </section>
@@ -339,7 +339,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-10",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410, 412],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -380,6 +380,7 @@ var GUIDES = [
     <tr><td><mark>시계열 분할</mark></td><td>과거로 학습, 미래로 검증(무작위 분할 금지)</td><td>무작위로 섞으면 미래 정보가 학습에 섞임. AutoML 표 형식은 기본이 무작위 → 시계열 분할 지정(<button class="qref" data-id="206">2세트 Q6</button> ✕)</td></tr>
     <tr><td>그룹 분할</td><td>같은 사용자·환자의 데이터는 한쪽에만</td><td>같은 사람이 양쪽에 있으면 암기만으로 높은 점수. <b>중복 행</b>도 같은 원리 → 분할 <b>전에</b> 중복 제거(<button class="qref" data-id="315">3세트 Q15</button> △)</td></tr>
     <tr><td>k-겹 교차 검증</td><td>데이터를 k개로 나눠 돌아가며 검증</td><td>데이터가 적어 평가가 분할 방식에 좌우될 때 평가 안정화(평균 ± 표준편차). 불균형이면 <mark>층화 k-겹</mark>. 1회 홀드아웃·테스트 극소·같은 테스트 반복은 무효(<button class="qref" data-id="320">3세트 Q20</button> △)</td></tr>
+    <tr><td>고정 평가 데이터셋(골든 세트)</td><td>모델 비교용으로 정해 둔 한 벌의 평가 데이터(버전 관리)</td><td>여러 사람·여러 버전의 모델을 <b>같은 잣대</b>로 비교. 사람마다 다른 평가 데이터의 결과를 평균하면 비교 불가, 갱신하면 과거 모델도 재측정(<button class="qref" data-id="412">4세트 Q12</button> ✕)</td></tr>
     <tr><td><mark>데이터 누수</mark>(leakage)</td><td>예측 시점에 알 수 없는 정보가 특징에 들어감</td><td>“검증 정확도가 비정상적으로 높다 / 프로덕션에서 급락” → 누수 의심. 특징 중요도가 열 하나에 몰리면 그 열부터 점검(<button class="qref" data-id="305">3세트 Q5</button> △)</td></tr>
   </tbody></table></div>
   <p><b>누수 전형</b>: ① 정답에서 파생된 특징(“환불 여부”로 “사기 여부” 예측, “해지 절차 완료일”로 “해지” 예측 = <mark>타깃 누수</mark>, <button class="qref" data-id="305">3세트 Q5</button>) ② 미래 정보(예측일 이후 데이터로 만든 집계) ③ 전체 데이터로 정규화·결측값 통계를 계산한 뒤 분할(통계는 <b>학습 데이터로만</b> 계산해 서빙에서도 그대로 사용, <button class="qref" data-id="38">Q38</button>) ④ 계속 갱신되는 특징의 <b>최신값</b>을 과거 라벨에 결합(라벨 시점 값을 붙이는 포인트 인 타임 조회로 방지, <button class="qref" data-id="208">2세트 Q8</button>) ⑤ 중복 행이 학습·평가 양쪽에 들어감(분할 전 중복 제거, <button class="qref" data-id="315">3세트 Q15</button>).</p>
@@ -564,7 +565,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-10",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -587,6 +588,7 @@ var GUIDES = [
     <tr><td class="strong">structured output (response schema)</td><td>構造化された出力(문제집 표기) / 構造化出力(공식 표기 확인 필요)</td><td>Gemini 응답 형식을 JSON スキーマ로 강제(<button class="qref" data-id="402">4세트 Q2</button>). パース = 파싱, 下流のシステム = 하류 시스템, 対症療法 = 대증 요법, 決定的 = 결정적, 形式の揺れ = 형식 흔들림</td></tr>
     <tr><td class="strong">storage class / Object Lifecycle Management</td><td><mark>ストレージ クラス</mark> / <mark>ライフサイクル ルール</mark>(문제집 표기)</td><td>클래스 이름(Standard·Nearline·Coldline·Archive)은 영어 그대로(<button class="qref" data-id="411">4세트 Q11</button>). 低頻度アクセス = 저빈도 접근, 取り出しの費用 = 검색(꺼내기) 비용, 最小保存期間 = 최소 보존 기간, 早期削除 = 조기 삭제, 監査目的 = 감사 목적, 一括で移行 = 일괄 이전</td></tr>
     <tr><td class="strong">labeling guidelines / inter-annotator agreement</td><td><mark>ラベル付け</mark> / 判定基準の明文化 / 作業者間の一致度(문제집 표기)</td><td>라벨 품질 개선(<button class="qref" data-id="408">4세트 Q8</button>). 食い違う = 엇갈리다, ばらつき = 편차, 偏り = 편향, 境界付近 = 경계 부근, 性能上限 = 성능 상한, 作業者 = 작업자</td></tr>
+    <tr><td class="strong">fixed evaluation dataset (golden set)</td><td><mark>固定した評価用データセット</mark>(문제집 표기)</td><td>모델 비교 기준 통일(<button class="qref" data-id="412">4세트 Q12</button>). 比較可能性 = 비교 가능성, 公平に = 공정하게, 測り直す = 다시 측정, 担当者 = 담당자, 汎化性能 = 일반화 성능, 分割の差 = 분할 차이</td></tr>
     <tr><td class="strong">system instructions</td><td><mark>システム指示</mark>(문제집 표기)</td><td>Gemini 동작 방침을 사용자 입력과 별도로 설정(<button class="qref" data-id="406">4세트 Q6</button>). 振る舞い = 동작, 丁寧語 = 정중체, 免責事項 = 면책 사항, 注釈 = 주석, 上書き = 덮어쓰기, 後段の処理 = 후단 처리, 連結 = 연결</td></tr>
     <tr><td class="strong">optimization objective (AutoML)</td><td><mark>最適化の目標</mark>(문제집 표기)</td><td>AutoML 표 형식 학습 설정(<button class="qref" data-id="403">4세트 Q3</button>). PR 曲線下の面積 = PR-AUC, ROC 曲線下の面積 = ROC-AUC(既定 = 기본값), 陰性が支配的 = 음성이 지배적, 少数派クラス = 소수 클래스, 見逃し = 놓침, 予算ノード時間 = 예산 노드 시간, 二項分類 = 이항(이진) 분류</td></tr>
     <tr><td class="strong">time series forecasting (ARIMA_PLUS)</td><td><mark>時系列予測</mark> / <mark>祝日効果</mark> / <mark>季節性</mark></td><td>BigQuery ML ARIMA_PLUS·ML.FORECAST·holiday_region은 영어 그대로(<button class="qref" data-id="1">Q1</button>). 外れ値 = 이상값, 自己相関 = 자기 상관</td></tr>
