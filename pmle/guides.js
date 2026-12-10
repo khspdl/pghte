@@ -99,7 +99,7 @@ var GUIDES = [
   id: "s1",
   title: "1. 로우코드 AI 솔루션 구축 (13%)",
   updated: "2026-12-10",
-  related: [1, 2, 3, 4, 5, 6, 7, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305, 306, 307, 401, 402, 403],
+  related: [1, 2, 3, 4, 5, 6, 7, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305, 306, 307, 401, 402, 403, 404],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -108,7 +108,7 @@ var GUIDES = [
     <tr><td>1세트</td><td>7</td><td>2</td><td>2</td></tr>
     <tr><td>2세트</td><td>7</td><td>1</td><td>1</td></tr>
     <tr><td>3세트</td><td>7</td><td>1</td><td>1</td></tr>
-    <tr><td>4세트</td><td>3</td><td>0</td><td>2</td></tr>
+    <tr><td>4세트</td><td>4</td><td>1</td><td>2</td></tr>
   </tbody></table></div>
 </section>
 
@@ -117,7 +117,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
     <tr><td>BigQuery ML 또는 Agent Platform AutoML에서 과제별 모델(분류·회귀·예측·클러스터링) 구축<br><small>BigQuery ML または Agent Platform AutoML における、ビジネス課題に応じた各種モデル（分類、回帰、予測、クラスタリングなど）の構築</small></td><td>시계열 예측(SQL만, 계절성·공휴일) → <mark>ARIMA_PLUS</mark>(외부 변수까지면 ARIMA_PLUS_XREG). 날짜를 숫자로 넣는 LINEAR_REG는 주기성을 못 잡음. 매장별처럼 여러 시계열은 <code>TIME_SERIES_ID_COL</code>. 라벨 없음 + <b>정해진 클래스</b>(긍정/부정/중립) → 원격 모델 + <mark>AI.GENERATE_TEXT</mark>(Gemini 프롬프트 분류). KMEANS는 클러스터의 의미를 보장하지 않음, 지도 학습(LOGISTIC_REG)은 라벨 필요. 분류 모델 평가: 임곗값별 재현율·위양성률 = <mark><code>ML.ROC_CURVE</code></mark>, 한 임곗값의 종합 지표 = <code>ML.EVALUATE</code>, 수렴 = <code>ML.TRAINING_INFO</code>, 특징 통계 = <code>ML.FEATURE_INFO</code>. 놓침 감소 = 임곗값 낮춤. 라벨 없음 + 그룹 수도 모름(데이터에서 그룹 <b>발견</b>) → <mark>KMEANS</mark>, k를 바꿔 <code>ML.EVALUATE</code>(Davies-Bouldin 지수, 낮을수록 좋음)로 비교, 해석은 <code>ML.CENTROIDS</code>(정해진 클래스면 KMEANS 오답, Q7). 라벨 있는 이진 분류(해지) + 표 형식 + <b>비선형 상호작용·정확도 중시</b> → <mark>BOOSTED_TREE_CLASSIFIER</mark>(경사 부스팅 결정 트리, 카테고리 자동 처리). 단순·해석 중시면 LOGISTIC_REG. LINEAR_REG = 회귀, KMEANS = 비지도, ARIMA_PLUS = 시계열이라 분류에 오답</td><td><button class="qref" data-id="1">Q1</button> <button class="qref" data-id="7">Q7</button> ✕ <button class="qref" data-id="201">2세트 Q1</button> △ <button class="qref" data-id="205">2세트 Q5</button> <button class="qref" data-id="401">4세트 Q1</button> △</td></tr>
     <tr><td>BigQuery ML로 특징량 엔지니어링·특징량 선택<br><small>BigQuery ML を使用した特徴量エンジニアリングまたは特徴量選択の実行</small></td><td>추론 때도 같은 전처리 → <mark>CREATE MODEL의 TRANSFORM 절</mark>(모델에 저장, ML.PREDICT가 자동 적용). 표준화·원-핫은 자동이라 비닝(ML.QUANTILE_BUCKETIZE)·교차(ML.FEATURE_CROSS)만 명시. SELECT 절·뷰는 추론 쪽 재현 책임이 남음</td><td><button class="qref" data-id="2">Q2</button></td></tr>
-    <tr><td>BigQuery ML로 예측 생성<br><small>BigQuery ML を使用した予測の生成</small></td><td>시계열 모델 → <code>ML.FORECAST</code>(HORIZON·신뢰 구간), 그 외 모델 → <code>ML.PREDICT</code>. 성분 분해는 <code>ML.EXPLAIN_FORECAST</code>. BigQuery만으로 의미 검색 → <mark><code>AI.GENERATE_EMBEDDING</code>(옛 ML.GENERATE_EMBEDDING) + <code>VECTOR_SEARCH</code></mark>(대량이면 벡터 인덱스 = 근사 최근접 이웃, 없으면 전수 탐색). LIKE·KMEANS·ML.EVALUATE는 의미 검색 아님. 이미 있는 Agent Platform 엔드포인트를 SQL만으로(Python 없이) → <mark>리모트 모델(<code>CREATE MODEL ... REMOTE WITH CONNECTION ... OPTIONS(endpoint=...)</code>) + <code>ML.PREDICT</code></mark>(연결 서비스 계정에 호출 권한). BigQuery ML로 재구현(이중 관리)·내보내기 + Python·전량 사전 계산은 오답. 모델 파일(TensorFlow·ONNX)을 BigQuery 안에서 돌리면 모델 가져오기. 반대로 BigQuery ML 모델을 <b>저지연 온라인 추론(100ms)</b>에 → <mark><code>EXPORT MODEL</code>(Cloud Storage) → Agent Platform 엔드포인트 배포</mark>(또는 <code>model_registry='VERTEX_AI'</code>로 등록 후 배포. AutoML 계열·ARIMA_PLUS·리모트 모델은 대상 외). 매번 ML.PREDICT 쿼리는 초 단위, 사전 계산 테이블·<b>구체화된 뷰</b>는 결과 캐시라 임의 입력 불가</td><td><button class="qref" data-id="1">Q1</button> <button class="qref" data-id="202">2세트 Q2</button> <button class="qref" data-id="301">3세트 Q1</button> <button class="qref" data-id="304">3세트 Q4</button> ✕</td></tr>
+    <tr><td>BigQuery ML로 예측 생성<br><small>BigQuery ML を使用した予測の生成</small></td><td>시계열 모델 → <code>ML.FORECAST</code>(HORIZON·신뢰 구간), 그 외 모델 → <code>ML.PREDICT</code>. 성분 분해는 <code>ML.EXPLAIN_FORECAST</code>. <b>개별 예측의 근거</b>(신청자 한 명) → <mark><code>ML.EXPLAIN_PREDICT</code></mark>(예측 + 행 단위 특징 기여도), 모델 전체 중요도 → <code>ML.GLOBAL_EXPLAIN</code>. <code>ML.FEATURE_INFO</code>는 입력 통계라 근거 아님(✕). BigQuery만으로 의미 검색 → <mark><code>AI.GENERATE_EMBEDDING</code>(옛 ML.GENERATE_EMBEDDING) + <code>VECTOR_SEARCH</code></mark>(대량이면 벡터 인덱스 = 근사 최근접 이웃, 없으면 전수 탐색). LIKE·KMEANS·ML.EVALUATE는 의미 검색 아님. 이미 있는 Agent Platform 엔드포인트를 SQL만으로(Python 없이) → <mark>리모트 모델(<code>CREATE MODEL ... REMOTE WITH CONNECTION ... OPTIONS(endpoint=...)</code>) + <code>ML.PREDICT</code></mark>(연결 서비스 계정에 호출 권한). BigQuery ML로 재구현(이중 관리)·내보내기 + Python·전량 사전 계산은 오답. 모델 파일(TensorFlow·ONNX)을 BigQuery 안에서 돌리면 모델 가져오기. 반대로 BigQuery ML 모델을 <b>저지연 온라인 추론(100ms)</b>에 → <mark><code>EXPORT MODEL</code>(Cloud Storage) → Agent Platform 엔드포인트 배포</mark>(또는 <code>model_registry='VERTEX_AI'</code>로 등록 후 배포. AutoML 계열·ARIMA_PLUS·리모트 모델은 대상 외). 매번 ML.PREDICT 쿼리는 초 단위, 사전 계산 테이블·<b>구체화된 뷰</b>는 결과 캐시라 임의 입력 불가</td><td><button class="qref" data-id="1">Q1</button> <button class="qref" data-id="202">2세트 Q2</button> <button class="qref" data-id="301">3세트 Q1</button> <button class="qref" data-id="304">3세트 Q4</button> ✕ <button class="qref" data-id="404">4세트 Q4</button> ✕</td></tr>
     <tr><td>Agent Platform AutoML로 모델 학습<br><small>Agent Platform AutoML を使用したモデルのトレーニング</small></td><td>자사 고유 클래스 + 라벨 이미지 + 전문 지식 없음 → <mark>AutoML 이미지 분류</mark>. 엣지 배포면 처음부터 <mark>AutoML Edge</mark>로 학습 → TensorFlow Lite 등으로 내보내기(Cloud 모델은 엣지로 못 내보냄). 데이터 분할: 시간 순서가 있는 데이터 → <mark>시계열 분할(Chronological)</mark>(오래된 → 학습, 최신 → 테스트). <b>기본값인 무작위 분할</b>은 미래 정보가 학습에 섞여 평가가 낙관적. 그룹이 겹치면 안 되면 수동 분할, 불균형이면 계층화. 평가 지표가 <b>비정상적으로 높고</b> 특징 하나가 중요도 압도적 → <mark>타깃 누수</mark> 의심, 예측 시점에 확정되지 않는 열(해지 절차 완료일 등) 제외. 학습 부족·특징 추가는 무관. <b>최적화 목표</b>: 이진 분류 기본값은 ROC-AUC 최대화, 양성 극소(1% 미만) + 놓침 최소화 → <mark>PR-AUC 최대화</mark>(ROC는 TN이 많으면 낙관적). 예산 노드 시간 증가·소수 클래스 삭제는 목표 대체 불가</td><td><button class="qref" data-id="6">Q6</button> ✕ <button class="qref" data-id="206">2세트 Q6</button> ✕ <button class="qref" data-id="305">3세트 Q5</button> △ <button class="qref" data-id="403">4세트 Q3</button> △</td></tr>
     <tr><td>BigQuery로 Gemini 모델 미세 조정<br><small>BigQuery を使用した Gemini モデルのファインチューニング</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
@@ -338,7 +338,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-10",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -487,7 +487,7 @@ var GUIDES = [
 <section>
   <h2>9. 설명 가능성</h2>
   <div class="tbl"><table><thead><tr><th>구분</th><th>내용</th><th>방법(Agent Platform Explainable AI)</th></tr></thead><tbody>
-    <tr><td>특징 기여도(로컬)</td><td>예측 <b>한 건</b>에서 각 특징이 결과를 얼마나 밀었나(거절 사유 설명, <button class="qref" data-id="16">Q16</button>)</td><td><mark>Sampled Shapley</mark>(미분 불가 모델: 트리·앙상블), <mark>Integrated Gradients</mark>(미분 가능 모델: DNN), <mark>XRAI</mark>(이미지 영역)</td></tr>
+    <tr><td>특징 기여도(로컬)</td><td>예측 <b>한 건</b>에서 각 특징이 결과를 얼마나 밀었나(거절 사유 설명, <button class="qref" data-id="16">Q16</button>)</td><td><mark>Sampled Shapley</mark>(미분 불가 모델: 트리·앙상블), <mark>Integrated Gradients</mark>(미분 가능 모델: DNN), <mark>XRAI</mark>(이미지 영역). BigQuery ML이면 SQL로 <mark><code>ML.EXPLAIN_PREDICT</code></mark>(행 단위, <button class="qref" data-id="404">4세트 Q4</button> ✕, <code>ML.FEATURE_INFO</code>는 입력 통계라 오답)</td></tr>
     <tr><td>전역 중요도</td><td>모델 <b>전체</b>에서 어떤 특징이 중요한가</td><td>기여도의 평균, 트리 모델의 특징 중요도</td></tr>
     <tr><td>예시 기반 설명</td><td>비슷한 학습 예시를 보여 줌</td><td>Example-based explanations</td></tr>
   </tbody></table></div>
@@ -562,7 +562,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-10",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403, 404],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -618,7 +618,7 @@ var GUIDES = [
     <tr><td class="strong">ML experiments (tracking)</td><td><mark>ML テスト</mark>のトラッキングと実行</td><td>가이드 2.3 표기. 여기서 “テスト”는 소프트웨어 테스트가 아니라 <b>실험(experiment)</b>. 문제집은 実験 / 実行(run) / 横並びで比較(<button class="qref" data-id="12">Q12</button>)</td></tr>
     <tr><td class="strong">LLM-as-a-Judge</td><td>LLM-as-a-Judge(영어 그대로)</td><td>LLM이 다른 모델 출력을 채점하는 생성 AI 평가(2.3). 문제집: 評価用のモデル, 採点, 参照回答 = 참조 답변, <mark>根拠への忠実性</mark> = 근거 충실성(groundedness)(<button class="qref" data-id="14">Q14</button>). 6.2 지속 평가: 生成 AI 評価サービス, 評価用データセット, 評価観点, 両輪 = 두 바퀴, 的外れ = 엉뚱함, 妥当性 = 타당성(<button class="qref" data-id="50">Q50</button>). RAG 충실성 감시(<button class="qref" data-id="347">3세트 Q47</button>): <mark>忠実性</mark> = 충실성, 主張 = 주장, 参照元 = 출처, 事実に基づかない生成 = 환각, 引用 = 인용</td></tr>
     <tr><td class="strong">artifact / version / lineage</td><td>アーティファクト / バージョン / <mark>リネージ</mark></td><td>Experiments, ML Metadata로 추적(2.3). 문제집은 データ系譜 = 데이터 계보, 依存関係 = 의존 관계(<button class="qref" data-id="13">Q13</button>)</td></tr>
-    <tr><td class="strong">interpretability / explainability</td><td><mark>解釈可能性</mark>(3.1) / <mark>説明可能性</mark>(6.1)</td><td>해석 가능성 = 사람이 이해하기 쉬운 모델을 고르는 문제, 설명 가능성 = 예측 근거(특징 기여도)를 보여 주는 기능. 문제집: <mark>特徴量アトリビューション</mark>, 勾配ブースティング決定木 = GBDT, 与信スコアリング = 여신 스코어링(<button class="qref" data-id="16">Q16</button>). 상대별 설명(<button class="qref" data-id="350">3세트 Q50</button>): エンドユーザー = 최종 사용자, <mark>監査部門</mark> = 감사 부서, 証跡 = 증적, 出自 = 출처, 公平性の検証 = 공정성 검증</td></tr>
+    <tr><td class="strong">interpretability / explainability</td><td><mark>解釈可能性</mark>(3.1) / <mark>説明可能性</mark>(6.1)</td><td>해석 가능성 = 사람이 이해하기 쉬운 모델을 고르는 문제, 설명 가능성 = 예측 근거(특징 기여도)를 보여 주는 기능. 予測の根拠 = 예측 근거, 各特徴量の寄与 = 특징별 기여, 行単位 = 행 단위, 申込者 = 신청자, 統計量 = 통계량(<button class="qref" data-id="404">4세트 Q4</button>). 문제집: <mark>特徴量アトリビューション</mark>, 勾配ブースティング決定木 = GBDT, 与信スコアリング = 여신 스코어링(<button class="qref" data-id="16">Q16</button>). 상대별 설명(<button class="qref" data-id="350">3세트 Q50</button>): エンドユーザー = 최종 사용자, <mark>監査部門</mark> = 감사 부서, 証跡 = 증적, 出自 = 출처, 公平性の検証 = 공정성 검증</td></tr>
     <tr><td class="strong">hyperparameter tuning</td><td><mark>ハイパーパラメータ チューニング</mark></td><td>3.2. 문제집: <mark>ベイズ最適化</mark> / グリッド探索 / ランダム探索, 試行 = trial, 代理モデル = 대리 모델(<button class="qref" data-id="20">Q20</button>). 並列試行数 = 병렬 시도 수, 並列度 = 병렬도, 探索空間 = 탐색 공간, 探索効率 = 탐색 효율(<button class="qref" data-id="220">2세트 Q20</button>)</td></tr>
     <tr><td class="strong">tabular workflows</td><td><mark>表形式ワークフロー</mark></td><td>AutoML 표 형식 학습 파이프라인(3.2)</td></tr>
     <tr><td class="strong">feature importance / target leakage</td><td><mark>特徴量の重要度</mark> / ターゲット リーク(문제집 표기)</td><td>중요도가 突出 = 두드러짐 → 누수 점검(<button class="qref" data-id="305">3세트 Q5</button>). 目的変数 = 목적 변수, 混入 = 혼입, 解約予測 = 해지 예측, 評価が過大 = 과대평가, 精度が崩壊 = 정확도 붕괴</td></tr>

@@ -8414,5 +8414,60 @@ var PROBLEMS = [
   ],
   oneLine: "AutoML 표 형식에서 양성이 1% 미만인 사기 탐지의 놓침을 줄이려면, 기본 ROC-AUC가 아니라 PR-AUC 최대화를 최적화 목표로 고른다.",
   tip: "ROC는 TN을 포함해서 불균형에서 낙관적, PR은 TN이 없어서 소수 클래스에 정직합니다. 일본어: 最適化の目標 = 최적화 목표, PR 曲線下の面積 = PR-AUC, ROC 曲線下の面積 = ROC-AUC, 陰性が支配的 = 음성이 지배적, 少数派クラス = 소수 클래스, 見逃し = 놓침(미탐), 予算ノード時間 = 예산 노드 시간."
+},
+{
+  id: 404,
+  title: "BigQuery ML 여신 모델, 신청자 한 명 한 명의 예측 근거를 SQL로 → ML.EXPLAIN_PREDICT(행 단위 특징 기여도)",
+  added: "2026-12-10",
+  tags: ["BigQuery ML", "ML.EXPLAIN_PREDICT", "특징 기여도", "설명 가능성", "ML.FEATURE_INFO", "여신"],
+  mine: "D",
+  correct: "A",
+  section: "1.1",
+  freq: "high",
+  freqNote: "시험 가이드 1.1(BigQuery ML로 예측 생성)과 책임 있는 AI·설명 가능성(high 기준)이 겹칩니다. BigQuery ML 함수 이름을 고르는 문제는 매 세트 나옵니다. <b>“개별 예측의 근거 → ML.EXPLAIN_PREDICT, 모델 전체 → ML.GLOBAL_EXPLAIN”</b>을 가져가면 됩니다.",
+  question: {
+    en: "BigQuery ML で作成した与信モデルについて、個々の申込者に対する予測の根拠を SQL から取得したいと考えています。最も適した方法はどれですか。",
+    ko: "BigQuery ML로 작성한 여신 모델에 대해, 개별 신청자에 대한 예측의 근거를 SQL에서 가져오고 싶습니다. 가장 적합한 방법은 무엇입니까?"
+  },
+  options: {
+    A: { en: "ML.EXPLAIN_PREDICT を使い、予測とあわせて各特徴量の寄与を取得する", ko: "ML.EXPLAIN_PREDICT를 사용해, 예측과 함께 각 특징량의 기여를 가져온다" },
+    B: { en: "ML.EVALUATE を実行し、モデル全体の評価指標から根拠を推測する", ko: "ML.EVALUATE를 실행해, 모델 전체의 평가 지표에서 근거를 추측한다" },
+    C: { en: "ML.TRAINING_INFO を実行し、学習時の損失の推移から重要な特徴量を判断する", ko: "ML.TRAINING_INFO를 실행해, 학습 시 손실 추이에서 중요한 특징량을 판단한다" },
+    D: { en: "ML.FEATURE_INFO を実行し、各特徴量の統計量から重要度を読み取る", ko: "ML.FEATURE_INFO를 실행해, 각 특징량의 통계량에서 중요도를 읽어 낸다" }
+  },
+  explanation: {
+    A: { en: "正解です。予測値に加えて、その予測に対する各特徴量の寄与を行単位で返す関数です。", ko: "정답입니다. 예측값에 더해, 그 예측에 대한 각 특징량의 기여를 행 단위로 반환하는 함수입니다." },
+    B: { en: "モデル全体の性能を示す指標であり、個々の予測に対する根拠を示すものではありません。", ko: "모델 전체의 성능을 나타내는 지표이며, 개별 예측에 대한 근거를 나타내는 것이 아닙니다." },
+    C: { en: "学習の収束状況を示す情報であり、特徴量の寄与とは無関係です。", ko: "학습의 수렴 상황을 나타내는 정보이며, 특징량의 기여와는 무관합니다." },
+    D: { en: "入力特徴量の分布や欠損の状況を示すもので、個々の予測への寄与を表すものではありません。", ko: "입력 특징량의 분포나 결측 상황을 나타내는 것으로, 개별 예측에 대한 기여를 나타내는 것이 아닙니다." }
+  },
+  explanationAll: {
+    en: "BigQuery ML の ML.EXPLAIN_PREDICT は、予測値とあわせてその予測に対する各特徴量の寄与を行単位で返します。これにより個々の申込者ごとに「どの特徴量がどの方向にどれだけ効いたか」を提示できます。ML.EVALUATE はモデル全体の評価指標、ML.TRAINING_INFO は学習の収束状況、ML.FEATURE_INFO は入力の統計量であり、いずれも個別予測の根拠にはなりません。",
+    ko: "BigQuery ML의 ML.EXPLAIN_PREDICT는 예측값과 함께 그 예측에 대한 각 특징량의 기여를 행 단위로 반환합니다. 이를 통해 개별 신청자마다 \"어느 특징량이 어느 방향으로 얼마나 작용했는가\"를 제시할 수 있습니다. ML.EVALUATE는 모델 전체의 평가 지표, ML.TRAINING_INFO는 학습의 수렴 상황, ML.FEATURE_INFO는 입력의 통계량이며, 모두 개별 예측의 근거가 되지 않습니다."
+  },
+  refs: [],
+  keywords: [
+    ["個々の申込者に対する予測の根拠", "예측 한 건(행)의 근거 = 로컬 설명", "B(모델 전체 지표)"],
+    ["SQL から取得", "BigQuery ML 함수로", "—"],
+    ["各特徴量の寄与", "특징 기여도 = 어느 특징이 어느 방향으로 얼마나", "A 정답"],
+    ["各特徴量の統計量", "입력 데이터 통계(평균·결측 등) ≠ 모델이 그 특징을 얼마나 썼는지", "D(내 답)"]
+  ],
+  keywordNote: "“予測の根拠 / 寄与”는 모델의 판단을 설명하는 말이고, “統計量”은 입력 데이터를 요약하는 말입니다. 함수 이름에 EXPLAIN이 들어간 것만 설명 함수입니다.",
+  whyWrong: "<p><code>ML.FEATURE_INFO</code>의 “特徴量 + 重要度를 읽어 낸다”는 문구에 끌렸습니다. 하지만 이 함수가 돌려주는 것은 <b>입력 데이터의 통계</b>(최솟값·최댓값·평균·중앙값·고유값 수·결측 수)입니다. 모델이 그 특징을 예측에 얼마나 썼는지와는 무관하고, 특정 신청자 한 명의 예측과도 연결되지 않습니다.</p><pre><code>ML.FEATURE_INFO  “데이터가 어떻게 생겼나”(입력 통계, 모델 판단 아님)\nML.EXPLAIN_PREDICT “이 사람은 왜 이 결과인가”(행 단위 특징 기여도)</code></pre><p>섹션 1 정리 1.1 행에 “특징 통계 = ML.FEATURE_INFO”가 이미 있었는데, “통계”와 “기여”를 구분하지 못한 것이 원인입니다.</p>",
+  whyRight: "<p><mark><code>ML.EXPLAIN_PREDICT</code></mark>는 <code>ML.PREDICT</code>의 결과에 <b>행마다 특징 기여도(top_feature_attributions)</b>와 기준값(baseline_prediction_value)을 붙여 돌려줍니다.</p><pre><code>SELECT *\nFROM ML.EXPLAIN_PREDICT(\n  MODEL `proj.ds.credit_model`,\n  (SELECT * FROM `proj.ds.applicants`),\n  STRUCT(5 AS top_k_features))\n-- 신청자별: 예측값, 기준값, 상위 5개 특징의 기여(+/−)</code></pre><p>BigQuery ML 설명 함수는 범위로 나뉩니다.</p><pre><code>개별 예측(로컬)   ML.EXPLAIN_PREDICT   신청자 한 명의 근거\n모델 전체(전역)   ML.GLOBAL_EXPLAIN    전체적으로 중요한 특징(학습 시 enable_global_explain=TRUE)\n시계열 성분      ML.EXPLAIN_FORECAST  추세·계절성·공휴일 분해</code></pre>",
+  others: {
+    B: "<code>ML.EVALUATE</code>는 정밀도·재현율·AUC 같은 <b>모델 전체</b>의 성능 지표입니다. 특정 신청자의 예측이 왜 그렇게 나왔는지는 알 수 없습니다.",
+    C: "<code>ML.TRAINING_INFO</code>는 반복마다의 손실·학습률 등 <b>수렴 상황</b>입니다. 특징 기여와는 관계없습니다."
+  },
+  rules: [
+    ["개별 예측(신청자 한 명)의 근거를 SQL로", "ML.EXPLAIN_PREDICT(행 단위 특징 기여도)"],
+    ["모델 전체에서 중요한 특징", "ML.GLOBAL_EXPLAIN(enable_global_explain=TRUE로 학습)"],
+    ["시계열 예측의 성분 분해", "ML.EXPLAIN_FORECAST"],
+    ["모델 전체 성능 지표", "ML.EVALUATE"],
+    ["학습 수렴(반복별 손실)", "ML.TRAINING_INFO"],
+    ["입력 특징의 통계(평균·결측)", "ML.FEATURE_INFO(모델 판단 근거 아님)"]
+  ],
+  oneLine: "BigQuery ML에서 개별 신청자의 예측 근거를 SQL로 얻으려면 ML.EXPLAIN_PREDICT로 예측과 함께 행 단위 특징 기여도를 가져온다(ML.FEATURE_INFO는 입력 통계일 뿐).",
+  tip: "함수 이름에 EXPLAIN이 있어야 설명입니다. 個々 → EXPLAIN_PREDICT, 全体 → GLOBAL_EXPLAIN. 일본어: 寄与 = 기여, 根拠 = 근거, 申込者 = 신청자, 与信 = 여신, 統計量 = 통계량, 収束 = 수렴, 行単位 = 행 단위."
 }
 ];
