@@ -138,7 +138,7 @@ var GUIDES = [
   id: "s2",
   title: "2. 팀 내·팀 간 협업으로 데이터·모델 관리 (16%)",
   updated: "2026-12-10",
-  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311, 312, 313, 314, 315, 408, 409, 410, 411, 412],
+  related: [8, 9, 10, 11, 12, 13, 14, 15, 208, 209, 210, 211, 212, 213, 214, 215, 308, 309, 310, 311, 312, 313, 314, 315, 408, 409, 410, 411, 412, 413],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -147,7 +147,7 @@ var GUIDES = [
     <tr><td>1세트</td><td>8</td><td>2</td><td>1</td></tr>
     <tr><td>2세트</td><td>8</td><td>0</td><td>2</td></tr>
     <tr><td>3세트</td><td>8</td><td>0</td><td>1</td></tr>
-    <tr><td>4세트</td><td>5</td><td>1</td><td>1</td></tr>
+    <tr><td>4세트</td><td>6</td><td>1</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -164,7 +164,7 @@ var GUIDES = [
 <section>
   <h2>2.2 ノートブック（Gemini Enterprise Agent Platform Workbench、Colab Enterprise など）を使用したモデルのプロトタイピング (노트북으로 모델 프로토타이핑)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>노트북 환경 구축·실행 시 협업·보안 모범 사례<br><small>ノートブック環境の構築と実行時におけるコラボレーションとセキュリティのベスト プラクティスの適用</small></td><td>인터넷 금지 → <mark>외부 IP 없음 + Private Google Access</mark>(Google API만 내부 경로) + <mark>VPC Service Controls</mark>(반출 방지). Cloud NAT는 인터넷으로 <b>내보내는</b> 장치라 오답. 인증은 연결된 서비스 계정(키 JSON 배포 금지). <mark>Colab Enterprise</mark> = 노트북·런타임이 <b>프로젝트 리소스</b> → IAM·조직 정책, 런타임 템플릿으로 머신·네트워크 표준화(개인 Colab과 차이). 정지 잊음으로 GPU 비용 증가 + 수고 최소 → <mark>유휴 종료</mark>(무조작 시 자동 정지, 기본 활성·180분, 정지해도 디스크 보존·디스크 요금은 계속). 삭제·재생성 규칙·예산 알림·GPU 금지는 오답. 개발·프로덕션 환경 분리(프로덕션은 일부만) → <mark>프로젝트 분리 + 프로젝트 단위 IAM</mark>(프로젝트 = IAM·과금·할당량 경계). 이름 접두사·전원 편집자 + 신청제·SA 키 배포는 기술적 통제 아님. 노트북 코드 공유 + 이력 + 리뷰 + 여러 명 통합 → <mark>Git 리포지토리 + 풀 리퀘스트</mark>(Workbench JupyterLab Git 확장). .ipynb diff가 읽기 어려우므로 출력 제거 후 커밋·로직은 Python 모듈로 분리. 날짜별 사본·공유 드라이브 직접 편집·채팅은 오답</td><td><button class="qref" data-id="11">Q11</button> ✕ <button class="qref" data-id="15">Q15</button> <button class="qref" data-id="209">2세트 Q9</button> <button class="qref" data-id="310">3세트 Q10</button> <button class="qref" data-id="314">3세트 Q14</button></td></tr>
+    <tr><td>노트북 환경 구축·실행 시 협업·보안 모범 사례<br><small>ノートブック環境の構築と実行時におけるコラボレーションとセキュリティのベスト プラクティスの適用</small></td><td>인터넷 금지 → <mark>외부 IP 없음 + Private Google Access</mark>(Google API만 내부 경로) + <mark>VPC Service Controls</mark>(반출 방지). Cloud NAT는 인터넷으로 <b>내보내는</b> 장치라 오답. 인증은 연결된 서비스 계정(키 JSON 배포 금지). <mark>Colab Enterprise</mark> = 노트북·런타임이 <b>프로젝트 리소스</b> → IAM·조직 정책, 런타임 템플릿으로 머신·네트워크 표준화(개인 Colab과 차이). 정지 잊음으로 GPU 비용 증가 + 수고 최소 → <mark>유휴 종료</mark>(무조작 시 자동 정지, 기본 활성·180분, 정지해도 디스크 보존·디스크 요금은 계속). 삭제·재생성 규칙·예산 알림·GPU 금지는 오답. 개발·프로덕션 환경 분리(프로덕션은 일부만) → <mark>프로젝트 분리 + 프로젝트 단위 IAM</mark>(프로젝트 = IAM·과금·할당량 경계). 이름 접두사·전원 편집자 + 신청제·SA 키 배포는 기술적 통제 아님. 노트북 코드 공유 + 이력 + 리뷰 + 여러 명 통합 → <mark>Git 리포지토리 + 풀 리퀘스트</mark>(Workbench JupyterLab Git 확장). .ipynb diff가 읽기 어려우므로 출력 제거 후 커밋·로직은 Python 모듈로 분리. 날짜별 사본·공유 드라이브 직접 편집·채팅은 오답. 노트북 작업 대부분이 전처리·시각화이고 GPU는 학습에만 → <mark>Workbench는 CPU로 유지 + 학습만 GPU 커스텀 트레이닝 작업</mark>(실행 중에만 과금, 끝나면 반납). GPU 상시 가동·전부 GPU·전부 CPU(학습 시간 요건 미달)는 오답</td><td><button class="qref" data-id="11">Q11</button> ✕ <button class="qref" data-id="15">Q15</button> <button class="qref" data-id="209">2세트 Q9</button> <button class="qref" data-id="310">3세트 Q10</button> <button class="qref" data-id="314">3세트 Q14</button> <button class="qref" data-id="413">4세트 Q13</button></td></tr>
     <tr><td>Workbench·Colab Enterprise에서 PyTorch·sklearn·JAX로 모델 개발<br><small>Agent Platform Workbench または Colab Enterprise ノートブックでの一般的なフレームワーク（PyTorch、sklearn、JAX など）を使用したモデル開発</small></td><td>—</td><td>미출제</td></tr>
     <tr><td>노트북에서 Model Garden의 기반 모델·오픈소스 모델로 프로토타입<br><small>ノートブック環境における、Model Garden のさまざまな基盤モデルとオープンソースモデルを使用したプロトタイプモデルの作成</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
@@ -565,7 +565,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-10",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -662,7 +662,7 @@ var GUIDES = [
   <div class="tbl"><table><thead><tr><th>현재 이름</th><th>옛 이름</th><th>시험에서 보이는 형태·주의</th></tr></thead><tbody>
     <tr><td class="strong">Gemini Enterprise Agent Platform (Agent Platform)</td><td>Vertex AI</td><td>시험 가이드가 새 이름으로 표기. 모의고사·옛 문서의 “Vertex AI ○○” → “Agent Platform ○○”</td></tr>
     <tr><td class="strong">Agent Platform AutoML</td><td>Vertex AI AutoML</td><td>1.1, 3.1, 3.2</td></tr>
-    <tr><td class="strong">Agent Platform Workbench</td><td>Vertex AI Workbench</td><td>2.2. Colab Enterprise는 이름 그대로. アイドル シャットダウン = 유휴 종료, 停止忘れ = 정지를 잊음, 無操作 = 무조작, 予算アラート = 예산 알림(<button class="qref" data-id="209">2세트 Q9</button>)</td></tr>
+    <tr><td class="strong">Agent Platform Workbench</td><td>Vertex AI Workbench</td><td>2.2. Colab Enterprise는 이름 그대로. アイドル シャットダウン = 유휴 종료, 停止忘れ = 정지를 잊음, 無操作 = 무조작, 予算アラート = 예산 알림(<button class="qref" data-id="209">2세트 Q9</button>). 작업 환경과 학습 실행 환경 분리(<button class="qref" data-id="413">4세트 Q13</button>): トレーニング ジョブ = 트레이닝 작업, 投入 = 제출, アクセラレータ = 가속기, 常時稼働 = 상시 가동, アイドル時間 = 유휴 시간, 実行中だけ課金 = 실행 중에만 과금</td></tr>
     <tr><td class="strong">Agent Platform Pipelines</td><td>Vertex AI Pipelines</td><td>2.3, 3.1, 5.1. Kubeflow Pipelines(KFP)·TFX 파이프라인을 서버리스로 실행(<button class="qref" data-id="36">Q36</button>). KFP SDK = 영어 그대로, オーケストレーター = 오케스트레이터, 可観測性 = 관측 가능성, 再実行性 = 재실행성. 実行キャッシュ = 실행 캐시(<button class="qref" data-id="41">Q41</button>), 試行錯誤 = 시행착오, 引数 = 인수, 環境変数 = 환경 변수</td></tr>
     <tr><td class="strong">Experiments / ML Metadata</td><td>Vertex AI Experiments / Vertex ML Metadata</td><td>2.3. 문제집 표기는 “Experiments on Agent Platform（旧 Vertex AI Experiments）”(<button class="qref" data-id="12">Q12</button>). 再現性 = 재현성, 乱数シード = 난수 시드, ダイジェスト = 다이제스트(sha256), 非決定性 = 비결정성, ばらつき = 편차(<button class="qref" data-id="210">2세트 Q10</button>). 可変のタグ = 가변 태그(latest), 固定のバージョン タグ = 고정 버전 태그, 一意に定まる = 유일하게 정해지다, 依存関係 = 의존 관계(<button class="qref" data-id="238">2세트 Q38</button>). テーブル スナップショット = 테이블 스냅샷, オブジェクトのバージョニング = 객체 버전 관리, 系譜 = 계보, 比較可能性 = 비교 가능성(<button class="qref" data-id="215">2세트 Q15</button>). <mark>アーティファクト</mark> = artifact, メタデータ ストア = 메타데이터 저장소, 系譜グラフ = 계보 그래프, 遡る = 거슬러 올라가다, 標準出力 = 표준 출력(<button class="qref" data-id="243">2세트 Q43</button>)</td></tr>
     <tr><td class="strong">Agent Studio</td><td>Vertex AI Studio</td><td>문제집 해설 표기(공식 새 이름 확인 필요). 프롬프트 저장·비교(<button class="qref" data-id="323">3세트 Q23</button>): 段階的に考える = 단계적으로 생각하다(Chain-of-Thought), 思考の手順 = 사고 절차, 途中の推論 = 중간 추론, 手がかり = 단서</td></tr>
