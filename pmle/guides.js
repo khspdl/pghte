@@ -99,7 +99,7 @@ var GUIDES = [
   id: "s1",
   title: "1. 로우코드 AI 솔루션 구축 (13%)",
   updated: "2026-12-10",
-  related: [1, 2, 3, 4, 5, 6, 7, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305, 306, 307, 401, 402],
+  related: [1, 2, 3, 4, 5, 6, 7, 201, 202, 203, 204, 205, 206, 207, 301, 302, 303, 304, 305, 306, 307, 401, 402, 403],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -108,7 +108,7 @@ var GUIDES = [
     <tr><td>1세트</td><td>7</td><td>2</td><td>2</td></tr>
     <tr><td>2세트</td><td>7</td><td>1</td><td>1</td></tr>
     <tr><td>3세트</td><td>7</td><td>1</td><td>1</td></tr>
-    <tr><td>4세트</td><td>2</td><td>0</td><td>1</td></tr>
+    <tr><td>4세트</td><td>3</td><td>0</td><td>2</td></tr>
   </tbody></table></div>
 </section>
 
@@ -118,7 +118,7 @@ var GUIDES = [
     <tr><td>BigQuery ML 또는 Agent Platform AutoML에서 과제별 모델(분류·회귀·예측·클러스터링) 구축<br><small>BigQuery ML または Agent Platform AutoML における、ビジネス課題に応じた各種モデル（分類、回帰、予測、クラスタリングなど）の構築</small></td><td>시계열 예측(SQL만, 계절성·공휴일) → <mark>ARIMA_PLUS</mark>(외부 변수까지면 ARIMA_PLUS_XREG). 날짜를 숫자로 넣는 LINEAR_REG는 주기성을 못 잡음. 매장별처럼 여러 시계열은 <code>TIME_SERIES_ID_COL</code>. 라벨 없음 + <b>정해진 클래스</b>(긍정/부정/중립) → 원격 모델 + <mark>AI.GENERATE_TEXT</mark>(Gemini 프롬프트 분류). KMEANS는 클러스터의 의미를 보장하지 않음, 지도 학습(LOGISTIC_REG)은 라벨 필요. 분류 모델 평가: 임곗값별 재현율·위양성률 = <mark><code>ML.ROC_CURVE</code></mark>, 한 임곗값의 종합 지표 = <code>ML.EVALUATE</code>, 수렴 = <code>ML.TRAINING_INFO</code>, 특징 통계 = <code>ML.FEATURE_INFO</code>. 놓침 감소 = 임곗값 낮춤. 라벨 없음 + 그룹 수도 모름(데이터에서 그룹 <b>발견</b>) → <mark>KMEANS</mark>, k를 바꿔 <code>ML.EVALUATE</code>(Davies-Bouldin 지수, 낮을수록 좋음)로 비교, 해석은 <code>ML.CENTROIDS</code>(정해진 클래스면 KMEANS 오답, Q7). 라벨 있는 이진 분류(해지) + 표 형식 + <b>비선형 상호작용·정확도 중시</b> → <mark>BOOSTED_TREE_CLASSIFIER</mark>(경사 부스팅 결정 트리, 카테고리 자동 처리). 단순·해석 중시면 LOGISTIC_REG. LINEAR_REG = 회귀, KMEANS = 비지도, ARIMA_PLUS = 시계열이라 분류에 오답</td><td><button class="qref" data-id="1">Q1</button> <button class="qref" data-id="7">Q7</button> ✕ <button class="qref" data-id="201">2세트 Q1</button> △ <button class="qref" data-id="205">2세트 Q5</button> <button class="qref" data-id="401">4세트 Q1</button> △</td></tr>
     <tr><td>BigQuery ML로 특징량 엔지니어링·특징량 선택<br><small>BigQuery ML を使用した特徴量エンジニアリングまたは特徴量選択の実行</small></td><td>추론 때도 같은 전처리 → <mark>CREATE MODEL의 TRANSFORM 절</mark>(모델에 저장, ML.PREDICT가 자동 적용). 표준화·원-핫은 자동이라 비닝(ML.QUANTILE_BUCKETIZE)·교차(ML.FEATURE_CROSS)만 명시. SELECT 절·뷰는 추론 쪽 재현 책임이 남음</td><td><button class="qref" data-id="2">Q2</button></td></tr>
     <tr><td>BigQuery ML로 예측 생성<br><small>BigQuery ML を使用した予測の生成</small></td><td>시계열 모델 → <code>ML.FORECAST</code>(HORIZON·신뢰 구간), 그 외 모델 → <code>ML.PREDICT</code>. 성분 분해는 <code>ML.EXPLAIN_FORECAST</code>. BigQuery만으로 의미 검색 → <mark><code>AI.GENERATE_EMBEDDING</code>(옛 ML.GENERATE_EMBEDDING) + <code>VECTOR_SEARCH</code></mark>(대량이면 벡터 인덱스 = 근사 최근접 이웃, 없으면 전수 탐색). LIKE·KMEANS·ML.EVALUATE는 의미 검색 아님. 이미 있는 Agent Platform 엔드포인트를 SQL만으로(Python 없이) → <mark>리모트 모델(<code>CREATE MODEL ... REMOTE WITH CONNECTION ... OPTIONS(endpoint=...)</code>) + <code>ML.PREDICT</code></mark>(연결 서비스 계정에 호출 권한). BigQuery ML로 재구현(이중 관리)·내보내기 + Python·전량 사전 계산은 오답. 모델 파일(TensorFlow·ONNX)을 BigQuery 안에서 돌리면 모델 가져오기. 반대로 BigQuery ML 모델을 <b>저지연 온라인 추론(100ms)</b>에 → <mark><code>EXPORT MODEL</code>(Cloud Storage) → Agent Platform 엔드포인트 배포</mark>(또는 <code>model_registry='VERTEX_AI'</code>로 등록 후 배포. AutoML 계열·ARIMA_PLUS·리모트 모델은 대상 외). 매번 ML.PREDICT 쿼리는 초 단위, 사전 계산 테이블·<b>구체화된 뷰</b>는 결과 캐시라 임의 입력 불가</td><td><button class="qref" data-id="1">Q1</button> <button class="qref" data-id="202">2세트 Q2</button> <button class="qref" data-id="301">3세트 Q1</button> <button class="qref" data-id="304">3세트 Q4</button> ✕</td></tr>
-    <tr><td>Agent Platform AutoML로 모델 학습<br><small>Agent Platform AutoML を使用したモデルのトレーニング</small></td><td>자사 고유 클래스 + 라벨 이미지 + 전문 지식 없음 → <mark>AutoML 이미지 분류</mark>. 엣지 배포면 처음부터 <mark>AutoML Edge</mark>로 학습 → TensorFlow Lite 등으로 내보내기(Cloud 모델은 엣지로 못 내보냄). 데이터 분할: 시간 순서가 있는 데이터 → <mark>시계열 분할(Chronological)</mark>(오래된 → 학습, 최신 → 테스트). <b>기본값인 무작위 분할</b>은 미래 정보가 학습에 섞여 평가가 낙관적. 그룹이 겹치면 안 되면 수동 분할, 불균형이면 계층화. 평가 지표가 <b>비정상적으로 높고</b> 특징 하나가 중요도 압도적 → <mark>타깃 누수</mark> 의심, 예측 시점에 확정되지 않는 열(해지 절차 완료일 등) 제외. 학습 부족·특징 추가는 무관</td><td><button class="qref" data-id="6">Q6</button> ✕ <button class="qref" data-id="206">2세트 Q6</button> ✕ <button class="qref" data-id="305">3세트 Q5</button> △</td></tr>
+    <tr><td>Agent Platform AutoML로 모델 학습<br><small>Agent Platform AutoML を使用したモデルのトレーニング</small></td><td>자사 고유 클래스 + 라벨 이미지 + 전문 지식 없음 → <mark>AutoML 이미지 분류</mark>. 엣지 배포면 처음부터 <mark>AutoML Edge</mark>로 학습 → TensorFlow Lite 등으로 내보내기(Cloud 모델은 엣지로 못 내보냄). 데이터 분할: 시간 순서가 있는 데이터 → <mark>시계열 분할(Chronological)</mark>(오래된 → 학습, 최신 → 테스트). <b>기본값인 무작위 분할</b>은 미래 정보가 학습에 섞여 평가가 낙관적. 그룹이 겹치면 안 되면 수동 분할, 불균형이면 계층화. 평가 지표가 <b>비정상적으로 높고</b> 특징 하나가 중요도 압도적 → <mark>타깃 누수</mark> 의심, 예측 시점에 확정되지 않는 열(해지 절차 완료일 등) 제외. 학습 부족·특징 추가는 무관. <b>최적화 목표</b>: 이진 분류 기본값은 ROC-AUC 최대화, 양성 극소(1% 미만) + 놓침 최소화 → <mark>PR-AUC 최대화</mark>(ROC는 TN이 많으면 낙관적). 예산 노드 시간 증가·소수 클래스 삭제는 목표 대체 불가</td><td><button class="qref" data-id="6">Q6</button> ✕ <button class="qref" data-id="206">2세트 Q6</button> ✕ <button class="qref" data-id="305">3세트 Q5</button> △ <button class="qref" data-id="403">4세트 Q3</button> △</td></tr>
     <tr><td>BigQuery로 Gemini 모델 미세 조정<br><small>BigQuery を使用した Gemini モデルのファインチューニング</small></td><td>—</td><td>미출제</td></tr>
   </tbody></table></div>
 </section>
@@ -338,7 +338,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-10",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -414,7 +414,7 @@ var GUIDES = [
     <tr><td>F1 점수</td><td>정밀도·재현율의 조화 평균</td><td>둘 다 균형 있게, 불균형 데이터</td></tr>
     <tr><td>정확도(accuracy)</td><td>(TP + TN) / 전체</td><td>클래스가 균형일 때만. <b>불균형이면 오해 유발</b>(99% 음성이면 전부 음성 예측만으로 99%, <button class="qref" data-id="211">2세트 Q11</button>)</td></tr>
     <tr><td>ROC-AUC</td><td>임곗값 전체에서 TPR vs FPR</td><td>균형 데이터에서 모델 전체 비교</td></tr>
-    <tr><td><mark>PR-AUC</mark></td><td>임곗값 전체에서 정밀도 vs 재현율</td><td><b>양성이 드문 불균형 데이터</b>에서 ROC-AUC보다 적합</td></tr>
+    <tr><td><mark>PR-AUC</mark></td><td>임곗값 전체에서 정밀도 vs 재현율</td><td><b>양성이 드문 불균형 데이터</b>에서 ROC-AUC보다 적합. ROC의 위양성률 FP / (FP + TN)은 TN이 많으면 거의 안 움직여 낙관적, PR은 TN이 식에 없음(<button class="qref" data-id="403">4세트 Q3</button> △)</td></tr>
     <tr><td>로그 손실</td><td>예측 확률의 정확도</td><td>확률 자체를 써야 할 때(보정)</td></tr>
   </tbody></table></div>
   <p><b>임곗값 조정</b>: 분류 모델은 확률을 내고, 임곗값(기본 0.5)을 낮추면 재현율↑·정밀도↓, 높이면 반대. “모델은 그대로 두고 놓침을 줄이고 싶다” → <mark>임곗값을 낮춤</mark>. BigQuery ML에서 임곗값별 재현율·위양성률은 <code>ML.ROC_CURVE</code>로 확인(<button class="qref" data-id="201">2세트 Q1</button>). 오류 비용이 비대칭이면(예: 놓침이 오탐의 10배) <b>기대 비용 = FN × 10 + FP × 1</b>이 최소인 임곗값을 고름(<button class="qref" data-id="213">2세트 Q13</button>).</p>
@@ -434,7 +434,7 @@ var GUIDES = [
   <h2>5. 불균형 데이터</h2>
   <p>양성이 극히 적은 데이터(사기 0.1% 등)에서는 모델이 “전부 음성”만 예측해도 정확도가 높아 보입니다.</p>
   <div class="tbl"><table><thead><tr><th>대책</th><th>내용</th><th>주의</th></tr></thead><tbody>
-    <tr><td>지표 변경</td><td>정확도 대신 <mark>PR-AUC·재현율·F1</mark></td><td>첫 번째로 할 일(<button class="qref" data-id="211">2세트 Q11</button>). AutoML 표 형식은 최적화 목표를 PR-AUC 최대화로</td></tr>
+    <tr><td>지표 변경</td><td>정확도 대신 <mark>PR-AUC·재현율·F1</mark></td><td>첫 번째로 할 일(<button class="qref" data-id="211">2세트 Q11</button>). AutoML 표 형식은 최적화 목표를 PR-AUC 최대화로(기본값은 ROC-AUC, <button class="qref" data-id="403">4세트 Q3</button> △)</td></tr>
     <tr><td><mark>클래스 가중치</mark></td><td>소수 클래스 오류에 큰 벌점(BigQuery ML <code>AUTO_CLASS_WEIGHTS=TRUE</code>)</td><td>데이터를 바꾸지 않아 간단</td></tr>
     <tr><td>다운샘플링 + 가중치 보정</td><td>다수 클래스를 줄이고, 줄인 만큼 가중치를 키움</td><td>학습 시간 단축</td></tr>
     <tr><td>업샘플링·SMOTE</td><td>소수 클래스를 복제·합성</td><td>과적합 위험, <b>학습 데이터에만</b> 적용(검증·테스트는 원래 분포)</td></tr>
@@ -562,7 +562,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-10",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -583,6 +583,7 @@ var GUIDES = [
     <tr><td class="strong">classification / regression / forecasting / clustering</td><td><mark>分類</mark> / <mark>回帰</mark> / <mark>予測</mark> / <mark>クラスタリング</mark></td><td>주의: 가이드는 시계열 예측(forecasting)과 예측 생성(prediction) 모두 “予測”로 씀 → 문맥으로 구분</td></tr>
     <tr><td class="strong">gradient boosted trees (BOOSTED_TREE_CLASSIFIER)</td><td><mark>勾配ブースティング決定木</mark>(문제집 표기)</td><td>BigQuery ML 모델 이름은 영어 그대로(<button class="qref" data-id="401">4세트 Q1</button>). 非線形な相互作用 = 비선형 상호작용, 二値分類 = 이진 분류, 教師なし = 비지도, 線形回帰 = 선형 회귀, 精度を重視 = 정확도 중시</td></tr>
     <tr><td class="strong">structured output (response schema)</td><td>構造化された出力(문제집 표기) / 構造化出力(공식 표기 확인 필요)</td><td>Gemini 응답 형식을 JSON スキーマ로 강제(<button class="qref" data-id="402">4세트 Q2</button>). パース = 파싱, 下流のシステム = 하류 시스템, 対症療法 = 대증 요법, 決定的 = 결정적, 形式の揺れ = 형식 흔들림</td></tr>
+    <tr><td class="strong">optimization objective (AutoML)</td><td><mark>最適化の目標</mark>(문제집 표기)</td><td>AutoML 표 형식 학습 설정(<button class="qref" data-id="403">4세트 Q3</button>). PR 曲線下の面積 = PR-AUC, ROC 曲線下の面積 = ROC-AUC(既定 = 기본값), 陰性が支配的 = 음성이 지배적, 少数派クラス = 소수 클래스, 見逃し = 놓침, 予算ノード時間 = 예산 노드 시간, 二項分類 = 이항(이진) 분류</td></tr>
     <tr><td class="strong">time series forecasting (ARIMA_PLUS)</td><td><mark>時系列予測</mark> / <mark>祝日効果</mark> / <mark>季節性</mark></td><td>BigQuery ML ARIMA_PLUS·ML.FORECAST·holiday_region은 영어 그대로(<button class="qref" data-id="1">Q1</button>). 外れ値 = 이상값, 自己相関 = 자기 상관</td></tr>
     <tr><td class="strong">TRANSFORM clause / binning / feature cross</td><td><mark>TRANSFORM 句</mark> / <mark>ビン分割</mark>(ビニング) / <mark>特徴量クロス</mark></td><td>BigQuery ML 전처리를 모델에 저장(<button class="qref" data-id="2">Q2</button>). 標準化 = 표준화, ワンホット エンコーディング = 원-핫 인코딩</td></tr>
     <tr><td class="strong">Document AI Form Parser / specialized processor</td><td><mark>フォーム パーサー</mark> / <mark>特化型プロセッサ</mark></td><td>사전 학습(事前学習済み) 프로세서, 키-값(キーと値のペア) 추출(<button class="qref" data-id="3">Q3</button>). 帳票 = 서식 문서, 信頼度スコア = 신뢰도 점수</td></tr>
