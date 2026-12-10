@@ -184,7 +184,7 @@ var GUIDES = [
   id: "s3",
   title: "3. 프로토타입을 ML 모델로 확장 (21%)",
   updated: "2026-12-10",
-  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 416, 417, 418, 419, 420, 421, 422, 423],
+  related: [16, 17, 18, 19, 20, 21, 22, 23, 24, 25, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 416, 417, 418, 419, 420, 421, 422, 423, 424],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -193,7 +193,7 @@ var GUIDES = [
     <tr><td>1세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>2세트</td><td>10</td><td>2</td><td>4</td></tr>
     <tr><td>3세트</td><td>10</td><td>2</td><td>4</td></tr>
-    <tr><td>4세트</td><td>8</td><td>2</td><td>3</td></tr>
+    <tr><td>4세트</td><td>9</td><td>2</td><td>3</td></tr>
   </tbody></table></div>
 </section>
 
@@ -210,7 +210,7 @@ var GUIDES = [
 <section>
   <h2>3.2 モデルのトレーニング (모델 학습)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>Google Cloud(Cloud Storage, BigQuery)의 학습 데이터(표·텍스트·음성·이미지·동영상) 정리<br><small>Google Cloud（Cloud Storage、BigQuery など）上のトレーニング データ（表形式、テキスト、音声、画像、動画など）の整理</small></td><td>대규모 정형 학습 데이터 → <mark>BigQuery</mark>(SQL 결합·전처리, 학습에서 직접 읽기·내보내기), 파일(이미지·동영상·TFRecord) → Cloud Storage. Cloud SQL(OLTP)·Memorystore(캐시)·Firestore(문서)는 부적합. 데이터가 적어(800장) 평가가 분할 방식에 좌우 → <mark>k-겹 교차 검증</mark>(k번 학습·평가 평균, 불균형이면 층화, 같은 환자는 그룹 분할). 1회 홀드아웃·테스트 1%·같은 테스트 반복은 오답</td><td><button class="qref" data-id="23">Q23</button> <button class="qref" data-id="320">3세트 Q20</button> △</td></tr>
+    <tr><td>Google Cloud(Cloud Storage, BigQuery)의 학습 데이터(표·텍스트·음성·이미지·동영상) 정리<br><small>Google Cloud（Cloud Storage、BigQuery など）上のトレーニング データ（表形式、テキスト、音声、画像、動画など）の整理</small></td><td>대규모 정형 학습 데이터 → <mark>BigQuery</mark>(SQL 결합·전처리, 학습에서 직접 읽기·내보내기), 파일(이미지·동영상·TFRecord) → Cloud Storage. Cloud SQL(OLTP)·Memorystore(캐시)·Firestore(문서)는 부적합. 데이터가 적어(800장) 평가가 분할 방식에 좌우 → <mark>k-겹 교차 검증</mark>(k번 학습·평가 평균, 불균형이면 층화, 같은 환자는 그룹 분할). 1회 홀드아웃·테스트 1%·같은 테스트 반복은 오답. 대규모(1조 행) 로그에서 학습 데이터 <b>샘플링</b> → 무작위 추출 기본 + 목적 변수 불균형이면 <mark>층화 샘플링</mark>(클래스별 비율 제어) + 추출 후 <mark>모집단 대표성 검증</mark>(특징 분포 비교). 앞부분 연속 추출·목적 변수 상위 선별(편향)·무조건 전체(체감 효과)는 오답</td><td><button class="qref" data-id="23">Q23</button> <button class="qref" data-id="320">3세트 Q20</button> △ <button class="qref" data-id="424">4세트 Q24</button></td></tr>
     <tr><td>여러 소스의 정형·비정형 데이터를 학습 파이프라인에 수집<br><small>さまざまなソースからの構造化データと非構造化データのトレーニング パイプラインへの取り込み</small></td><td>Cloud SQL·CSV·외부 API를 BigQuery로 모아 결합(Cloud SQL은 연합 쿼리·Datastream, CSV는 로드·외부 테이블). 일일 갱신은 예약 쿼리·Dataform·Airflow로 자동화</td><td><button class="qref" data-id="23">Q23</button></td></tr>
     <tr><td>여러 SDK로 학습(커스텀 트레이닝, GKE의 Kubeflow, AutoML, 표 형식 워크플로)<br><small>さまざまなソフトウェア開発キット（SDK）を使用したモデルのトレーニング（Agent Platform カスタム トレーニング、GKE 上の Kubeflow、Agent Platform AutoML、表形式ワークフローなど）と、Google Cloud でのトレーニングの整理</small></td><td>기존 Kubeflow·GKE 자산 유지 + GPU를 다른 워크로드와 공유 → <mark>GKE의 Kubeflow</mark>. 클러스터 관리 없이 학습만·운영 부담 최소 → Agent Platform 커스텀 트레이닝·Pipelines(KFP 그대로). Cloud Run·단일 VM·SQL 전면 이전은 오답. 기존 코드가 <b>Ray</b> + 관리형 → <mark>Ray on Agent Platform</mark>(Beam·Spark로 재작성 X). 기존 scikit-learn 등 표준 프레임워크 Python 패키지 + 변경 최소 + 관리형 → <mark>커스텀 트레이닝 + 사전 빌드 학습 컨테이너</mark>(비표준이면 커스텀 컨테이너). SQL 재작성·Cloud Run 서비스·VM 직접은 오답</td><td><button class="qref" data-id="22">Q22</button> <button class="qref" data-id="25">Q25</button> <button class="qref" data-id="224">2세트 Q24</button></td></tr>
     <tr><td>학습 실패 문제 해결<br><small>ML モデルのトレーニング失敗のトラブルシューティング</small></td><td>첫 단계 OOM → <mark>배치 크기 축소 + 스트리밍 입력(tf.data)</mark>, 그다음 머신 메모리 증설. 학습률·에포크는 메모리와 무관(NaN 손실이면 학습률). 입력 병목이면 prefetch·병렬 읽기. 학습 손실↓·검증 손실↑ → <mark>과적합</mark>: 정규화(L1·L2)·드롭아웃·조기 종료·데이터 증강(모델 키우기·학습률 증가·검증 데이터 혼입은 오답). 둘 다 높으면 과소적합, 진동·NaN이면 학습률. GPU 사용률 낮음 + 읽기 대기(입력 병목) → <mark>샤드 병렬 읽기 + prefetch</mark>(tf.data interleave·병렬 map·AUTOTUNE). GPU 교체·배치 1·에포크 증가는 오답. 학습 <b>초기에만</b> 손실 발산 + 후반 안정 + 빠른 수렴 → <mark>학습률 워밍업 + 감쇠 스케줄</mark>(작게 시작해 올리고 점점 낮춤). 최대 학습률 고정·배치 1·에포크 증가는 오답. 회귀에서 MSE 손실 때문에 예측이 <b>이상치에 끌려감</b>(제곱으로 큰 오차가 손실 지배) → <mark>MAE·Huber 손실</mark>로 변경(또는 목적 변수 로그 변환). 학습률↓·에포크↑는 손실 모양 그대로, 모델 확대는 이상치 과적합. 손실이 갑자기 <b>NaN</b> + 기울기가 극단적으로 큼(<b>기울기 폭주</b>, RNN·깊은 망) → <mark>기울기 클리핑</mark>(노름이 임곗값 초과 시 축소) + 학습률↓. 층 추가(증폭 악화)·배치 확대(간접)·평가 지표 변경(학습 무관)은 오답</td><td><button class="qref" data-id="17">Q17</button> △ <button class="qref" data-id="216">2세트 Q16</button> △ <button class="qref" data-id="223">2세트 Q23</button> △ <button class="qref" data-id="317">3세트 Q17</button> △ <button class="qref" data-id="417">4세트 Q17</button> △ <button class="qref" data-id="418">4세트 Q18</button> △</td></tr>
@@ -340,7 +340,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-10",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410, 412, 414, 416, 417, 418, 419, 420, 421, 422, 423],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410, 412, 414, 416, 417, 418, 419, 420, 421, 422, 423, 424],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -381,6 +381,7 @@ var GUIDES = [
     <tr><td><mark>시계열 분할</mark></td><td>과거로 학습, 미래로 검증(무작위 분할 금지)</td><td>무작위로 섞으면 미래 정보가 학습에 섞임. AutoML 표 형식은 기본이 무작위 → 시계열 분할 지정(<button class="qref" data-id="206">2세트 Q6</button> ✕)</td></tr>
     <tr><td>그룹 분할</td><td>같은 사용자·환자의 데이터는 한쪽에만</td><td>같은 사람이 양쪽에 있으면 암기만으로 높은 점수. <b>중복 행</b>도 같은 원리 → 분할 <b>전에</b> 중복 제거(<button class="qref" data-id="315">3세트 Q15</button> △)</td></tr>
     <tr><td>k-겹 교차 검증</td><td>데이터를 k개로 나눠 돌아가며 검증</td><td>데이터가 적어 평가가 분할 방식에 좌우될 때 평가 안정화(평균 ± 표준편차). 불균형이면 <mark>층화 k-겹</mark>. 1회 홀드아웃·테스트 극소·같은 테스트 반복은 무효(<button class="qref" data-id="320">3세트 Q20</button> △)</td></tr>
+    <tr><td>샘플링(대규모 데이터 축소)</td><td>무작위 추출 기본, 불균형이면 <mark>층화 샘플링</mark></td><td>추출 후 모집단 대표성 검증(특징 분포 비교). 앞부분만 자르기·목적 변수로 선별은 체계적 편향. 소수 클래스를 늘렸으면 학습 가중치 보정·평가는 원래 비율(<button class="qref" data-id="424">4세트 Q24</button>)</td></tr>
     <tr><td>고정 평가 데이터셋(골든 세트)</td><td>모델 비교용으로 정해 둔 한 벌의 평가 데이터(버전 관리)</td><td>여러 사람·여러 버전의 모델을 <b>같은 잣대</b>로 비교. 사람마다 다른 평가 데이터의 결과를 평균하면 비교 불가, 갱신하면 과거 모델도 재측정(<button class="qref" data-id="412">4세트 Q12</button> ✕)</td></tr>
     <tr><td><mark>데이터 누수</mark>(leakage)</td><td>예측 시점에 알 수 없는 정보가 특징에 들어감</td><td>“검증 정확도가 비정상적으로 높다 / 프로덕션에서 급락” → 누수 의심. 특징 중요도가 열 하나에 몰리면 그 열부터 점검(<button class="qref" data-id="305">3세트 Q5</button> △)</td></tr>
   </tbody></table></div>
@@ -553,6 +554,7 @@ var GUIDES = [
     <tr><td>드롭아웃 / 조기 종료</td><td>ドロップアウト / 早期終了(문제집 표기, <button class="qref" data-id="216">2세트 Q16</button>. 문서에 따라 早期停止)</td></tr>
     <tr><td>탐색적 데이터 분석 / 결측 / 이상치 / 상관</td><td><mark>探索的データ分析（EDA）</mark> / 欠損 / 外れ値 / 相関(<button class="qref" data-id="309">3세트 Q9</button>. 素性 = 성질, 手戻り = 재작업) / 重複 = 중복, 汎化性能 = 일반화 성능, 過大評価 = 과대평가(<button class="qref" data-id="315">3세트 Q15</button>)</td></tr>
     <tr><td>k-겹 교차 검증 / 홀드아웃 / 층화</td><td>k 分割交差検証 / ホールドアウト / 層化(<button class="qref" data-id="320">3세트 Q20</button>)</td></tr>
+    <tr><td>층화 샘플링 / 모집단 / 단순 무작위 추출 / 체계적 편향</td><td>層化サンプリング / 母集団 / 単純無作為抽出 / 系統的な偏り(<button class="qref" data-id="424">4세트 Q24</button>, 逓減 = 체감)</td></tr>
     <tr><td>데이터 누수</td><td>データ漏洩 / リーク(확인 필요, 문제집은 リーク·混入. 타깃 누수 = ターゲット リーク, 목적 변수 = 目的変数, <button class="qref" data-id="305">3세트 Q5</button>)</td></tr>
     <tr><td>시점 조회 / 시점 정합</td><td>ポイントインタイム ルックアップ / 時点整合(<button class="qref" data-id="208">2세트 Q8</button>)</td></tr>
     <tr><td>시계열 분할 / 무작위 분할</td><td>時系列分割(Chronological split) / ランダム分割(<button class="qref" data-id="206">2세트 Q6</button>)</td></tr>
