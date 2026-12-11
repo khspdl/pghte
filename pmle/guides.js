@@ -306,8 +306,8 @@ var GUIDES = [
 {
   id: "s6",
   title: "6. AI 솔루션 모니터링 (13%)",
-  updated: "2026-12-09",
-  related: [45, 46, 47, 48, 49, 50, 228, 245, 246, 247, 248, 249, 250, 345, 346, 347, 348, 349, 350],
+  updated: "2026-12-11",
+  related: [45, 46, 47, 48, 49, 50, 228, 245, 246, 247, 248, 249, 250, 345, 346, 347, 348, 349, 350, 445],
   html: `
 <section>
   <h2>0. 이 섹션</h2>
@@ -316,6 +316,7 @@ var GUIDES = [
     <tr><td>1세트</td><td>6</td><td>1</td><td>1</td></tr>
     <tr><td>2세트</td><td>6</td><td>2</td><td>0</td></tr>
     <tr><td>3세트</td><td>6</td><td>0</td><td>0</td></tr>
+    <tr><td>4세트</td><td>1</td><td>0</td><td>1</td></tr>
   </tbody></table></div>
 </section>
 
@@ -331,7 +332,7 @@ var GUIDES = [
 <section>
   <h2>6.2 AI ソリューションのモニタリング、テスト、トラブルシューティング (AI 솔루션 모니터링·테스트·문제 해결)</h2>
   <div class="tbl"><table><thead><tr><th>출제 항목</th><th>핵심 개념·판단 기준</th><th>노트 문제</th></tr></thead><tbody>
-    <tr><td>Model Monitoring으로 프로덕션 모델의 지속 평가 지표<br><small>Gemini Enterprise Agent Platform における Model Monitoring の設定と活用による、本番環境モデルの継続評価指標の確立</small></td><td>프로덕션 입력 분포 지속 감시 + 알림 → <mark>Model Monitoring</mark>: 요청·응답 샘플링 → 특징별 분포 계산 → 기준과의 통계적 거리(범주형 L-infinity, 수치형 Jensen-Shannon)가 특징별 임곗값 초과 시 알림(이메일·Cloud Monitoring·Pub/Sub) → 재학습 트리거(Q39). CPU 지표·수동 로그 분석·정기 재학습은 분포 감지 아님. 분석용 입력·예측 축적은 엔드포인트 요청 / 응답 로깅 → BigQuery(<button class="qref" data-id="228">2세트 Q28</button>, 섹션 4로 집계). 정답 라벨이 늦어 정확도 실시간 추적 불가 → <mark>입력 특징량 분포(데이터 드리프트) + 예측 분포(예측 드리프트)</mark>를 라벨 없는 대리 신호로 감시, 임곗값 초과 시 알림·재학습. 지연·오류율·처리량은 서비스 건전성일 뿐. 알림을 확실히 알아차리게 → <mark>알림 채널 여러 개 등록 + 심각도별 정책 분리(긴급만 온콜, 정보성은 채팅·메일)</mark>. 임곗값 극단 하향(오보 → 알림 피로)·메일 1곳·알림 끄고 대시보드는 오답. 특정 조건(야간 촬영 등)에서만 열화, 전체 지표로는 안 보임 → <mark>세그먼트(슬라이스)별 지표 집계·감시</mark>(이미지 모델은 Model Monitoring 표 형식 대상 밖 → 요청/응답 로깅 → BigQuery 세그먼트 집계 → Cloud Monitoring). 전체 지표 빈도↑·버전 비교·지연 감시는 오답. 하루 수억 건 + 감시 비용 과대 → <mark>샘플링 비율 지정</mark>(대표 표본으로 분포 평가, + 중요 특징 한정·실행 빈도 적정화). 감시 끄기·연 1회·건수 적은 특징만은 오답. 수백 특징 전부 알림 → 통지 과다로 중요한 변화가 묻힘 → <mark>예측 기여도 큰 특징으로 감시 한정 + 평상시 변동 폭 실측 기반 특징별 임곗값</mark>. 임곗값 일괄 하향·알림 전부 끄기·전사 메일링 리스트는 오답. 프로덕션 예측에 명백한 이상(긴급) → 초동은 <mark>직전 정상 버전으로 롤백해 영향 멈추기 → 원인 조사 → 항구 대책</mark>(구 버전을 엔드포인트에 남겨 트래픽 배분만 되돌림, 4.1). 가동한 채 조사·재학습(초동엔 느림)·레플리카 증가는 오답</td><td><button class="qref" data-id="45">Q45</button> <button class="qref" data-id="246">2세트 Q46</button> <button class="qref" data-id="249">2세트 Q49</button> ✕ <button class="qref" data-id="250">2세트 Q50</button> <button class="qref" data-id="345">3세트 Q45</button> <button class="qref" data-id="346">3세트 Q46</button> <button class="qref" data-id="348">3세트 Q48</button></td></tr>
+    <tr><td>Model Monitoring으로 프로덕션 모델의 지속 평가 지표<br><small>Gemini Enterprise Agent Platform における Model Monitoring の設定と活用による、本番環境モデルの継続評価指標の確立</small></td><td>프로덕션 입력 분포 지속 감시 + 알림 → <mark>Model Monitoring</mark>: 요청·응답 샘플링 → 특징별 분포 계산 → 기준과의 통계적 거리(범주형 L-infinity, 수치형 Jensen-Shannon)가 특징별 임곗값 초과 시 알림(이메일·Cloud Monitoring·Pub/Sub) → 재학습 트리거(Q39). CPU 지표·수동 로그 분석·정기 재학습은 분포 감지 아님. 분석용 입력·예측 축적은 엔드포인트 요청 / 응답 로깅 → BigQuery(<button class="qref" data-id="228">2세트 Q28</button>, 섹션 4로 집계). 정답 라벨이 늦어 정확도 실시간 추적 불가 → <mark>입력 특징량 분포(데이터 드리프트) + 예측 분포(예측 드리프트)</mark>를 라벨 없는 대리 신호로 감시, 임곗값 초과 시 알림·재학습. 지연·오류율·처리량은 서비스 건전성일 뿐. 알림을 확실히 알아차리게 → <mark>알림 채널 여러 개 등록 + 심각도별 정책 분리(긴급만 온콜, 정보성은 채팅·메일)</mark>. 임곗값 극단 하향(오보 → 알림 피로)·메일 1곳·알림 끄고 대시보드는 오답. 특정 조건(야간 촬영 등)에서만 열화, 전체 지표로는 안 보임 → <mark>세그먼트(슬라이스)별 지표 집계·감시</mark>(이미지 모델은 Model Monitoring 표 형식 대상 밖 → 요청/응답 로깅 → BigQuery 세그먼트 집계 → Cloud Monitoring). 전체 지표 빈도↑·버전 비교·지연 감시는 오답. 하루 수억 건 + 감시 비용 과대 → <mark>샘플링 비율 지정</mark>(대표 표본으로 분포 평가, + 중요 특징 한정·실행 빈도 적정화). 감시 끄기·연 1회·건수 적은 특징만은 오답. 수백 특징 전부 알림 → 통지 과다로 중요한 변화가 묻힘 → <mark>예측 기여도 큰 특징으로 감시 한정 + 평상시 변동 폭 실측 기반 특징별 임곗값</mark>. 임곗값 일괄 하향·알림 전부 끄기·전사 메일링 리스트는 오답. 프로덕션 예측에 명백한 이상(긴급) → 초동은 <mark>직전 정상 버전으로 롤백해 영향 멈추기 → 원인 조사 → 항구 대책</mark>(구 버전을 엔드포인트에 남겨 트래픽 배분만 되돌림, 4.1). 가동한 채 조사·재학습(초동엔 느림)·레플리카 증가는 오답. 감시 설계 전체 = <mark>4계층 모두</mark>: 인프라(지연·오류율·사용률, Cloud Monitoring·Logging)·데이터(입력 분포·결측, Model Monitoring)·모델(예측 분포·정확도·공정성)·비즈니스(성과 지표, BigQuery). 층마다 잡는 문제·시점이 달라 인프라만·인프라를 기반 팀에 위임·입력 분포를 상류 책임으로 제외는 오답</td><td><button class="qref" data-id="45">Q45</button> <button class="qref" data-id="246">2세트 Q46</button> <button class="qref" data-id="249">2세트 Q49</button> ✕ <button class="qref" data-id="250">2세트 Q50</button> <button class="qref" data-id="345">3세트 Q45</button> <button class="qref" data-id="346">3세트 Q46</button> <button class="qref" data-id="348">3세트 Q48</button> <button class="qref" data-id="445">4세트 Q45</button> △</td></tr>
     <tr><td>학습-서빙 스큐·데이터 드리프트·콘셉트 드리프트·특징 기여도 드리프트 모니터링<br><small>一般的な問題（トレーニング サービング スキュー、データドリフト、コンセプト ドリフト、特徴アトリビューションのドリフトなど）のモニタリング</small></td><td><mark>스큐 감지</mark> = 기준이 <b>학습 데이터</b> 분포 / <mark>드리프트 감지</mark> = 기준이 <b>이전 기간 프로덕션</b> 분포(학습 데이터 없어도 가능) / 특징 기여도 드리프트 = 특징 기여도 변화. 원인이 전처리 차이면 공통화(Q38), 실제 분포 변화면 재학습(Q39). <mark>콘셉트 드리프트</mark> = 입력 분포는 그대로인데 <b>입력과 정답의 관계 P(y|x)가 변함</b>(예: 경기 후퇴로 같은 속성 고객의 디폴트율 상승) → 입력 분포 감시로는 못 잡고 <b>실측 라벨로 정확도를 계속 평가</b>, 최근 라벨 데이터로 재학습. <mark>특징 기여도 드리프트</mark> = 입력 통계량은 그대로인데 각 특징의 예측 기여 비중(판단 근거)이 바뀜 → 기여도 분포 변화 감시(설명 설정 필요, 표 형식 모델, 라벨 없이 조기 경보). 현상 이름을 물으면 콘셉트 드리프트(Q46), 감시 방법을 물으면 기여도(Q49). <mark>기준선 선택</mark>: 스큐(학습 vs 프로덕션) → <mark>학습 데이터셋</mark>, 드리프트(시간 변화) → 과거 일정 기간 프로덕션. 비교는 입력끼리(테스트 예측 결과 = 출력이라 불가, 합성 데이터 무의미). 예상 밖 범주 값·결측 급증 감지 → 1차 원인은 <mark>상류 데이터 수집·송신 앱의 사양 변경</mark>(배포된 가중치는 운영 중 불변). Dataflow·BigQuery 변경 이력·릴리스 기록을 Cloud Audit Logs와 대조해 기점 특정. 가중치 열화·레플리카·지연은 오답</td><td><button class="qref" data-id="45">Q45</button> <button class="qref" data-id="46">Q46</button> ✕ <button class="qref" data-id="49">Q49</button> <button class="qref" data-id="245">2세트 Q45</button> ✕ <button class="qref" data-id="349">3세트 Q49</button></td></tr>
     <tr><td>생성 AI 모니터링·테스트·평가<br><small>生成 AI ソリューションのモニタリング、テスト、評価</small></td><td>품질 지속 평가·열화 조기 감지 → <mark>오프라인</mark>: 고정 평가 데이터셋(대표 질문 + 평가 관점)으로 정기 자동 평가(Gen AI evaluation service: 계산 지표 + LLM-as-a-judge, Q14) + <mark>온라인</mark>: 사용자 피드백 지표 추적. RAG는 검색 관련성과 근거 충실성을 나눠 봄. 토큰 수·문서 건수·CPU는 내용 지표가 아니라 오답. RAG 응답이 근거에 기반하는지 지속 확인 → <mark>근거 충실성(groundedness)</mark>: 응답 주장과 참조 근거를 대조해 <mark>근거에 없는 주장 비율</mark> 추적(질문·문서·응답을 BigQuery에 축적 → 자동 평가 + 사람 샘플 검토). 글자 수·링크 수·지연·문서 크기는 오답, Model Monitoring은 표 형식용이라 이 용도 불가</td><td><button class="qref" data-id="50">Q50</button> <button class="qref" data-id="347">3세트 Q47</button></td></tr>
   </tbody></table></div>
@@ -342,7 +343,7 @@ var GUIDES = [
   id: "ml",
   title: "ML 기초 (지표·과적합·불균형·누수 등)",
   updated: "2026-12-11",
-  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410, 412, 414, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 438],
+  related: [1, 2, 4, 14, 16, 17, 18, 19, 20, 21, 28, 33, 34, 38, 39, 45, 46, 47, 48, 49, 50, 201, 205, 206, 208, 211, 213, 216, 217, 218, 219, 220, 221, 222, 223, 225, 245, 246, 302, 305, 309, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 334, 347, 350, 401, 402, 403, 404, 406, 407, 408, 409, 410, 412, 414, 416, 417, 418, 419, 420, 421, 422, 423, 424, 425, 438, 445],
   html: `
 <section>
   <h2>0. 이 가이드</h2>
@@ -514,6 +515,7 @@ var GUIDES = [
     <tr><td>예측 드리프트</td><td>모델 출력(예측) 분포</td><td>예측 분포 감시(라벨 불필요, 라벨이 늦을 때 입력 분포와 함께 대리 신호, <button class="qref" data-id="246">2세트 Q46</button>)</td><td>원인 조사·재학습</td></tr>
     <tr><td>특징 기여도 드리프트</td><td>각 특징의 예측 기여 비중</td><td>기여도 분포 감시(<button class="qref" data-id="49">Q49</button>)</td><td>원인 조사(조기 경보)</td></tr>
   </tbody></table></div>
+  <p><b>감시 4계층</b>(<button class="qref" data-id="445">4세트 Q45</button> △): 인프라(지연·오류율·사용률) → 데이터(입력 분포, 라벨 없이 가장 이른 신호) → 모델(예측 분포·정확도·공정성) → 비즈니스(성과, 가장 늦음). 층마다 잡는 문제와 시점이 달라 모두 감시합니다. 인프라가 정상이어도 모델은 조용히 틀릴 수 있습니다.</p>
 </section>
 
 <section>
@@ -579,7 +581,7 @@ var GUIDES = [
   id: "ja",
   title: "일본어 용어집 (시험 표기)",
   updated: "2026-12-11",
-  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 420, 421, 422, 423, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444],
+  related: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19, 20, 21, 24, 25, 26, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 201, 202, 203, 204, 205, 206, 207, 208, 209, 210, 211, 212, 213, 214, 215, 216, 217, 218, 219, 220, 221, 222, 223, 224, 225, 226, 227, 228, 229, 230, 231, 232, 233, 234, 235, 236, 237, 238, 239, 240, 241, 242, 243, 244, 245, 246, 247, 248, 249, 250, 301, 302, 303, 304, 305, 306, 307, 308, 309, 310, 311, 312, 313, 314, 315, 316, 317, 318, 319, 320, 321, 322, 323, 324, 325, 326, 327, 328, 329, 330, 331, 332, 333, 334, 335, 336, 337, 338, 339, 340, 341, 342, 343, 344, 345, 346, 347, 348, 349, 350, 401, 402, 403, 404, 405, 406, 407, 408, 409, 410, 411, 412, 413, 414, 415, 416, 420, 421, 422, 423, 425, 426, 427, 428, 429, 430, 431, 432, 433, 434, 435, 436, 437, 438, 439, 440, 441, 442, 443, 444, 445],
   html: `
 <section>
   <h2>0. 읽는 법</h2>
@@ -684,7 +686,7 @@ var GUIDES = [
     <tr><td class="strong">Agent Studio</td><td>Vertex AI Studio</td><td>문제집 해설 표기(공식 새 이름 확인 필요). 프롬프트 저장·비교(<button class="qref" data-id="323">3세트 Q23</button>): 段階的に考える = 단계적으로 생각하다(Chain-of-Thought), 思考の手順 = 사고 절차, 途中の推論 = 중간 추론, 手がかり = 단서</td></tr>
     <tr><td class="strong">Agent Platform Feature Store</td><td>Vertex AI Feature Store</td><td>2.1, 4.2. 새 구조는 BigQuery가 오프라인 스토어(PDE 노트 참고). 팀 간 공유(<button class="qref" data-id="313">3세트 Q13</button>): <mark>特徴量レジストリ</mark>(문제집 표기, 공식 표기 확인 필요) = feature registry, 計算元 = 계산 원천, 更新頻度 = 갱신 빈도, 再利用 = 재사용, 共有ドライブ = 공유 드라이브, 担保 = 담보(보장)</td></tr>
     <tr><td class="strong">Model Registry</td><td>Vertex AI Model Registry</td><td>4.1. 별칭 = エイリアス, バージョン管理(<button class="qref" data-id="32">Q32</button>). 프로젝트 간 공유(<button class="qref" data-id="434">4세트 Q34</button>): 二重管理 = 이중 관리, 一箇所で管理 = 한 곳에서 관리, 権限を付与 = 권한 부여, 公開バケット = 공개 버킷, 環境の分離 = 환경 분리, 統制 = 통제, 実体 = 실체</td></tr>
-    <tr><td class="strong">Model Monitoring</td><td>Vertex AI Model Monitoring</td><td>6.2. 문제집 “Model Monitoring on Agent Platform（旧 Vertex AI Model Monitoring）”(<button class="qref" data-id="45">Q45</button>). 乖離 = 괴리, スキュー検知 = 스큐 감지, 統計的な距離 = 통계적 거리, アラート ポリシー = 알림 정책</td></tr>
+    <tr><td class="strong">Model Monitoring</td><td>Vertex AI Model Monitoring</td><td>6.2. 문제집 “Model Monitoring on Agent Platform（旧 Vertex AI Model Monitoring）”(<button class="qref" data-id="45">Q45</button>). 乖離 = 괴리, スキュー検知 = 스큐 감지, 統計的な距離 = 통계적 거리, アラート ポリシー = 알림 정책. 감시 계층(<button class="qref" data-id="445">4세트 Q45</button>): 層 = 계층, 体系的 = 체계적, 成果指標 = 성과 지표, 兆候 = 징후, 予兆 = 예조, 基盤チーム = 기반 팀, 上流の責務 = 상류 책무, 公平性 = 공정성, 見落とし = 놓침</td></tr>
     <tr><td class="strong">Gemini Enterprise Agent Platform Inference</td><td>Vertex AI Prediction(예측). 문제집 표기 “Agent Platform Inference（旧 Vertex AI Prediction）”(<button class="qref" data-id="26">Q26</button>), 공식 문서 확인 필요</td><td>4.2, 6.1</td></tr>
     <tr><td class="strong">Ray on Gemini Enterprise Agent Platform</td><td>Ray on Vertex AI</td><td>5.1. 문제집 표기는 “Ray on Agent Platform（旧 Ray on Vertex AI）”. 強化学習 = 강화 학습, 分散協調 = 분산 협조(<button class="qref" data-id="25">Q25</button>)</td></tr>
     <tr><td class="strong">Managed Service for Apache Airflow</td><td>Cloud Composer</td><td>5.1. 일본어 문서 “Cloud Composer は Managed Service for Apache Airflow に進化します”. 문제집 “Managed Service for Apache Airflow（旧 Cloud Composer）”(<button class="qref" data-id="37">Q37</button>). オペレーター = 오퍼레이터, 運用ノウハウ = 운영 노하우, 移行コスト = 이전 비용</td></tr>
