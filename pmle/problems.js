@@ -11121,7 +11121,7 @@ var PROBLEMS = [
     ["店舗の数だけ別々のモデル", "가능하지만 유지 보수 부담 → 비효율", "A 오답"],
     ["合計して 1 本に集約 / 列をすべて削除", "매장별 요건·계열 구분이 사라짐", "B, C 오답"]
   ],
-  keywordNote: "일본어: 系列を識別する列 = 시계열 ID 열(time series identifier column, 공식 표기 確認 필요), 時刻を表す列 = 시간 열(timestamp column), 予測の対象期間 = 예측 기간(forecast horizon), 日次売上 = 일별 매출, 集約 = 집약, 保守 = 유지 보수",
+  keywordNote: "일본어: 系列を識別する列 = 시계열 ID 열(time series identifier column, 공식 표기 확인 필요), 時刻を表す列 = 시간 열(timestamp column), 予測の対象期間 = 예측 기간(forecast horizon), 日次売上 = 일별 매출, 集約 = 집약, 保守 = 유지 보수",
   whyWrong: "",
   whyRight: "<p>여러 계열이 한 테이블에 섞인 <b>긴 형식(long format)</b> 데이터에서 AutoML 예측 모델은 세 가지를 알아야 합니다.</p><pre><code>store_id | date       | sales\nS01      | 2026-12-01 | 120\nS02      | 2026-12-01 |  80\nS01      | 2026-12-02 | 130 ...\n\n① 시계열 ID 열  = store_id  → 어느 계열(매장)인가\n② 시간 열       = date      → 언제인가(일 단위)\n③ 예측 기간     = 30         → 몇 기 앞까지 예측(forecast horizon)\n(+ 타깃 열 = sales)</code></pre><p>이 셋을 지정하면 <mark>모델 하나</mark>가 모든 매장의 패턴을 함께 학습하고 매장별 30일 예측을 냅니다. 매장 간 공통 패턴(요일·휴일 효과)을 공유하므로, 데이터가 적은 매장에도 유리합니다.</p>",
   others: {
