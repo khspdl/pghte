@@ -9,7 +9,8 @@ var SETS = [
   { id: 2, name: "2세트" },
   { id: 3, name: "3세트" },
   { id: 4, name: "4세트" },
-  { id: 5, name: "5세트" }
+  { id: 5, name: "5세트" },
+  { id: 9, name: "공식 모의고사" }
 ];
 
 var PROBLEMS = [
@@ -13279,5 +13280,36 @@ var PROBLEMS = [
   rules: [["ML 서비스 운영 목표(SLO) 설정", "<b>이용자 관점 지표 + 수준 + 측정 기간 정의</b> + <b>미달 시 대응·판단자 사전 결정</b>"], ["운영", "관계자에 공개·합의, 정기 재검토"], ["100% 목표·내부만 공유·고정", "오답"]],
   oneLine: "ML 서비스의 운영 목표는 이용자 관점 지표의 달성 수준·측정 기간을 정하고, 미달 시 할 일과 판단자를 미리 정해 행동과 연결하며, 100%가 아닌 수준을 관계자와 합의해 정기적으로 재검토합니다.",
   tip: "SLO 다중 선택 = “정의” 축 + “행동” 축(5세트 Q35·Q43과 같은 축 분리). “100%”, “一度定めたら変更せず”, “内部でのみ”는 오답 신호."
+},
+{
+  id: 901,
+  title: "첫 ML 사용 사례(2주마다 고지출 예상 고객 메일): Workbench·XGBoost·GCS 그대로, 비용·코드 유지보수 최소 + 안전한 결과 제공 → Agent Platform Pipelines로 학습·배치 예측·결과 파일을 GCS 버킷에 정기 출력",
+  added: "2026-12-13",
+  tags: ["Agent Platform Pipelines", "배치 예측", "XGBoost", "오케스트레이션 선택", "Managed Service for Apache Airflow", "공식 모의고사"],
+  mine: "D",
+  correct: "A",
+  section: "5.1",
+  freq: "high",
+  freqNote: "공식 샘플 문제이며 시험 가이드 5.1(파이프라인 구축·오케스트레이션 선택)의 핵심입니다. <b>기존 오케스트레이션 자산이 없고 비용·유지보수 최소 → 서버리스 Agent Platform Pipelines(옛 Vertex AI Pipelines), 결과는 IAM으로 보호되는 저장소에 출력</b>이 핵심입니다.",
+  question: {
+    en: "あなたの組織のマーケティング チームは、変動のしきい値を超える支出が見込まれる顧客に、2 週間ごとにメールを自動送信したいと考えています。これはマーケティング チームにとって初めての ML ユースケースであり、あなたはその実装を任されています。新しい Google Cloud プロジェクトを設定した後、Agent Platform Workbench を使用して、Cloud Storage に保存されているトランザクション データに対して XGBoost モデルを使ってモデル トレーニングおよびバッチ推論を開発する予定です。費用とコードのメンテナンスを最小限に抑えながら、予測結果をマーケティング チームに安全に提供するエンドツーエンドのパイプラインを自動化したいと考えています。どうすればよいですか。",
+    ko: "당신 조직의 마케팅 팀은 변동 임곗값을 넘는 지출이 예상되는 고객에게 2주마다 메일을 자동 발송하고 싶어 합니다. 이것은 마케팅 팀에게 첫 ML 사용 사례이며, 당신이 그 구현을 맡았습니다. 새 Google Cloud 프로젝트를 설정한 후, Agent Platform Workbench를 사용해 Cloud Storage에 저장된 거래 데이터에 대해 XGBoost 모델로 모델 학습과 배치 추론을 개발할 예정입니다. 비용과 코드 유지보수를 최소한으로 억제하면서, 예측 결과를 마케팅 팀에 안전하게 제공하는 엔드 투 엔드 파이프라인을 자동화하고 싶습니다. 어떻게 해야 합니까?"
+  },
+  options: {
+    A: { en: "Cloud Storage のデータへのアクセス、Agent Platform によるトレーニングおよびバッチ予測、顧客のメールアドレスおよび予想支出の一覧ファイルの Cloud Storage バケットへの出力までを定期的に行うパイプラインを Agent Platform Pipelines で作成する。", ko: "Cloud Storage 데이터 접근, Agent Platform에 의한 학습과 배치 예측, 고객 메일 주소와 예상 지출의 목록 파일을 Cloud Storage 버킷에 출력하는 것까지를 정기적으로 수행하는 파이프라인을 Agent Platform Pipelines로 만든다." },
+    B: { en: "Cloud Storage のデータへのアクセス、BigQuery へのデータのコピー、BigQuery ML によるトレーニングおよびバッチ予測、顧客のメールアドレスおよび予想支出を含むテーブルの BigQuery への出力までを定期的に行うパイプラインを Managed Service for Apache Airflow で作成する", ko: "Cloud Storage 데이터 접근, BigQuery로 데이터 복사, BigQuery ML에 의한 학습과 배치 예측, 고객 메일 주소와 예상 지출을 포함한 테이블을 BigQuery에 출력하는 것까지를 정기적으로 수행하는 파이프라인을 Managed Service for Apache Airflow로 만든다." },
+    C: { en: "Cloud Storage のデータへのアクセス、マネージド ノートブック インスタンスでのトレーニングおよびバッチ予測、顧客のメールアドレスおよび予想支出の一覧ファイルの Cloud Storage バケットへの出力までを定期的に行うノートブックを Agent Platform Workbench で作成する。", ko: "Cloud Storage 데이터 접근, 관리형 노트북 인스턴스에서의 학습과 배치 예측, 고객 메일 주소와 예상 지출의 목록 파일을 Cloud Storage 버킷에 출력하는 것까지를 정기적으로 수행하는 노트북을 Agent Platform Workbench로 만든다." },
+    D: { en: "Cloud Storage のデータへのアクセス、Agent Platform によるトレーニングおよびバッチ予測、顧客のメールアドレスおよび予想支出の暗号化ファイルを添付したマーケティング チーム Gmail グループ メールの送信までを定期的に行うパイプラインを Managed Service for Apache Airflow で作成する。", ko: "Cloud Storage 데이터 접근, Agent Platform에 의한 학습과 배치 예측, 고객 메일 주소와 예상 지출의 암호화 파일을 첨부한 마케팅 팀 Gmail 그룹 메일 발송까지를 정기적으로 수행하는 파이프라인을 Managed Service for Apache Airflow로 만든다." }
+  },
+  explanation: {},
+  refs: [],
+  keywords: [["初めての ML ユースケース / 新しい Google Cloud プロジェクト", "기존 오케스트레이션 환경(Airflow) 없음 → 새로 띄우면 상시 비용", "B·D 오답의 근거"], ["Workbench … XGBoost … Cloud Storage", "개발 환경·프레임워크·데이터 위치가 정해짐 → 그대로 파이프라인화", "A 정답 / B 오답(BigQuery로 복사·BQML로 교체)"], ["費用とコードのメンテナンスを最小限", "서버리스 Pipelines(실행한 만큼 과금) + 메일·암호화 같은 추가 코드 없음", "A 정답 / D 오답"], ["予測結果をマーケティング チームに安全に提供", "IAM으로 보호되는 GCS 버킷에 출력(메일 첨부는 유출 경로·키 배포 부담)", "A 정답 / D 오답"], ["定期的に行うノートブック", "노트북 정기 실행은 파이프라인 아님(단계별 재실행·리니지 없음, 유지보수↑)", "C 오답"]],
+  keywordNote: "変動のしきい値 = 변동 임곗값, 2 週間ごと = 2주마다, 初めての ML ユースケース = 첫 ML 사용 사례, バッチ推論 / バッチ予測 = 배치 추론 / 배치 예측, エンドツーエンド = 엔드 투 엔드, 暗号化ファイルを添付 = 암호화 파일 첨부, マネージド ノートブック = 관리형 노트북(구형 Workbench 인스턴스 유형). Vertex AI Pipelines → Agent Platform Pipelines, Cloud Composer → Managed Service for Apache Airflow",
+  whyWrong: "<p>D를 골랐습니다. “메일 발송이 목적이니 메일까지 자동화”로 읽은 것으로 보입니다. 하지만 조건 세 개를 동시에 어깁니다.</p><p>① <mark>비용</mark>: 첫 ML 사용 사례라 Airflow 환경이 없습니다. Managed Service for Apache Airflow(옛 Cloud Composer)는 환경을 상시 띄워 두므로 2주에 한 번 실행에 비해 비용이 큽니다.</p><p>② <mark>코드 유지보수</mark>: 파일 암호화, 키(비밀번호) 전달, Gmail 발송 처리를 직접 짜고 유지해야 합니다.</p><p>③ <mark>안전한 제공</mark>: 고객 메일 주소·예상 지출(개인정보)을 메일 첨부로 보내면 전달·전송·보관 경로가 늘어 유출 위험이 커집니다. 암호화해도 키를 어떻게 넘길지가 또 문제입니다. “안전하게 제공”은 <b>접근 제어된 저장소에 두고 권한 있는 사람만 읽게</b> 하는 것입니다.</p><p>그리고 “고객에게 메일 보내기”는 마케팅 팀의 일(ML 파이프라인의 범위 밖)이고, 파이프라인은 <b>예측 결과를 마케팅 팀에 넘기는 것</b>까지입니다.</p>",
+  whyRight: "<p>조건을 하나씩 대조하면 A만 모두 충족합니다.</p><pre><code>조건                          A    B    C    D\n2주마다 자동(정기 실행)        ○    ○    △    ○\nWorkbench·XGBoost·GCS 그대로   ○    ✕(복사·BQML)  ○    ○\n비용 최소(상시 환경 없음)      ○(서버리스)  ✕(Airflow 상시)  △(인스턴스)  ✕(Airflow 상시)\n코드 유지보수 최소             ○    △    ✕(노트북)  ✕(암호화·메일)\n안전한 제공                    ○(GCS + IAM)  ○  ○  ✕(메일 첨부)</code></pre><p>Agent Platform Pipelines는 <b>서버리스</b>(실행한 만큼 과금, 클러스터 관리 없음)이고, Workbench에서 만든 XGBoost 학습·배치 예측 코드를 컴포넌트로 옮겨 그대로 정기 실행할 수 있습니다. 결과 파일은 마케팅 팀에만 읽기 권한을 준 GCS 버킷에 둡니다.</p>",
+  others: {"B": "BigQuery ML도 관리 부담을 줄이는 좋은 선택처럼 보이지만, ① 데이터를 BigQuery로 복사하는 단계가 늘고 ② 이미 정한 XGBoost·Workbench 개발 계획을 바꾸며 ③ 첫 사용 사례에 상시 비용이 드는 Airflow 환경을 새로 만듭니다. 1세트 Q37에서 Airflow가 정답이었던 건 <b>기존 Airflow 자산</b>이 있었기 때문입니다.", "C": "노트북 정기 실행은 파이프라인이 아닙니다. 단계별 재실행·캐시·리니지가 없고, 노트북 코드는 유지보수·재현성이 낮습니다(5세트 Q14: 노트북 → 컴포넌트화). 관리형 노트북은 구형 인스턴스 유형이기도 합니다."},
+  rules: [["첫 ML 사용 사례 + 정기 학습·배치 예측 + 비용·유지보수 최소", "<b>Agent Platform Pipelines(서버리스)</b>로 엔드 투 엔드 자동화"], ["기존 Airflow 자산이 있고 ML 이외 작업도 엮음", "Managed Service for Apache Airflow(1세트 Q37)"], ["예측 결과를 팀에 안전하게 제공", "IAM으로 보호되는 저장소(GCS·BigQuery)에 출력, 메일 첨부 ✕"], ["개발 계획(프레임워크·데이터 위치)이 정해져 있음", "바꾸지 않는 보기 우선(BQML로 교체·BigQuery로 복사는 감점)"]],
+  oneLine: "첫 ML 사용 사례에서 Workbench·XGBoost·GCS로 개발한 학습·배치 예측을 비용·유지보수 최소로 정기 자동화하려면 서버리스 Agent Platform Pipelines로 만들고, 결과는 IAM으로 보호된 GCS 버킷에 출력합니다.",
+  tip: "공식 문제는 보기 4개가 다 “동작”합니다. 문제문 조건(초회·비용·유지보수·안전·기존 계획)을 표로 놓고 하나라도 어기는 보기를 지우세요. “初めての”는 Airflow 상시 비용, “安全に提供”은 메일 첨부 ✕의 단서. 파이프라인의 범위는 “팀에 결과를 넘기기”까지."
 }
 ];
