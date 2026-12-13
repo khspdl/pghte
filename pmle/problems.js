@@ -13373,5 +13373,36 @@ var PROBLEMS = [
   rules: [["노트북 ML 코드를 비용·노력 최소로 정기 재학습 파이프라인화", "<b>KFP SDK(또는 TFX)로 정의 + Agent Platform Pipelines(서버리스)로 실행·스케줄</b>"], ["기존 Airflow 자산 + ML 이외 작업까지 엮음", "Managed Service for Apache Airflow"], ["노트북 정기 실행·Workflows로 직접 조립", "오답(파이프라인 아님·노력↑)"]],
   oneLine: "노트북에서 만든 TF 모델의 매주 재학습을 비용·구현 노력 최소로 자동화하려면, KFP SDK로 파이프라인을 정의하고 서버리스 Agent Platform Pipelines로 실행·스케줄합니다.",
   tip: "공식 Q1과 같은 축: 기존 Airflow 자산이 없으면 Pipelines. 정의 도구(KFP·TFX)와 실행 환경(Pipelines·Airflow)을 나눠 보고, 실행 환경이 서버리스인지로 비용을 가른다."
+},
+{
+  id: 904,
+  title: "BigQuery에서 1시간마다 갱신되는 사전 계산 특징으로 이탈 확률 온라인 예측(저지연·확장·유지보수 최소): Feature Store가 BigQuery에서 자동 동기화·제공 + 커스텀 엔드포인트 자동 스케일링",
+  added: "2026-12-13",
+  tags: ["Agent Platform Feature Store", "BigQuery", "온라인 서빙", "자동 스케일링", "Memorystore", "공식 모의고사"],
+  mine: "A",
+  correct: "A",
+  section: "4.2",
+  freq: "high",
+  freqNote: "공식 샘플 문제이며 시험 가이드 4.2(Feature Store로 특징 관리·서빙)의 핵심입니다. <b>BigQuery가 원천 → Feature Store가 BigQuery를 데이터 소스로 직접 연결해 온라인 스토어로 자동 동기화(내보내기 코드 불필요) + 엔드포인트 자동 스케일링</b>이 핵심입니다.",
+  question: {
+    en: "あなたは、事前計算された準リアルタイムの特徴にアクセスし、顧客離れの確率値を返すオンライン モデル予測サービスを開発する必要があります。特徴量は BigQuery に保存され、スケジュールされたクエリを使用して 1 時間ごとに更新されます。このサービスを、レイテンシが低く、スケーラブルで、メンテナンスが最小限で済むようなものにしたいと考えています。どうすればよいですか。",
+    ko: "당신은 사전 계산된 준실시간 특징에 접근해 고객 이탈 확률 값을 반환하는 온라인 모델 예측 서비스를 개발해야 합니다. 특징은 BigQuery에 저장되고, 예약된 쿼리를 사용해 1시간마다 갱신됩니다. 이 서비스를 지연 시간이 낮고, 확장 가능하며, 유지보수가 최소한으로 끝나는 것으로 만들고 싶습니다. 어떻게 해야 합니까?"
+  },
+  options: {
+    A: { en: "1. Agent Platform Feature Store で、BigQuery から特徴を自動的にインポートし、モデルに提供するように構成する。2. 予測モデルをカスタム Agent Platform エンドポイントとしてデプロイし、自動スケーリングを有効にする。", ko: "1. Agent Platform Feature Store에서 BigQuery로부터 특징을 자동으로 가져와 모델에 제공하도록 구성한다. 2. 예측 모델을 커스텀 Agent Platform 엔드포인트로 배포하고, 자동 스케일링을 활성화한다." },
+    B: { en: "1. BigQuery から Memorystore に特徴量をエクスポートするように Cloud Run function の関数を構成する。2. Google Kubernetes Engine のカスタム コンテナを使用して、Memorystore から特徴量のルックアップを実行し、インメモリ モデルで推論を実行するサービスをデプロイする。", ko: "1. BigQuery에서 Memorystore로 특징을 내보내도록 Cloud Run function 함수를 구성한다. 2. Google Kubernetes Engine의 커스텀 컨테이너를 사용해, Memorystore에서 특징 조회를 실행하고 인메모리 모델로 추론을 실행하는 서비스를 배포한다." },
+    C: { en: "1. BigQuery から Agent Platform Feature Store に特徴をエクスポートするように Cloud Run function の関数を構成する。2. Agent Platform Feature Store のオンライン サービス API を使用して特徴のルックアップを実行する。Agent Platform でモデルをカスタム予測エンドポイントとしてデプロイし、自動スケーリングを有効にする。", ko: "1. BigQuery에서 Agent Platform Feature Store로 특징을 내보내도록 Cloud Run function 함수를 구성한다. 2. Agent Platform Feature Store의 온라인 서빙 API를 사용해 특징 조회를 실행한다. Agent Platform에서 모델을 커스텀 예측 엔드포인트로 배포하고, 자동 스케일링을 활성화한다." },
+    D: { en: "1. BigQuery から Agent Platform Feature Store に特徴をエクスポートする Cloud Run function の関数を構成する。2. Google Kubernetes Engine のカスタム コンテナを使用して、Agent Platform Feature Store のオンライン サービング API から特徴量ルックアップを実行し、インメモリ モデルで推論を実行するサービスをデプロイする。", ko: "1. BigQuery에서 Agent Platform Feature Store로 특징을 내보내는 Cloud Run function 함수를 구성한다. 2. Google Kubernetes Engine의 커스텀 컨테이너를 사용해, Agent Platform Feature Store의 온라인 서빙 API에서 특징 조회를 실행하고 인메모리 모델로 추론을 실행하는 서비스를 배포한다." }
+  },
+  explanation: {},
+  refs: [],
+  keywords: [["特徴量は BigQuery に保存 … 1 時間ごとに更新", "원천이 BigQuery → Feature Store가 BigQuery를 직접 데이터 소스로 써서 동기화", "A 정답의 근거"], ["自動的にインポートし、モデルに提供", "내보내기 코드 없이 자동 동기화·온라인 제공", "A 정답 / C·D 오답(함수로 내보내기)"], ["レイテンシが低く、スケーラブル", "온라인 스토어 조회 + 엔드포인트 자동 스케일링", "A 정답"], ["メンテナンスが最小限", "직접 만든 함수·GKE·Memorystore 운영 없음", "A 정답 / B·D 오답"], ["Cloud Run function でエクスポート / GKE のカスタム コンテナ", "동기화 코드·클러스터 운영 부담", "B, C, D 오답"]],
+  keywordNote: "事前計算された = 사전 계산된, 準リアルタイム = 준실시간, 顧客離れ = 고객 이탈(churn), スケジュールされたクエリ = 예약된 쿼리(scheduled query), ルックアップ = 조회(lookup), インメモリ モデル = 인메모리 모델, オンライン サービング = 온라인 서빙, エクスポート = 내보내기",
+  whyWrong: "",
+  whyRight: "<p>특징이 이미 <mark>BigQuery</mark>에 있고 예약 쿼리로 갱신됩니다. Agent Platform Feature Store는 BigQuery 테이블·뷰를 그대로 데이터 소스로 등록하고 <b>온라인 스토어로 자동 동기화</b>하므로, 내보내기 코드를 쓸 필요가 없습니다.</p><pre><code>BigQuery(예약 쿼리로 1시간마다 갱신)\n   └ Feature Store: BigQuery 소스 등록 → 온라인 스토어로 정기 동기화(자동)\n예측 요청 → 엔티티 ID로 온라인 스토어 저지연 조회 → 커스텀 엔드포인트(자동 스케일링) → 이탈 확률</code></pre><p>관리형 구성만으로 저지연·확장·유지보수 최소를 동시에 만족합니다.</p>",
+  others: {"B": "Cloud Run function으로 Memorystore에 내보내기 + GKE 커스텀 서비스는 동기화 코드·Redis·클러스터를 직접 운영해야 해 유지보수 최소와 정반대입니다.", "C": "Feature Store 온라인 서빙 + 엔드포인트는 좋지만, BigQuery에서 Feature Store로 <b>함수로 내보내는</b> 코드가 불필요합니다(Feature Store가 BigQuery에서 직접 동기화). 유지보수 대상이 하나 늘어 A에 집니다.", "D": "C의 불필요한 내보내기 함수 + GKE 커스텀 컨테이너 운영까지 더해 유지보수가 더 큽니다."},
+  rules: [["특징 원천이 BigQuery + 온라인 저지연 조회 + 유지보수 최소", "<b>Feature Store가 BigQuery를 소스로 자동 동기화 + 엔드포인트 자동 스케일링</b>"], ["BigQuery → Feature Store 내보내기 함수 직접 작성", "불필요(감점)"], ["Memorystore·GKE 직접 구축", "유지보수 최대 → 오답"]],
+  oneLine: "BigQuery에서 갱신되는 사전 계산 특징을 저지연·확장·유지보수 최소로 온라인 예측에 쓰려면, Feature Store가 BigQuery에서 자동 동기화해 제공하게 하고 모델은 자동 스케일링 엔드포인트에 배포합니다.",
+  tip: "보기 차이가 “1단계(동기화 방법)”와 “2단계(서빙 환경)”의 조합. 각 단계에서 관리형·자동인 것을 고르면 A. “Cloud Run function で エクスポート”처럼 직접 코드를 끼우는 보기는 유지보수 최소에서 감점."
 }
 ];
