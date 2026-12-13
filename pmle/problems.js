@@ -13497,5 +13497,36 @@ var PROBLEMS = [
   rules: [["새 버전 롤아웃 + 사용자 경험 “보장”(새 결과 노출 금지)", "<b>섀도 배포: 새 엔드포인트 + 양쪽 전송 + 새 예측은 기록만 → 검증 후 전환</b>"], ["점진 전환 + 영향 최소화(일부 노출 허용)", "같은 엔드포인트 트래픽 분할 카나리"], ["GKE·Istio·Seldon 자체 구축", "관리 부담 → 오답"]],
   oneLine: "새 모델 버전을 사용자 경험을 보장하며 다운타임 없이 롤아웃하려면, 새 엔드포인트에 배포해 모든 요청을 양쪽에 보내고 새 버전 예측은 기록만 하는 섀도 배포로 검증한 뒤 전체 전환합니다.",
   tip: "“保証”·“一切返さない” → 섀도, “影響を最小限”·“段階的” → 카나리. 테스트를 통과했다는 건 동작 확인일 뿐 실제 예측 품질 검증이 아님. 3세트 Q26(결과 반환 금지 → 섀도)과 같은 결론."
+},
+{
+  id: 908,
+  title: "Pub/Sub 기반 준실시간 장바구니 추천(예측은 BigQuery 저장, 모델은 GCS에서 자주 갱신) + 지연·모델 갱신 노력 최소: Dataflow의 RunInference API + WatchFilePattern",
+  added: "2026-12-13",
+  tags: ["Dataflow", "RunInference", "WatchFilePattern", "스트리밍 추론", "Pub/Sub", "공식 모의고사"],
+  mine: "B",
+  correct: "C",
+  section: "4.1",
+  freq: "mid",
+  freqNote: "공식 샘플 문제이며 시험 가이드 4.1(배치·온라인 추론 배포)의 스트리밍 추론입니다. <b>Pub/Sub → Dataflow 스트리밍 안에서 RunInference로 인프로세스 예측(네트워크 왕복 없음) + WatchFilePattern으로 GCS의 새 모델을 재배포 없이 자동 교체</b>만 가져가면 됩니다.",
+  question: {
+    en: "あなたの会社は e コマースサイトを管理しています。ユーザーのショッピング カートにある商品に基づいて、ユーザーに追加の商品を準リアルタイムでおすすめする ML モデルを開発しました。ワークフローには、次のプロセスが含まれます。\n\n1. ウェブサイトが、関連データを含む Pub/Sub メッセージを送信し、Pub/Sub から予測を含むメッセージを受け取る。 2. 予測を BigQuery に保存する。 3. モデルは Cloud Storage バケットに保存され、頻繁に更新される。\n\n予測のレイテンシと、モデルの更新にかかる労力を最小限に抑えたいと考えています。どのようにアーキテクチャを再構成すればよいですか。",
+    ko: "당신의 회사는 전자상거래 사이트를 관리하고 있습니다. 사용자의 장바구니에 있는 상품을 바탕으로, 사용자에게 추가 상품을 준실시간으로 추천하는 ML 모델을 개발했습니다. 워크플로에는 다음 프로세스가 포함됩니다.\n\n1. 웹사이트가 관련 데이터를 포함한 Pub/Sub 메시지를 보내고, Pub/Sub에서 예측을 포함한 메시지를 받는다. 2. 예측을 BigQuery에 저장한다. 3. 모델은 Cloud Storage 버킷에 저장되며 자주 갱신된다.\n\n예측 지연 시간과 모델 갱신에 드는 노력을 최소한으로 억제하고 싶습니다. 아키텍처를 어떻게 재구성해야 합니까?"
+  },
+  options: {
+    A: { en: "予測のためにモデルをメモリに読み込む Cloud Run function の関数を記述する。メッセージが Pub/Sub に送信されたときにこの関数がトリガーされるように構成する。", ko: "예측을 위해 모델을 메모리에 읽어 들이는 Cloud Run function 함수를 작성한다. 메시지가 Pub/Sub로 보내졌을 때 이 함수가 트리거되도록 구성한다." },
+    B: { en: "モデルを Agent Platform エンドポイントとして公開する。予測用のエンドポイントを呼び出すカスタム DoFn を Dataflow ジョブに記述する。", ko: "모델을 Agent Platform 엔드포인트로 공개한다. 예측용 엔드포인트를 호출하는 커스텀 DoFn을 Dataflow 작업에 작성한다." },
+    C: { en: "モデルをラップして予測を提供する Dataflow ジョブで、RunInference API と WatchFilePattern を使用する。", ko: "모델을 감싸 예측을 제공하는 Dataflow 작업에서 RunInference API와 WatchFilePattern을 사용한다." },
+    D: { en: "前処理、予測、後処理を実行するパイプラインを Agent Platform Pipelines で作成する。メッセージが Pub/Sub に送信されたときに、Cloud Run function の関数によってパイプラインがトリガーされるように構成する。", ko: "전처리, 예측, 후처리를 실행하는 파이프라인을 Agent Platform Pipelines로 만든다. 메시지가 Pub/Sub로 보내졌을 때 Cloud Run function 함수로 파이프라인이 트리거되도록 구성한다." }
+  },
+  explanation: {},
+  refs: [],
+  keywords: [["Pub/Sub メッセージ … 予測を BigQuery に保存", "스트리밍 처리 + 싱크(BigQuery·Pub/Sub) → Dataflow가 자연스러운 자리", "B·C 공통 전제"], ["予測のレイテンシを最小限", "Dataflow 워커 안에서 모델 직접 실행(엔드포인트 네트워크 왕복 없음)", "C 정답 / B 오답"], ["モデルは Cloud Storage … 頻繁に更新", "WatchFilePattern이 GCS의 새 모델 파일을 감지해 자동 교체", "C 정답"], ["モデルの更新にかかる労力を最小限", "재배포·엔드포인트 갱신·함수 재배포 불필요", "C 정답 / A·B 오답"], ["Agent Platform Pipelines … メッセージごとにトリガー", "파이프라인은 배치용, 메시지마다 기동은 지연 큼", "D 오답"]],
+  keywordNote: "準リアルタイム = 준실시간, RunInference = Apache Beam의 추론 변환(영어 그대로), WatchFilePattern = 파일 패턴 감시(영어 그대로, 새 모델 자동 반영), DoFn = Beam의 처리 함수, ラップ = 감싸기(wrap), 頻繁に更新 = 자주 갱신, 再構成 = 재구성",
+  whyWrong: "<p>B(엔드포인트 공개 + Dataflow 커스텀 DoFn에서 호출)를 골랐습니다. “모델은 엔드포인트로 서빙”이라는 정석을 따른 판단이지만, 이 문제의 두 요구를 모두 놓칩니다.</p><p>① <mark>지연</mark>: 메시지마다 Dataflow → 엔드포인트로 네트워크 왕복이 생깁니다. RunInference는 모델을 Dataflow 워커 안에 올려 같은 프로세스에서 예측하므로 이 왕복이 없습니다.</p><p>② <mark>모델 갱신 노력</mark>: 모델이 “자주” 갱신되는데, 엔드포인트 방식은 갱신마다 모델 업로드·배포(트래픽 전환)가 필요하고 커스텀 DoFn도 직접 유지보수해야 합니다. WatchFilePattern은 GCS에 새 모델 파일이 올라오면 <b>파이프라인을 멈추지 않고 자동으로 교체</b>합니다.</p>",
+  whyRight: "<p>이미 Pub/Sub → 예측 → BigQuery 흐름이라 <mark>Dataflow 스트리밍 파이프라인</mark> 하나로 묶고, 추론은 그 안에서 합니다.</p><pre><code>Pub/Sub(장바구니 이벤트)\n  → Dataflow 스트리밍\n      RunInference(ModelHandler)  ← 모델을 워커 메모리에 로드, 인프로세스 예측\n      WatchFilePattern(gs://models/*.pt) → 새 파일 감지 시 모델 자동 교체(사이드 입력)\n  → Pub/Sub(추천 결과) + BigQuery(예측 저장)</code></pre><p>지연(네트워크 왕복 없음)과 갱신 노력(재배포 없음)을 동시에 최소화합니다.</p>",
+  others: {"A": "Cloud Run function이 메시지마다 모델을 메모리에 읽으면 콜드 스타트·모델 로딩으로 지연이 크고, 모델 갱신 시 함수 재배포나 로딩 로직을 직접 관리해야 합니다. BigQuery 저장도 따로 처리해야 합니다.", "D": "Agent Platform Pipelines는 학습·배치 처리용 오케스트레이션이라 메시지마다 파이프라인을 기동하면 기동 오버헤드로 준실시간이 불가능합니다."},
+  rules: [["Pub/Sub 스트리밍 추론 + 지연 최소 + 모델 자주 갱신(GCS)", "<b>Dataflow + RunInference(인프로세스 추론) + WatchFilePattern(모델 자동 교체)</b>"], ["요청-응답형 온라인 API(여러 클라이언트가 직접 호출)", "Agent Platform 엔드포인트"], ["메시지마다 Pipelines 기동·함수에서 모델 로드", "오답(지연·갱신 노력)"]],
+  oneLine: "Pub/Sub 스트리밍으로 준실시간 추천을 하고 모델이 GCS에서 자주 갱신되면, Dataflow 안에서 RunInference로 직접 추론하고 WatchFilePattern으로 새 모델을 자동 교체해 지연과 갱신 노력을 함께 줄입니다.",
+  tip: "이미 스트리밍 파이프라인(Pub/Sub·Dataflow)이 있으면 추론도 그 안에서(RunInference). 엔드포인트는 “여러 클라이언트의 요청-응답 API”일 때. “頻繁に更新” + GCS → WatchFilePattern."
 }
 ];
