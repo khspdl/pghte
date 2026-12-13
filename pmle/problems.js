@@ -13342,5 +13342,36 @@ var PROBLEMS = [
   rules: [["자사 고유 대상 + 라벨링 데이터 있음 + 최소 시간으로 학습", "<b>AutoML(객체 감지) + 조기 중지</b>"], ["일반 범주 대상 + 학습 데이터 없음·학습 요구 없음", "Vision API 등 사전 학습 API"], ["특수 아키텍처·세밀한 제어가 필요", "커스텀 학습(전이 학습 우선)"]],
   oneLine: "자사 고유 대상(포스트잇)을 라벨링된 이미지로 최소 시간에 학습하려면 코드가 필요 없는 AutoML 객체 감지에 조기 중지를 켭니다. 사전 학습 API는 일반 범주만 다룹니다.",
   tip: "서비스 선택 3단계: 사전 학습 API(학습 없음·일반 범주) → AutoML(라벨 데이터 있음·코드 없음) → 커스텀 학습(제어 필요). 문제문에 “トレーニングする必要” + 라벨 데이터가 있으면 API는 탈락. “最小の時間”은 코드 작성 시간까지 포함."
+},
+{
+  id: 903,
+  title: "Workbench 노트북의 TF(TFT 전처리·Keras·model.fit) 모델을 비용·구현 노력 최소로 매주 재학습: KFP SDK + Google Cloud 실행기로 정의 → Agent Platform Pipelines로 자동 실행",
+  added: "2026-12-13",
+  tags: ["Agent Platform Pipelines", "Kubeflow Pipelines SDK", "TFX", "Managed Service for Apache Airflow", "Cloud Workflows", "공식 모의고사"],
+  mine: "C",
+  correct: "C",
+  section: "5.1",
+  freq: "high",
+  freqNote: "공식 샘플 문제이며 시험 가이드 5.1(파이프라인 구축·오케스트레이션 선택)의 핵심입니다. <b>정의 = KFP SDK(또는 TFX), 실행 = 서버리스 Agent Platform Pipelines</b>. Airflow 환경 신설·노트북 정기 실행·Workflows 직접 조립은 비용·노력에서 탈락.",
+  question: {
+    en: "Workbenchのノートブックを使用して、TensorFlowでモデルを構築しました。このノートブックは、i）Cloud Storage からデータを読み込み、ii）TensorFlow Transform を使用してデータを前処理し、iii）組み込みの TensorFlow 演算子を使用して Keras Sequential モデルを定義し、iv）ノートブック インスタンスで model.fit() を使用してモデルをトレーニングおよび評価し、v）トレーニング済みモデルをサービング用に Cloud Storage に保存します。費用と実装の労力を最小限に抑えながら、モデルの再トレーニング パイプラインを毎週実行するようにオーケストレーションしたいと考えています。どうすればよいですか。",
+    ko: "Workbench 노트북을 사용해 TensorFlow로 모델을 구축했습니다. 이 노트북은 i) Cloud Storage에서 데이터를 읽고, ii) TensorFlow Transform을 사용해 데이터를 전처리하고, iii) 내장 TensorFlow 연산자를 사용해 Keras Sequential 모델을 정의하고, iv) 노트북 인스턴스에서 model.fit()을 사용해 모델을 학습·평가하고, v) 학습된 모델을 서빙용으로 Cloud Storage에 저장합니다. 비용과 구현 노력을 최소한으로 억제하면서, 모델 재학습 파이프라인을 매주 실행하도록 오케스트레이션하고 싶습니다. 어떻게 해야 합니까?"
+  },
+  options: {
+    A: { en: "関連するパラメータをノートブック セルに追加し、Workbench の定期実行を設定する。", ko: "관련 파라미터를 노트북 셀에 추가하고, Workbench의 정기 실행을 설정한다." },
+    B: { en: "TensorFlow Extended（TFX）と Google Cloud エグゼキュータを使用してパイプラインを定義し、Managed Service for Apache Airflow を使ってパイプラインの実行を自動化する。", ko: "TensorFlow Extended(TFX)와 Google Cloud 실행기를 사용해 파이프라인을 정의하고, Managed Service for Apache Airflow를 사용해 파이프라인 실행을 자동화한다." },
+    C: { en: "Kubeflow Pipelines SDK と Google Cloud エグゼキュータを使用してパイプラインを定義し、Agent Platform Pipelines を使ってパイプラインの実行を自動化する。", ko: "Kubeflow Pipelines SDK와 Google Cloud 실행기를 사용해 파이프라인을 정의하고, Agent Platform Pipelines를 사용해 파이프라인 실행을 자동화한다." },
+    D: { en: "ノートブックの各セルをコンテナ化されたアプリケーションに分離し、Cloud Workflows を使用して各アプリケーションを起動する。", ko: "노트북의 각 셀을 컨테이너화된 애플리케이션으로 분리하고, Cloud Workflows를 사용해 각 애플리케이션을 기동한다." }
+  },
+  explanation: {},
+  refs: [],
+  keywords: [["費用と実装の労力を最小限", "상시 환경 없음(서버리스) + ML 전용 도구로 적은 코드", "C 정답 / B·D 오답"], ["再トレーニング パイプライン … 毎週 … オーケストレーション", "정기 실행되는 파이프라인(단계·아티팩트·재실행) 필요", "A 오답의 근거"], ["Kubeflow Pipelines SDK … Agent Platform Pipelines", "정의(KFP) + 서버리스 실행·스케줄", "C 정답"], ["TFX … Managed Service for Apache Airflow", "정의는 가능하지만 Airflow 환경을 상시 띄우는 비용", "B 오답"], ["各セルをコンテナ化 … Cloud Workflows", "ML 아티팩트·리니지 없이 직접 조립 → 구현 노력↑", "D 오답"]],
+  keywordNote: "エグゼキュータ = 실행기(executor), オーケストレーション = 오케스트레이션, 定期実行 = 정기 실행(스케줄 실행), 組み込みの TensorFlow 演算子 = 내장 TensorFlow 연산자, 実装の労力 = 구현 노력, TensorFlow Transform = TFT(영어 그대로), Cloud Composer → Managed Service for Apache Airflow, Vertex AI Pipelines → Agent Platform Pipelines",
+  whyWrong: "",
+  whyRight: "<p>“비용 최소”와 “구현 노력 최소”를 동시에 만족하는 조합은 <mark>KFP SDK로 정의 + 서버리스 Agent Platform Pipelines로 실행·스케줄</mark>입니다.</p><pre><code>노트북 단계 → KFP 컴포넌트\n  i) GCS 읽기 → ii) TFT 전처리 → iii~iv) Keras 학습·평가(Google Cloud 실행기 = 커스텀 학습 작업)\n  → v) GCS 저장\nAgent Platform Pipelines: 서버리스(실행한 만큼 과금) + 스케줄로 매주 실행\n                         + 단계별 아티팩트·캐시·ML Metadata 리니지</code></pre><p>TFX도 TF 모델에 맞는 정의 방법이지만, B는 실행 환경으로 <b>Airflow 환경을 상시 띄우는</b> 조합이라 비용에서 집니다(TFX 파이프라인도 Agent Platform Pipelines에서 실행 가능).</p>",
+  others: {"A": "노트북 정기 실행은 단계별 재실행·아티팩트·리니지가 없는 “노트북 그대로”라 파이프라인 오케스트레이션이 아닙니다. 노트북 인스턴스에서 학습해 확장성도 낮습니다(5세트 Q14, 공식 Q1 C와 같은 오답).", "B": "TFX 정의 자체는 TF에 적합하지만, Managed Service for Apache Airflow(옛 Cloud Composer)는 환경이 상시 가동돼 주 1회 실행에 비해 비용이 큽니다. 기존 Airflow 자산이 있다는 조건도 없습니다(1세트 Q37과 대비).", "D": "셀마다 컨테이너화 + Cloud Workflows는 ML 전용 기능(아티팩트 전달·캐시·메타데이터)이 없어 직접 조립해야 하므로 구현 노력이 큽니다."},
+  rules: [["노트북 ML 코드를 비용·노력 최소로 정기 재학습 파이프라인화", "<b>KFP SDK(또는 TFX)로 정의 + Agent Platform Pipelines(서버리스)로 실행·스케줄</b>"], ["기존 Airflow 자산 + ML 이외 작업까지 엮음", "Managed Service for Apache Airflow"], ["노트북 정기 실행·Workflows로 직접 조립", "오답(파이프라인 아님·노력↑)"]],
+  oneLine: "노트북에서 만든 TF 모델의 매주 재학습을 비용·구현 노력 최소로 자동화하려면, KFP SDK로 파이프라인을 정의하고 서버리스 Agent Platform Pipelines로 실행·스케줄합니다.",
+  tip: "공식 Q1과 같은 축: 기존 Airflow 자산이 없으면 Pipelines. 정의 도구(KFP·TFX)와 실행 환경(Pipelines·Airflow)을 나눠 보고, 실행 환경이 서버리스인지로 비용을 가른다."
 }
 ];
